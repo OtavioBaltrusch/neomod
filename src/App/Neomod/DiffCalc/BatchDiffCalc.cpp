@@ -230,7 +230,11 @@ void process_score_group(const BeatmapDifficulty* map, const ModParams& params, 
                                             .c100 = sw->score.num100s,
                                             .c50 = sw->score.num50s,
                                             .legacyTotalScore = (u32)sw->score.score,
-                                            .isMcOsuImported = sw->score.is_mcosu_imported()};
+                                            .isMcOsuImported = sw->score.is_mcosu_imported(),
+                                            .countSliderEndsDropped = sw->score.countSliderEndsDropped,
+                                            .countSliderTickMisses = sw->score.numSliderTickMisses,
+                                            .accuracy = sw->score.accuracy,
+                                            .usedLazerMode = sw->score.usedLazerMode};
 
         // mcosu scores use a different scorev1 algorithm
         const f64 pp = DiffCalc::calculatePPv2(ppv2params);

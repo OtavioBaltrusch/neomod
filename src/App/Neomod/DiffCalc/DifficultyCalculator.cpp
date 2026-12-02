@@ -223,6 +223,9 @@ struct ScoreData {
     i32 scoreMaxCombo;
     i32 amountHitObjectsWithAccuracy;
     u32 legacyTotalScore;
+    i32 countSliderEndsDropped;
+    i32 countSliderTickMisses;
+    bool usedLazerMode;
 };
 
 // Skill values calculation
@@ -1118,12 +1121,16 @@ f64 calculatePPv2(PPv2CalcParams &cpar) {
     if(cpar.combo < 1) return 0.0;
 
     const i32 totalHits = cpar.c300 + cpar.c100 + cpar.c50 + cpar.misses;
+    const f64 hitResultAccuracy =
+        (totalHits > 0 ? (f64)(cpar.c300 * 300 + cpar.c100 * 100 + cpar.c50 * 50) / (f64)(totalHits * 300) : 0.0);
+    const bool hasLazerAccuracy =
+        cpar.usedLazerMode && cpar.countSliderTickMisses >= 0 && cpar.accuracy >= 0.0;
+    // Older Lazer score records lack complete LargeTickMiss data, so their accuracy cannot be reconstructed exactly.
+    const f64 accuracy = Mc::clamp(hasLazerAccuracy ? cpar.accuracy : hitResultAccuracy, 0.0, 1.0);
 
     ScoreData score{
         .modFlags = cpar.modFlags,
-        .accuracy = Mc::clamp(
-            (totalHits > 0 ? (f64)(cpar.c300 * 300 + cpar.c100 * 100 + cpar.c50 * 50) / (f64)(totalHits * 300) : 0.0),
-            0.0, 1.0),
+        .accuracy = accuracy,
         .countGreat = cpar.c300,
         .countOk = cpar.c100,
         .countMeh = cpar.c50,
@@ -1132,9 +1139,13 @@ f64 calculatePPv2(PPv2CalcParams &cpar) {
         .totalSuccessfulHits = cpar.c300 + cpar.c100 + cpar.c50,
         .beatmapMaxCombo = cpar.maxPossibleCombo,
         .scoreMaxCombo = Mc::clamp(cpar.combo, 0, cpar.maxPossibleCombo),
-        .amountHitObjectsWithAccuracy =
-            (flags::has<ModFlags::ScoreV2>(cpar.modFlags) ? cpar.numCircles + cpar.numSliders : cpar.numCircles),
-        .legacyTotalScore = cpar.legacyTotalScore};
+        .amountHitObjectsWithAccuracy = (flags::has<ModFlags::ScoreV2>(cpar.modFlags) || cpar.usedLazerMode
+                                             ? cpar.numCircles + cpar.numSliders
+                                             : cpar.numCircles),
+        .legacyTotalScore = cpar.legacyTotalScore,
+        .countSliderEndsDropped = cpar.countSliderEndsDropped,
+        .countSliderTickMisses = cpar.countSliderTickMisses,
+        .usedLazerMode = cpar.usedLazerMode};
 
     // We apply original (not adjusted) OD here
     cpar.attributes.OverallDifficulty = cpar.od;
@@ -1153,35 +1164,50 @@ f64 calculatePPv2(PPv2CalcParams &cpar) {
     // required because slider breaks aren't exposed to pp calculation (classic slider accuracy path)
     f64 comboBasedMissCount = (f64)cpar.misses;
     if(cpar.numSliders > 0) {
-        // if sliders in the map are hard it's likely for the player to drop sliderends, if they
-        // are easy it's more likely to be a sliderbreak
-        const f64 likelyMissedSliderendPortion =
-            0.04 + 0.06 * powi(Mc::min(cpar.attributes.AimTopWeightedSliderFactor, 1.0), 2);
+        if(score.usedLazerMode) {
+            if(score.countSliderEndsDropped >= 0 && score.countSliderTickMisses >= 0) {
+                const f64 fullComboThreshold = score.beatmapMaxCombo - score.countSliderEndsDropped;
+                if((f64)score.scoreMaxCombo < fullComboThreshold)
+                    comboBasedMissCount = fullComboThreshold / Mc::max(1.0, (f64)score.scoreMaxCombo);
 
-        // full combo is maximum combo minus dropped slider tails since they don't contribute to
-        // combo but also don't break it; in classic scores the amount is estimated
-        const f64 fullComboThreshold =
-            cpar.maxPossibleCombo - Mc::min(4.0 + likelyMissedSliderendPortion * cpar.numSliders, (f64)cpar.numSliders);
+                comboBasedMissCount =
+                    Mc::min(comboBasedMissCount, (f64)(score.countSliderTickMisses + cpar.misses));
+            }
+        } else {
+            // if sliders in the map are hard it's likely for the player to drop sliderends, if they
+            // are easy it's more likely to be a sliderbreak
+            const f64 likelyMissedSliderendPortion =
+                0.04 + 0.06 * powi(Mc::min(cpar.attributes.AimTopWeightedSliderFactor, 1.0), 2);
 
-        if((f64)score.scoreMaxCombo < fullComboThreshold)
-            comboBasedMissCount = fullComboThreshold / Mc::max(1.0, (f64)score.scoreMaxCombo);
+            // full combo is maximum combo minus dropped slider tails since they don't contribute to
+            // combo but also don't break it; in classic scores the amount is estimated
+            const f64 fullComboThreshold = cpar.maxPossibleCombo -
+                                          Mc::min(4.0 + likelyMissedSliderendPortion * cpar.numSliders,
+                                                  (f64)cpar.numSliders);
 
-        // in classic scores there can't be more misses than a sum of all non-perfect judgements
-        comboBasedMissCount = Mc::min(comboBasedMissCount, (f64)totalImperfectHits);
+            if((f64)score.scoreMaxCombo < fullComboThreshold)
+                comboBasedMissCount = fullComboThreshold / Mc::max(1.0, (f64)score.scoreMaxCombo);
 
-        // every slider has *at least* 2 combo attributed in classic mechanics, so a score that
-        // loses 1 combo can't possibly have been a slider break (must have been a slider end)
-        const i32 maxPossibleSliderBreaks = Mc::min(cpar.numSliders, (cpar.maxPossibleCombo - score.scoreMaxCombo) / 2);
+            // in classic scores there can't be more misses than a sum of all non-perfect judgements
+            comboBasedMissCount = Mc::min(comboBasedMissCount, (f64)totalImperfectHits);
 
-        const f64 sliderBreaks = comboBasedMissCount - cpar.misses;
-        if(sliderBreaks > (f64)maxPossibleSliderBreaks) comboBasedMissCount = cpar.misses + maxPossibleSliderBreaks;
+            // every slider has *at least* 2 combo attributed in classic mechanics, so a score that
+            // loses 1 combo can't possibly have been a slider break (must have been a slider end)
+            const i32 maxPossibleSliderBreaks =
+                Mc::min(cpar.numSliders, (cpar.maxPossibleCombo - score.scoreMaxCombo) / 2);
+
+            const f64 sliderBreaks = comboBasedMissCount - cpar.misses;
+
+            if(sliderBreaks > (f64)maxPossibleSliderBreaks)
+                comboBasedMissCount = cpar.misses + maxPossibleSliderBreaks;
+        }
     }
 
     f64 effectiveMissCount = comboBasedMissCount;
 
     // scorev2 never stores a meaningful scorev1 total, so the score-based misscount only
     // applies to classic scores (#35962)
-    if(score.legacyTotalScore > 0 && !flags::has<ModFlags::ScoreV2>(cpar.modFlags)) {
+    if(score.legacyTotalScore > 0 && !flags::has<ModFlags::ScoreV2>(cpar.modFlags) && !score.usedLazerMode) {
         effectiveMissCount = calculateScoreBasedMisscount(cpar.attributes, score, cpar.timescale, cpar.isMcOsuImported);
     }
 
@@ -1192,7 +1218,7 @@ f64 calculatePPv2(PPv2CalcParams &cpar) {
     // slider break estimates are computed once upfront (reading reuses aim's)
     f64 aimEstimatedSliderBreaks = 0.0;
     f64 speedEstimatedSliderBreaks = 0.0;
-    if(effectiveMissCount > 0.0) {
+    if(effectiveMissCount > 0.0 && !score.usedLazerMode) {
         aimEstimatedSliderBreaks =
             calculateEstimatedSliderBreaks(score, cpar.attributes.AimTopWeightedSliderFactor, effectiveMissCount);
         speedEstimatedSliderBreaks =
@@ -1318,14 +1344,19 @@ misses: {}
 c300: {}
 c100: {}
 c50: {}
-legacyTotalScore: {})",
+legacyTotalScore: {}
+countSliderEndsDropped: {}
+countSliderTickMisses: {}
+accuracy: {}
+usedLazerMode: {})",
         attrs.AimDifficulty, attrs.AimDifficultSliderCount, attrs.SpeedDifficulty, attrs.SpeedNoteCount,
         attrs.ReadingDifficulty, attrs.ReadingDifficultNoteCount, attrs.FlashlightDifficulty, attrs.SliderFactor,
         attrs.AimTopWeightedSliderFactor, attrs.SpeedTopWeightedSliderFactor, attrs.AimDifficultStrainCount,
         attrs.SpeedDifficultStrainCount, attrs.NestedScorePerObject, attrs.LegacyScoreBaseMultiplier, attrs.SliderCount,
         attrs.MaximumLegacyComboScore, attrs.ApproachRate, attrs.OverallDifficulty, (u64)pars.modFlags, pars.timescale,
         pars.ar, pars.od, pars.numHitObjects, pars.numCircles, pars.numSliders, pars.numSpinners, pars.maxPossibleCombo,
-        pars.combo, pars.misses, pars.c300, pars.c100, pars.c50, pars.legacyTotalScore);
+        pars.combo, pars.misses, pars.c300, pars.c100, pars.c50, pars.legacyTotalScore, pars.countSliderEndsDropped,
+        pars.countSliderTickMisses, pars.accuracy, pars.usedLazerMode);
 }
 
 // Implementation details below
@@ -3137,12 +3168,22 @@ f64 computeAimValue(const ScoreData &score, const DifficultyAttributes &attribut
 
     f64 aimDifficulty = attributes.AimDifficulty;
 
-    // McOsu doesn't track dropped slider ends, so the ScoreV2/lazer case can't be handled here
-    if(attributes.SliderCount > 0 && attributes.AimDifficultSliderCount > 0) {
-        i32 maximumPossibleDroppedSliders = score.countOk + score.countMeh + score.countMiss;
-        f64 estimateImproperlyFollowedDifficultSliders =
-            Mc::clamp<f64>((f64)Mc::min(maximumPossibleDroppedSliders, score.beatmapMaxCombo - score.scoreMaxCombo),
-                           0.0, attributes.AimDifficultSliderCount);
+    const bool hasLazerSliderStats =
+        score.countSliderEndsDropped >= 0 && score.countSliderTickMisses >= 0;
+    if(attributes.SliderCount > 0 && attributes.AimDifficultSliderCount > 0 &&
+       (!score.usedLazerMode || hasLazerSliderStats)) {
+        f64 estimateImproperlyFollowedDifficultSliders;
+        if(score.usedLazerMode) {
+            estimateImproperlyFollowedDifficultSliders =
+                Mc::clamp<f64>((f64)(score.countSliderEndsDropped + score.countSliderTickMisses), 0.0,
+                               attributes.AimDifficultSliderCount);
+        } else {
+            const i32 maximumPossibleDroppedSliders = score.countOk + score.countMeh + score.countMiss;
+            estimateImproperlyFollowedDifficultSliders =
+                Mc::clamp<f64>(
+                    (f64)Mc::min(maximumPossibleDroppedSliders, score.beatmapMaxCombo - score.scoreMaxCombo), 0.0,
+                    attributes.AimDifficultSliderCount);
+        }
         f64 sliderNerfFactor =
             (1.0 - attributes.SliderFactor) *
                 std::pow(1.0 - estimateImproperlyFollowedDifficultSliders / attributes.AimDifficultSliderCount, 3.0) +
@@ -3159,8 +3200,10 @@ f64 computeAimValue(const ScoreData &score, const DifficultyAttributes &attribut
 
     // miss penalty
     if(effectiveMissCount > 0) {
-        f64 relevantMissCount = Mc::min(effectiveMissCount + aimEstimatedSliderBreaks,
-                                        (f64)(score.countOk + score.countMeh + score.countMiss));
+        const f64 missPenaltyCap =
+            (f64)(score.countOk + score.countMeh + score.countMiss +
+                  (score.usedLazerMode ? Mc::max(0, score.countSliderTickMisses) : 0));
+        f64 relevantMissCount = Mc::min(effectiveMissCount + aimEstimatedSliderBreaks, missPenaltyCap);
         aimValue *= calculateMissPenalty(relevantMissCount, attributes.AimDifficultStrainCount);
     }
 
@@ -3178,8 +3221,10 @@ f64 computeSpeedValue(const ScoreData &score, const DifficultyAttributes &attrib
 
     // miss penalty
     if(effectiveMissCount > 0) {
-        f64 relevantMissCount = Mc::min(effectiveMissCount + speedEstimatedSliderBreaks,
-                                        (f64)(score.countOk + score.countMeh + score.countMiss));
+        const f64 missPenaltyCap =
+            (f64)(score.countOk + score.countMeh + score.countMiss +
+                  (score.usedLazerMode ? Mc::max(0, score.countSliderTickMisses) : 0));
+        f64 relevantMissCount = Mc::min(effectiveMissCount + speedEstimatedSliderBreaks, missPenaltyCap);
         speedValue *= calculateMissPenalty(relevantMissCount, attributes.SpeedDifficultStrainCount);
     }
 

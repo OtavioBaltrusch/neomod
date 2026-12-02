@@ -176,6 +176,9 @@ struct SliderState {
     bool heldTillEnd{false};
     bool heldTillEndForLenienceHack{false};
     bool heldTillEndForLenienceHackCheck{false};
+    bool comboBreakHappened{false};
+    bool lazerTailAccuracyJudged{false};
+    bool lazerTailMissed{false};
     bool inReverse{false};
     bool hideNumberAfterFirstRepeatHit{false};
 

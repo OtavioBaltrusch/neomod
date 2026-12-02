@@ -70,6 +70,12 @@ compile_commands.json
 *.compdb
 core
 
+.serena
+build.log
+neomod-dist.tar
+
+/build-clangd/
+
 # NOTE: ignore these in .git/info/exclude if you want to ignore them locally
 # /build-aux/compile
 # /build-aux/config.guess

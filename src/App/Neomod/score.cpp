@@ -45,6 +45,12 @@ void LiveScore::reset() {
     this->iScoreV2 = 0;
     this->iScoreV2ComboPortion = 0;
     this->iBonusPoints = 0;
+    this->iLazerScore = 0;
+    this->dLazerComboPortion = 0.0;
+    this->dLazerBonusPortion = 0.0;
+    this->dLazerCurrentBaseScore = 0.0;
+    this->dLazerMaxBaseScore = 0.0;
+    this->iLazerCurrentAccuracyJudgements = 0;
     this->iCombo = 0;
     this->iComboMax = 0;
     this->iComboFull = 0;
@@ -59,6 +65,12 @@ void LiveScore::reset() {
 
     this->iNumMisses = 0;
     this->iNumSliderBreaks = 0;
+    this->iNumSliderTickMisses = 0;
+    this->iCountSliderEndsDropped = 0;
+    this->iNumSliderEndsHit = 0;
+    this->fLazerAccuracyNumerator = 0.0;
+    this->fLazerAccuracyDenominator = 0.0;
+    this->bUsedLazerMode = cv::slider_lazer_scoring.getBool();
     this->iNum50s = 0;
     this->iNum100s = 0;
     this->iNum100ks = 0;
@@ -82,7 +94,7 @@ void LiveScore::reset() {
 f64 LiveScore::getScoreMultiplier() const { return this->mods.get_scorev1_multiplier(); }
 
 void LiveScore::addHitResult(GameplayJudge *judge, LiveHitResult hit, i32 delta, bool ignoreOnHitErrorBar,
-                             bool hitErrorBarOnly, bool ignoreCombo, bool ignoreScore) {
+                             bool hitErrorBarOnly, bool ignoreCombo, bool ignoreScore, bool ignoreAccuracy) {
     // current combo, excluding the current hitobject which caused the addHitResult() call
     const int scoreComboMultiplier = Mc::max(this->iCombo - 1, 0);
 
@@ -140,6 +152,8 @@ void LiveScore::addHitResult(GameplayJudge *judge, LiveHitResult hit, i32 delta,
                 debugLog("Unexpected hitresult {:d}", static_cast<unsigned int>(hit));
                 break;
         }
+
+        if(this->bUsedLazerMode && !ignoreAccuracy) this->addLazerAccuracyResult(hit);
     }
 
     // add hitValue to score, recalculate score v1
@@ -158,7 +172,11 @@ void LiveScore::addHitResult(GameplayJudge *judge, LiveHitResult hit, i32 delta,
     const float percent50s = this->iNum50s / totalNumHits;
 
     // recalculate accuracy
-    if(((totalHitPoints == 0.0f || totalNumHits == 0.0f) && this->hitresults.size() < 1) || totalNumHits <= 0.0f)
+    if(this->bUsedLazerMode) {
+        this->fAccuracy = (this->fLazerAccuracyDenominator > 0.0
+                               ? (float)(this->fLazerAccuracyNumerator / this->fLazerAccuracyDenominator)
+                               : 1.0f);
+    } else if(((totalHitPoints == 0.0f || totalNumHits == 0.0f) && this->hitresults.size() < 1) || totalNumHits <= 0.0f)
         this->fAccuracy = 1.0f;
     else
         this->fAccuracy = totalHitPoints / totalNumHits;
@@ -177,20 +195,90 @@ void LiveScore::addHitResult(GameplayJudge *judge, LiveHitResult hit, i32 delta,
         }
     }
 
-    // recalculate grade
-    this->grade = ScoreGrade::D;
+    // recalculate score (lazer) - completely separate from ScoreV2
+    if(this->bUsedLazerMode) {
+        double lazerBaseScore = 0.0;
+        switch(hit) {
+            case LiveHitResult::HIT_300:
+            case LiveHitResult::HIT_300G:
+            case LiveHitResult::HIT_300K:
+                lazerBaseScore = 300.0;
+                break;
+            case LiveHitResult::HIT_100:
+            case LiveHitResult::HIT_100K:
+                lazerBaseScore = 100.0;
+                break;
+            case LiveHitResult::HIT_50:
+                lazerBaseScore = 50.0;
+                break;
+            case LiveHitResult::HIT_MISS:
+            case LiveHitResult::HIT_MISS_SLIDERBREAK:
+            case LiveHitResult::HIT_SLIDEREND_MISS:
+                lazerBaseScore = 0.0;
+                break;
+            default:
+                break;
+        }
 
+        // combo portion: baseScore * sqrt(combo)
+        this->dLazerComboPortion += lazerBaseScore * std::sqrt((double)this->iCombo);
+
+        // base score tracking for accuracy
+        double maxBaseScore = 0.0;
+        switch(hit) {
+            case LiveHitResult::HIT_300:
+            case LiveHitResult::HIT_300G:
+            case LiveHitResult::HIT_300K:
+            case LiveHitResult::HIT_100:
+            case LiveHitResult::HIT_100K:
+            case LiveHitResult::HIT_50:
+            case LiveHitResult::HIT_MISS:
+            case LiveHitResult::HIT_MISS_SLIDERBREAK:
+            case LiveHitResult::HIT_SLIDEREND_MISS:
+                maxBaseScore = 300.0;
+                break;
+            default:
+                break;
+        }
+        this->dLazerMaxBaseScore += maxBaseScore;
+        this->dLazerCurrentBaseScore += lazerBaseScore;
+
+        // lazer formula: 500000 * accuracy * comboProgress + 500000 * accuracy^5 * accuracyProgress + bonusPortion
+        const double accuracy = this->dLazerMaxBaseScore > 0.0
+                                    ? this->dLazerCurrentBaseScore / this->dLazerMaxBaseScore
+                                    : 1.0;
+        const double comboProgress = judge->dLazerMaxComboPortion > 0.0
+                                         ? this->dLazerComboPortion / judge->dLazerMaxComboPortion
+                                         : 1.0;
+        const double accuracyProgress = judge->iLazerMaxAccuracyJudgements > 0
+                                            ? (double)this->iLazerCurrentAccuracyJudgements /
+                                                  judge->iLazerMaxAccuracyJudgements
+                                            : 1.0;
+        this->iLazerScore =
+            (u64)std::round(500000.0 * accuracy * comboProgress +
+                            500000.0 * std::pow(accuracy, 5.0) * accuracyProgress +
+                            this->dLazerBonusPortion);
+    }
+
+    // recalculate grade
     bool hd = this->mods.has(ModFlags::Hidden);
     bool fl = this->mods.has(ModFlags::Flashlight);
 
-    if(percent300s > 0.6f) this->grade = ScoreGrade::C;
-    if((percent300s > 0.7f && this->iNumMisses == 0) || (percent300s > 0.8f)) this->grade = ScoreGrade::B;
-    if((percent300s > 0.8f && this->iNumMisses == 0) || (percent300s > 0.9f)) this->grade = ScoreGrade::A;
-    if(percent300s > 0.9f && percent50s <= 0.01f && this->iNumMisses == 0) {
-        this->grade = (hd || fl) ? ScoreGrade::SH : ScoreGrade::S;
-    }
-    if(this->iNumMisses == 0 && this->iNum50s == 0 && this->iNum100s == 0) {
-        this->grade = (hd || fl) ? ScoreGrade::XH : ScoreGrade::X;
+    if(this->bUsedLazerMode) {
+        this->grade =
+            calculateLazerGrade(this->fAccuracy, this->iNum100s, this->iNum50s, this->iNumMisses, hd, fl);
+    } else {
+        this->grade = ScoreGrade::D;
+
+        if(percent300s > 0.6f) this->grade = ScoreGrade::C;
+        if((percent300s > 0.7f && this->iNumMisses == 0) || (percent300s > 0.8f)) this->grade = ScoreGrade::B;
+        if((percent300s > 0.8f && this->iNumMisses == 0) || (percent300s > 0.9f)) this->grade = ScoreGrade::A;
+        if(percent300s > 0.9f && percent50s <= 0.01f && this->iNumMisses == 0) {
+            this->grade = (hd || fl) ? ScoreGrade::SH : ScoreGrade::S;
+        }
+        if(this->iNumMisses == 0 && this->iNum50s == 0 && this->iNum100s == 0) {
+            this->grade = (hd || fl) ? ScoreGrade::XH : ScoreGrade::X;
+        }
     }
 
     this->fUnstableRateSpeedMultiplier = judge->getSpeedMultiplier();
@@ -318,17 +406,98 @@ void LiveScore::addHitResultComboEnd(LiveHitResult hit) {
     }
 }
 
-void LiveScore::addSliderBreak() {
-    this->iCombo = 0;
-    this->iNumSliderBreaks++;
+void LiveScore::addLazerAccuracyResult(LiveHitResult hit) {
+    if(!this->bUsedLazerMode) return;
 
+    switch(hit) {
+        case LiveHitResult::HIT_50:
+            this->fLazerAccuracyNumerator += 50.0;
+            this->fLazerAccuracyDenominator += 300.0;
+            break;
+        case LiveHitResult::HIT_100:
+            this->fLazerAccuracyNumerator += 100.0;
+            this->fLazerAccuracyDenominator += 300.0;
+            break;
+        case LiveHitResult::HIT_300:
+            this->fLazerAccuracyNumerator += 300.0;
+            this->fLazerAccuracyDenominator += 300.0;
+            break;
+        case LiveHitResult::HIT_MISS:
+            this->fLazerAccuracyDenominator += 300.0;
+            break;
+        default:
+            return;
+    }
+
+    this->fAccuracy = (float)(this->fLazerAccuracyNumerator / this->fLazerAccuracyDenominator);
+    this->onScoreChange();
+}
+
+void LiveScore::addLazerSliderTailAccuracy(bool hit) {
+    if(!this->bUsedLazerMode) return;
+
+    this->fLazerAccuracyDenominator += 150.0;
+    if(hit) {
+        this->fLazerAccuracyNumerator += 150.0;
+        this->iNumSliderEndsHit++;
+    } else {
+        this->iCountSliderEndsDropped++;
+    }
+
+    // lazer scoring: slider tail = 150 base score, affects accuracy, goes to combo portion
+    if(hit) {
+        this->dLazerComboPortion += 150.0 * std::sqrt((double)this->iCombo);
+        this->dLazerCurrentBaseScore += 150.0;
+    }
+    this->dLazerMaxBaseScore += 150.0;
+    this->iLazerCurrentAccuracyJudgements++;
+
+    this->fAccuracy = (float)(this->fLazerAccuracyNumerator / this->fLazerAccuracyDenominator);
+    this->onScoreChange();
+}
+
+void LiveScore::addSliderBreak(bool countAsSliderBreak) {
+    this->iCombo = 0;
+    if(countAsSliderBreak) this->iNumSliderBreaks++;
+
+    this->onScoreChange();
+}
+
+void LiveScore::addLazerLargeTickMiss() {
+    if(!this->bUsedLazerMode) return;
+    this->iNumSliderTickMisses++;
+    this->onScoreChange();
+}
+
+void LiveScore::addLazerSliderTickResult(bool hit) {
+    if(!this->bUsedLazerMode) return;
+
+    // LargeTickHit contributes 30 base accuracy points.
+    this->fLazerAccuracyDenominator += 30.0;
+    if(hit)
+        this->fLazerAccuracyNumerator += 30.0;
+    else
+        this->iNumSliderTickMisses++;
+
+    // lazer scoring: large tick = 30 base score, affects accuracy, goes to combo portion
+    if(hit) {
+        this->dLazerComboPortion += 30.0 * std::sqrt((double)this->iCombo);
+        this->dLazerCurrentBaseScore += 30.0;
+    }
+    this->dLazerMaxBaseScore += 30.0;
+    this->iLazerCurrentAccuracyJudgements++;
+
+    this->fAccuracy = (float)(this->fLazerAccuracyNumerator / this->fLazerAccuracyDenominator);
     this->onScoreChange();
 }
 
 void LiveScore::addPoints(int points, bool isSpinner) {
     this->iScoreV1 += (u64)points;
 
-    if(isSpinner) this->iBonusPoints += points;  // only used for scorev2 calculation currently
+    if(isSpinner) {
+        this->iBonusPoints += points;  // only used for scorev2 calculation currently
+        if(this->bUsedLazerMode) this->dLazerBonusPortion += (double)points;
+    }
 
     this->onScoreChange();
 }
@@ -489,6 +658,23 @@ float LiveScore::calculateAccuracy(int num300s, int num100s, int num50s, int num
     return 0.0f;
 }
 
+ScoreGrade LiveScore::calculateLazerGrade(float accuracy, int num100s, int num50s, int numMisses, bool modHidden,
+                                          bool modFlashlight) {
+    if(numMisses == 0 && num50s == 0 && num100s == 0)
+        return (modHidden || modFlashlight) ? ScoreGrade::XH : ScoreGrade::X;
+    if(accuracy >= 0.95f)
+        return numMisses > 0 ? ScoreGrade::A : ((modHidden || modFlashlight) ? ScoreGrade::SH : ScoreGrade::S);
+    if(accuracy >= 0.9f) return ScoreGrade::A;
+    if(accuracy >= 0.8f) return ScoreGrade::B;
+    if(accuracy >= 0.7f) return ScoreGrade::C;
+    return ScoreGrade::D;
+}
+
+f32 FinishedScore::get_accuracy() const {
+    if(this->accuracy >= 0.f) return this->accuracy;
+    return LiveScore::calculateAccuracy(this->num300s, this->num100s, this->num50s, this->numMisses);
+}
+
 // fwd decl to avoid including DifficultyCalculator.h
 namespace neomod::DiffCalc {
 extern const u32 PP_ALGORITHM_VERSION;
@@ -513,6 +699,10 @@ f64 FinishedScore::get_or_calc_pp(const DatabaseBeatmap *map) {
                                       .num50s = this->num50s,
 
                                       .legacyTotalScore = (u32)this->score,
+                                      .countSliderEndsDropped = this->countSliderEndsDropped,
+                                      .countSliderTickMisses = this->numSliderTickMisses,
+                                      .accuracy = this->accuracy,
+                                      .usedLazerMode = this->usedLazerMode,
 
                                       .scoreFromMcOsu = this->is_mcosu_imported()};
 
@@ -542,6 +732,12 @@ f64 FinishedScore::get_pp() const {
 }
 
 ScoreGrade FinishedScore::calculate_grade() const {
+    if(this->usedLazerMode && this->accuracy >= 0.f) {
+        return LiveScore::calculateLazerGrade(this->accuracy, this->num100s, this->num50s, this->numMisses,
+                                              this->mods.has(ModFlags::Hidden),
+                                              this->mods.has(ModFlags::Flashlight));
+    }
+
     float totalNumHits = this->numMisses + this->num50s + this->num100s + this->num300s;
     bool modHidden = (this->mods.has(ModFlags::Hidden));
     bool modFlashlight = (this->mods.has(ModFlags::Flashlight));

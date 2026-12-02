@@ -69,6 +69,7 @@ class GameplayJudge final {
         virtual void onHitResult(i32 object, LiveHitResult hit, i32 delta, bool timed);
         virtual void onComboBreak();  // called right before the combo is reset
         virtual void onExtraClick();  // a click that hit nothing and wasn't punished
+        virtual void onMissedClick(const Click &click, bool isSpinner);
         virtual void onHealthGain(f64 healthBefore);
         virtual bool onFail(bool byMods);  // byMods true when fail is caused by Perfect/SuddenDeath
     };
@@ -201,8 +202,8 @@ class GameplayJudge final {
     // for the hitobjects to report what they judged
     LiveHitResult addHitResult(i32 object, LiveHitResult hit, i32 delta, bool isEndOfCombo = false,
                                bool ignoreOnHitErrorBar = false, bool hitErrorBarOnly = false, bool ignoreCombo = false,
-                               bool ignoreScore = false, bool ignoreHealth = false);
-    void addSliderBreak();
+                               bool ignoreScore = false, bool ignoreHealth = false, bool ignoreAccuracy = false);
+    void addSliderBreak(bool countAsSliderBreak = true);
     void addScorePoints(int points, bool isSpinner = false);
 
     // and what they play and show besides that (see Listener)
@@ -228,6 +229,8 @@ class GameplayJudge final {
     f64 fHpMultiplierNormal = 1.0;
     i32 iMaxPossibleCombo = 0;
     u32 iScoreV2ComboPortionMaximum = 0;
+    double dLazerMaxComboPortion = 0.0;
+    int iLazerMaxAccuracyJudgements = 0;
     u32 nb_hitobjects = 0;
     f32 fHitcircleDiameter = 0.f;
     f32 fRawHitcircleDiameter = 0.f;
@@ -249,7 +252,8 @@ class GameplayJudge final {
     void addObjectHitResult(u32 i, LiveHitResult result, i32 delta, bool isEndOfCombo, vec2 posRaw,
                             f32 targetDelta = 0.0f, f32 targetAngle = 0.0f, bool ignoreOnHitErrorBar = false,
                             bool ignoreCombo = false, bool ignoreHealth = false,
-                            bool addObjectDurationToSkinAnimationTimeStartOffset = true);
+                            bool addObjectDurationToSkinAnimationTimeStartOffset = true,
+                            bool ignoreAccuracy = false);
     // shows a hit result at posRaw without judging anything
     void showHitResult(u32 i, LiveHitResult result, i32 delta, vec2 posRaw,
                        bool addObjectDurationToSkinAnimationTimeStartOffset);
@@ -272,6 +276,8 @@ class GameplayJudge final {
     void hitSliderTick(u32 i, const neomod::SliderClick &click);
     void resetSlider(u32 i, i32 curPosMS);
     void addSliderHitAnim(u32 i, u8 typeFlags, f32 duration);
+    [[nodiscard]] bool hasPartiallyHitSlider(u32 i) const;
+    void judgeLazerSliderTail(u32 i, bool hit);
     // whatever changes the cursor position or the keys that count calls this
     void updateSliderTracking(u32 i);
     [[nodiscard]] bool isSliderHeld(u32 i) const;  // special logic to disallow hold tapping

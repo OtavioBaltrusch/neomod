@@ -154,6 +154,37 @@ std::string Database::getDBPath(DatabaseType db_type) {
     std::unreachable();
 }
 
+namespace {
+// These are customMcOsuPort score database format IDs, not neomod release versions.
+constexpr u32 CUSTOM_MCOSU_SCORE_DB_LAZER_FORMAT = 20260309;
+constexpr u32 CUSTOM_MCOSU_SCORE_DB_TAIL_ACCURACY_FORMAT = 20260312;
+constexpr u32 CUSTOM_MCOSU_SCORE_DB_PEAK_PP_FORMAT = 20260315;
+constexpr u32 CUSTOM_MCOSU_SCORE_DB_FORMAT = 20260316;
+
+bool isCustomMcOsuScoresDB(std::string_view db_path) {
+    ByteBufferedFile::Reader dbr{db_path};
+    const u32 db_version = dbr.read<u32>();
+    if(db_version < CUSTOM_MCOSU_SCORE_DB_LAZER_FORMAT || db_version > CUSTOM_MCOSU_SCORE_DB_FORMAT) return false;
+
+    const u32 nb_beatmaps = dbr.read<u32>();
+    if(!dbr.good() || nb_beatmaps == 0) return false;
+
+    const std::string hash = dbr.read_string();
+    if(!dbr.good() || hash.size() != 32) return false;
+
+    const u32 nb_scores = dbr.read<u32>();
+    if(!dbr.good() || nb_scores == 0) return false;
+
+    const u8 gamemode = dbr.read<u8>();
+    dbr.skip<u32>();  // score version
+    const u64 unix_timestamp = dbr.read<u64>();
+    constexpr u64 latest_plausible_score_time = 4102444800ULL;  // 2100-01-01
+
+    return dbr.good() && (gamemode == 0 || gamemode == 0xa9) && unix_timestamp > 0 &&
+           unix_timestamp <= latest_plausible_score_time;
+}
+}  // namespace
+
 // static helper (for figuring out the type of external databases to be imported)
 Database::DatabaseType Database::getDBType(std::string_view db_path) {
     std::string db_name = Environment::getFileNameFromFilePath(db_path);
@@ -178,6 +209,8 @@ Database::DatabaseType Database::getDBType(std::string_view db_path) {
         if(!score_db.good() || db_version == 0) {
             return INVALID_DB;
         }
+
+        if(isCustomMcOsuScoresDB(db_path)) return MCNEOMOD_SCORES;
 
         if(db_version == 20210106 || db_version == 20210108 || db_version == 20210110) {
             // McOsu 100%!
@@ -2259,6 +2292,15 @@ void Database::loadScores(std::string_view dbPath) {
             sc.numHitObjects = (int)dbr.read<u32>();
             sc.numCircles = (int)dbr.read<u32>();
 
+            if(db_version >= 20261128) {
+                sc.countSliderEndsDropped = dbr.read<i32>();
+                sc.topPP = dbr.read<f32>();
+                sc.usedLazerMode = dbr.read<u8>() != 0;
+            }
+            if(db_version >= 20261129) sc.accuracy = dbr.read<f32>();
+            if(db_version >= 20261130) sc.numSliderTickMisses = dbr.read<i32>();
+            if(sc.usedLazerMode && db_version < 20261131) sc.numSliderTickMisses = -1;
+
             sc.beatmap_hash = beatmap_hash;
 
             this->addScoreRaw(sc);
@@ -2326,7 +2368,8 @@ void Database::loadOldMcNeomodScores(std::string_view dbPath) {
     }
 
     u32 nb_imported = 0;
-    const bool is_mcosu = (db_version == 20210106 || db_version == 20210108 || db_version == 20210110);
+    const bool is_mcosu = (db_version == 20210106 || db_version == 20210108 || db_version == 20210110) ||
+                          isCustomMcOsuScoresDB(dbPath);
     const bool is_neomod =
         !is_mcosu && db_version > 20210110;  // if it's older, it can't be neomod (too old mcosu database)
 
@@ -2402,12 +2445,9 @@ void Database::loadOldMcNeomodScores(std::string_view dbPath) {
             this->loading_progress = (f32)Mc::clamp(progress_float, 0.01, 0.99);
 
             const std::string md5hash_str = dbr.read_string();
-            if(md5hash_str.length() < 32) {
-                debugLog("WARNING: Invalid score on beatmap {:d} with md5hash_str.length() = {:d}!", b,
+            if(md5hash_str.length() != 32) {
+                debugLog("ERROR: Invalid score hash on beatmap {:d} (length {:d}); stopping import.", b,
                          md5hash_str.length());
-                continue;
-            } else if(md5hash_str.length() > 32) {
-                debugLog("ERROR: Corrupt score database/entry detected, stopping.");
                 break;
             }
 
@@ -2432,6 +2472,15 @@ void Database::loadOldMcNeomodScores(std::string_view dbPath) {
                     if(scoreVersion > 20180722) {
                         // maxPossibleCombos
                         bytesToSkipUntilNextScore += sizeof(int32_t) * 3;
+                    }
+                    if(db_version >= CUSTOM_MCOSU_SCORE_DB_LAZER_FORMAT) {
+                        bytesToSkipUntilNextScore += sizeof(uint8_t);
+                    }
+                    if(db_version >= CUSTOM_MCOSU_SCORE_DB_TAIL_ACCURACY_FORMAT) {
+                        bytesToSkipUntilNextScore += sizeof(f32) + sizeof(i32);
+                    }
+                    if(db_version >= CUSTOM_MCOSU_SCORE_DB_PEAK_PP_FORMAT) {
+                        bytesToSkipUntilNextScore += sizeof(f32);
                     }
                     dbr.skip_bytes(bytesToSkipUntilNextScore);
                     dbr.skip_string();  // experimentalMods
@@ -2475,6 +2524,17 @@ void Database::loadOldMcNeomodScores(std::string_view dbPath) {
                     numCircles = dbr.read<int32_t>();
                 }
 
+                bool usedLazerMode = false;
+                f32 accuracy = -1.0f;
+                i32 countSliderEndsDropped = 0;
+                f32 topPP = pp;
+                if(db_version >= CUSTOM_MCOSU_SCORE_DB_LAZER_FORMAT) usedLazerMode = dbr.read<u8>() != 0;
+                if(db_version >= CUSTOM_MCOSU_SCORE_DB_TAIL_ACCURACY_FORMAT) {
+                    accuracy = dbr.read<f32>();
+                    countSliderEndsDropped = dbr.read<i32>();
+                }
+                if(db_version >= CUSTOM_MCOSU_SCORE_DB_PEAK_PP_FORMAT) topPP = dbr.read<f32>();
+
                 const std::string experimentalModsConVars = dbr.read_string();
 
                 if(gamemode == 0x0 || (db_version > 20210103 &&
@@ -2509,6 +2569,10 @@ void Database::loadOldMcNeomodScores(std::string_view dbPath) {
                     sc.ppv2_total_stars = starsTomTotal;
                     sc.ppv2_aim_stars = starsTomAim;
                     sc.ppv2_speed_stars = starsTomSpeed;
+                    sc.topPP = Mc::max(topPP, pp);
+                    sc.usedLazerMode = usedLazerMode;
+                    sc.accuracy = accuracy;
+                    sc.countSliderEndsDropped = countSliderEndsDropped;
                     sc.mods.speed = speedMultiplier;
                     sc.mods.cs_override = CS;
                     sc.mods.ar_override = AR;
@@ -2714,6 +2778,11 @@ void Database::saveScores() {
             dbr.write<u32>(score.maxPossibleCombo);
             dbr.write<u32>(score.numHitObjects);
             dbr.write<u32>(score.numCircles);
+            dbr.write<i32>(score.countSliderEndsDropped);
+            dbr.write<f32>(score.topPP);
+            dbr.write<u8>(score.usedLazerMode ? 1 : 0);
+            dbr.write<f32>(score.accuracy);
+            dbr.write<i32>(score.numSliderTickMisses);
         }
     }
 

@@ -322,6 +322,28 @@ void RankingScreen::draw() {
         this->drawModImage(skin->*imgMemb, modPos, modPosMax);
     }
 
+    if(m_impl->storedScore.usedLazerMode) {
+        McFont *badgeFont = osu->getSubTitleFont();
+        const float badgeHeight = Osu::getUIScale(26);
+        const float textScale = (badgeHeight / badgeFont->getHeight()) * 0.6f;
+        const float padding = Osu::getUIScale(5);
+        const float badgeWidth = badgeFont->getStringWidth(_("Lazer")) * textScale + padding * 2.0f;
+        const float badgeX = modPos.x - badgeWidth - Osu::getUIScale(12);
+        const float badgeY = modPosStart.y + Osu::getUIScale(18) - badgeHeight * 0.5f;
+
+        g->setColor(0xcc713d5a);
+        g->fillRect(badgeX, badgeY, badgeWidth, badgeHeight);
+        g->pushTransform();
+        {
+            g->scale(textScale, textScale);
+            g->translate(badgeX + padding,
+                         badgeY + badgeHeight * 0.5f + badgeFont->getHeight() * textScale * 0.35f);
+            g->setColor(0xffffffff);
+            g->drawString(badgeFont, _("Lazer"));
+        }
+        g->popTransform();
+    }
+
     // draw experimental mods
     if(m_impl->extraMods.size() > 0) {
         McFont *experimentalModFont = osu->getSubTitleFont();
@@ -381,6 +403,27 @@ void RankingScreen::draw() {
             g->drawString(osu->getTitleFont(), ppString);
         }
         g->popTransform();
+
+        if(m_impl->storedScore.topPP > 0.f) {
+            const std::string topPPString =
+                fmt::format("Top: {:d}pp", (int)std::round(m_impl->storedScore.topPP));
+            auto *font = osu->getTitleFont();
+            const float finalPPWidth = font->getStringWidth(ppString);
+            const float topPPWidth = font->getStringWidth(topPPString);
+            const vec2 topPPPos{ppPos.x + (finalPPWidth - topPPWidth) / 2.f,
+                                ppPos.y + font->getHeight()};
+
+            g->pushTransform();
+            {
+                g->translate((int)topPPPos.x + 2, (int)topPPPos.y + 2);
+                g->setColor(0xff000000);
+                g->drawString(font, topPPString);
+                g->translate(-2, -2);
+                g->setColor(0xffffffff);
+                g->drawString(font, topPPString);
+            }
+            g->popTransform();
+        }
     }
 }
 
@@ -390,7 +433,9 @@ void RankingScreen::tick() {
 
     // (the database learns about a play's changed file after the play)
     if(const DatabaseBeatmap *map = db->getBeatmapDifficulty(m_impl->storedScore.beatmap_hash)) {
-        m_impl->songInfo->setFromBeatmap(map);
+        const auto &score = m_impl->storedScore;
+        const f32 bpmSpeed = score.has_legacy_score_id() || score.is_mcosu_imported() ? 1.f : score.mods.speed;
+        m_impl->songInfo->setFromBeatmap(map, bpmSpeed);
         m_impl->songInfoPending = false;
     }
 }
@@ -418,11 +463,24 @@ void RankingScreen::updateInput(CBaseUIEventCtx &c) {
             auto &sc = m_impl->storedScore;
             const DatabaseBeatmap *map = db->getBeatmapDifficulty(sc.beatmap_hash);
             tto->addLine(tformat("{:.2f}pp", sc.get_or_calc_pp(map)));
+            if(sc.usedLazerMode) {
+                tto->addLine(_("Scoring: Lazer"));
+                tto->addLine(tformat("Slider ends dropped: {}", sc.countSliderEndsDropped));
+                if(sc.numSliderTickMisses >= 0)
+                    tto->addLine(tformat("Slider ticks missed: {}", sc.numSliderTickMisses));
+                else
+                    tto->addLine(_("Slider tick misses: unknown"));
+            }
+            if(sc.topPP > 0.f) tto->addLine(tformat("Top PP: {:.2f}pp", sc.topPP));
             if(sc.ppv2_total_stars > 0.0) {
                 tto->addLine(tformat("Stars: {:.2f} ({:.2f} aim, {:.2f} speed)", sc.ppv2_total_stars, sc.ppv2_aim_stars,
                                      sc.ppv2_speed_stars));
             }
-            tto->addLine(tformat("Speed: {:.3g}x", sc.mods.speed));
+            tto->addLine(tformat("Speed: {:.5g}x", sc.mods.speed));
+            if(std::abs(sc.mods.speed - 1.0f) > 0.0001f && !sc.has_legacy_score_id() && !sc.is_mcosu_imported()) {
+                if(const auto bpm = ScoreButton::getAdjustedCommonBPM(map, sc.mods.speed))
+                    tto->addLine(tformat("BPM: {}", fmt::format("{}", *bpm)));
+            }
 
             if(map) {
                 const f32 AR = GameRules::arWithSpeed(sc.mods.get_naive_ar(map), sc.mods.speed);
@@ -489,7 +547,8 @@ void RankingScreen::setScore(const FinishedScore &newscore) {
     // comes back to this screen, and not every score names its map (an instant replay's doesn't)
     sc.map = nullptr;
     const DatabaseBeatmap *map = db->getBeatmapDifficulty(sc.beatmap_hash);
-    m_impl->songInfo->setFromBeatmap(map);
+    const f32 bpmSpeed = sc.has_legacy_score_id() || sc.is_mcosu_imported() ? 1.f : sc.mods.speed;
+    m_impl->songInfo->setFromBeatmap(map, bpmSpeed);
     m_impl->songInfoPending = map == nullptr;
 
     const std::string scorePlayer =

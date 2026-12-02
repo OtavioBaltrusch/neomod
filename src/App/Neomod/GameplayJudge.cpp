@@ -42,6 +42,7 @@ void GameplayJudge::Listener::addTargetHit(f32 /*delta*/, f32 /*angle*/) {}
 void GameplayJudge::Listener::onHitResult(i32 /*object*/, LiveHitResult /*hit*/, i32 /*delta*/, bool /*timed*/) {}
 void GameplayJudge::Listener::onComboBreak() {}
 void GameplayJudge::Listener::onExtraClick() {}
+void GameplayJudge::Listener::onMissedClick(const Click & /*click*/, bool /*isSpinner*/) {}
 void GameplayJudge::Listener::onHealthGain(f64 /*healthBefore*/) {}
 bool GameplayJudge::Listener::onFail(bool /*byMods*/) { return true; }
 
@@ -317,7 +318,8 @@ void GameplayJudge::missObject(u32 i, i32 curPosMS) {
 
 void GameplayJudge::addObjectHitResult(u32 i, LiveHitResult result, i32 delta, bool isEndOfCombo, vec2 posRaw,
                                        f32 targetDelta, f32 targetAngle, bool ignoreOnHitErrorBar, bool ignoreCombo,
-                                       bool ignoreHealth, bool addObjectDurationToSkinAnimationTimeStartOffset) {
+                                       bool ignoreHealth, bool addObjectDurationToSkinAnimationTimeStartOffset,
+                                       bool ignoreAccuracy) {
     if(this->getMods().has(ModFlags::Target) && result != LiveHitResult::HIT_MISS && targetDelta >= 0.0f) {
         const f32 p300 = cv::mod_target_300_percent.getFloat();
         const f32 p100 = cv::mod_target_100_percent.getFloat();
@@ -336,7 +338,7 @@ void GameplayJudge::addObjectHitResult(u32 i, LiveHitResult result, i32 delta, b
     }
 
     const LiveHitResult returnedHit = this->addHitResult((i32)i, result, delta, isEndOfCombo, ignoreOnHitErrorBar,
-                                                         false, ignoreCombo, false, ignoreHealth);
+                                                         false, ignoreCombo, false, ignoreHealth, ignoreAccuracy);
     this->showHitResult(i, returnedHit != LiveHitResult::HIT_MISS ? returnedHit : result, delta, posRaw,
                         addObjectDurationToSkinAnimationTimeStartOffset);
 }
@@ -525,6 +527,7 @@ void GameplayJudge::updateSlider(u32 i, i32 curPosMS) {
     }
 
     const ModFlags curIFaceMods = this->getMods().flags;
+    const bool lazerMode = this->score.getUsedLazerMode();
 
     s.curPoint = this->osuCoords2Pixels(s.curPointRaw);
 
@@ -664,21 +667,30 @@ void GameplayJudge::updateSlider(u32 i, i32 curPosMS) {
                     // force miss the end once, if it has not already been force missed by notelock
                     if(s.endResult == LiveHitResult::HIT_NULL) {
                         // force miss endcircle
-                        this->addSliderBreak();
+                        this->addSliderBreak(
+                            !lazerMode || (s.startResult != LiveHitResult::HIT_NULL &&
+                                           s.startResult != LiveHitResult::HIT_MISS));
 
                         s.heldTillEnd = false;
                         s.heldTillEndForLenienceHack = false;
                         s.heldTillEndForLenienceHackCheck = true;
                         s.endResult = LiveHitResult::HIT_MISS;
 
-                        // end of combo, ignore in hiterrorbar, ignore combo, subtract health
-                        const LiveHitResult returnedHit = this->addHitResult(
-                            (i32)i, s.endResult, 0, (bool)objs.endsCombo[i], true, false, true, false, false);
+                        if(lazerMode) {
+                            this->addHitResult((i32)i, LiveHitResult::HIT_MISS_SLIDERBREAK, 0, false, true, true, true,
+                                               true, false);  // only subtract health
+                            this->judgeLazerSliderTail(i, false);
+                        } else {
+                            // end of combo, ignore in hiterrorbar, ignore combo, subtract health
+                            const LiveHitResult returnedHit = this->addHitResult(
+                                (i32)i, s.endResult, 0, (bool)objs.endsCombo[i], true, false, true, false, false);
 
-                        // scorev2 shows the head result, so only show the miss if it changed the slider result
-                        if(!flags::has<ModFlags::ScoreV2>(curIFaceMods) || s.endResult != s.startResult)
-                            this->showHitResult(i, returnedHit != LiveHitResult::HIT_MISS ? returnedHit : s.endResult,
-                                                0, objs.rawPosAt(i, objs.endTimes[i]), true);
+                            // scorev2 shows the head result, so only show the miss if it changed the slider result
+                            if(!flags::has<ModFlags::ScoreV2>(curIFaceMods) || s.endResult != s.startResult)
+                                this->showHitResult(i,
+                                                    returnedHit != LiveHitResult::HIT_MISS ? returnedHit : s.endResult,
+                                                    0, objs.rawPosAt(i, objs.endTimes[i]), true);
+                        }
                     }
                 }
             }
@@ -734,7 +746,7 @@ void GameplayJudge::updateSlider(u32 i, i32 curPosMS) {
                     // this may happen (if the slider time is shorter than the miss window of the startcircle)
                     if(s.startResult == LiveHitResult::HIT_NULL) {
                         // we still want to cause a sliderbreak in this case!
-                        this->addSliderBreak();
+                        this->addSliderBreak(!lazerMode);
 
                         // special case: missing the startcircle drains HIT_MISS_SLIDERBREAK health (and not HIT_MISS
                         // health)
@@ -752,47 +764,66 @@ void GameplayJudge::updateSlider(u32 i, i32 curPosMS) {
                     s.heldTillEnd = s.heldTillEndForLenienceHack;
                     s.endResult = s.heldTillEnd ? LiveHitResult::HIT_300 : LiveHitResult::HIT_MISS;
 
-                    // handle total slider result (currently startcircle + repeats + ticks + endcircle)
-                    // clicks = (repeats + ticks)
-                    const f32 numMaxPossibleHits = 1 + s.clicks.size() + 1;
-                    f32 numActualHits = 0;
+                    if(lazerMode) {
+                        this->judgeLazerSliderTail(i, s.endResult != LiveHitResult::HIT_MISS);
+                        if(!s.heldTillEnd && cv::slider_end_miss_breaks_combo.getBool())
+                            this->addSliderBreak(false);
+                        s.endResult = s.startResult;
+                    } else {
+                        // handle total slider result (currently startcircle + repeats + ticks + endcircle)
+                        // clicks = (repeats + ticks)
+                        const f32 numMaxPossibleHits = 1 + s.clicks.size() + 1;
+                        f32 numActualHits = 0;
 
-                    if(s.startResult != LiveHitResult::HIT_MISS) numActualHits++;
-                    if(s.endResult != LiveHitResult::HIT_MISS) numActualHits++;
+                        if(s.startResult != LiveHitResult::HIT_MISS) numActualHits++;
+                        if(s.endResult != LiveHitResult::HIT_MISS) numActualHits++;
 
-                    for(auto &click : s.clicks) {
-                        if(click.successful) numActualHits++;
+                        for(auto &click : s.clicks) {
+                            if(click.successful) numActualHits++;
+                        }
+
+                        const f32 percent = numActualHits / numMaxPossibleHits;
+
+                        const bool allow300 = (flags::has<ModFlags::ScoreV2>(curIFaceMods))
+                                                  ? (s.startResult == LiveHitResult::HIT_300)
+                                                  : true;
+                        const bool allow100 =
+                            (flags::has<ModFlags::ScoreV2>(curIFaceMods))
+                                ? (s.startResult == LiveHitResult::HIT_300 || s.startResult == LiveHitResult::HIT_100)
+                                : true;
+
+                        // rewrite s.endResult as the whole slider result, then use it for the final hitSlider()
+                        if(percent >= 0.999f && allow300)
+                            s.endResult = LiveHitResult::HIT_300;
+                        else if(percent >= 0.5f && allow100 && !flags::has<ModFlags::Ming3012>(curIFaceMods) &&
+                                !flags::has<ModFlags::No100s>(curIFaceMods))
+                            s.endResult = LiveHitResult::HIT_100;
+                        else if(percent > 0.0f && !flags::has<ModFlags::No100s>(curIFaceMods) &&
+                                !flags::has<ModFlags::No50s>(curIFaceMods))
+                            s.endResult = LiveHitResult::HIT_50;
+                        else
+                            s.endResult = LiveHitResult::HIT_MISS;
+
+                        // debugLog("percent = {:f}", percent);
+
+                        if(!s.heldTillEnd && cv::slider_end_miss_breaks_combo.getBool())
+                            this->addSliderBreak();
                     }
-
-                    const f32 percent = numActualHits / numMaxPossibleHits;
-
-                    const bool allow300 = (flags::has<ModFlags::ScoreV2>(curIFaceMods))
-                                              ? (s.startResult == LiveHitResult::HIT_300)
-                                              : true;
-                    const bool allow100 =
-                        (flags::has<ModFlags::ScoreV2>(curIFaceMods))
-                            ? (s.startResult == LiveHitResult::HIT_300 || s.startResult == LiveHitResult::HIT_100)
-                            : true;
-
-                    // rewrite s.endResult as the whole slider result, then use it for the final this->hitSlider(i, )
-                    if(percent >= 0.999f && allow300)
-                        s.endResult = LiveHitResult::HIT_300;
-                    else if(percent >= 0.5f && allow100 && !flags::has<ModFlags::Ming3012>(curIFaceMods) &&
-                            !flags::has<ModFlags::No100s>(curIFaceMods))
-                        s.endResult = LiveHitResult::HIT_100;
-                    else if(percent > 0.0f && !flags::has<ModFlags::No100s>(curIFaceMods) &&
-                            !flags::has<ModFlags::No50s>(curIFaceMods))
-                        s.endResult = LiveHitResult::HIT_50;
-                    else
-                        s.endResult = LiveHitResult::HIT_MISS;
-
-                    // debugLog("percent = {:f}", percent);
-
-                    if(!s.heldTillEnd && cv::slider_end_miss_breaks_combo.getBool()) this->addSliderBreak();
                 } else
                     isEndResultComingFromStrictTrackingMod = true;
 
-                this->hitSlider(i, s.endResult, 0, true, 0.0f, 0.0f, isEndResultComingFromStrictTrackingMod);
+                if(lazerMode) {
+                    if(s.startResult == LiveHitResult::HIT_NULL) {
+                        s.startResult = LiveHitResult::HIT_MISS;
+                        this->score.addLazerAccuracyResult(s.startResult);
+                    }
+                    this->judgeLazerSliderTail(i, s.endResult != LiveHitResult::HIT_MISS);
+                    s.endResult = s.startResult;
+                    isEndResultComingFromStrictTrackingMod = false;
+                }
+
+                this->hitSlider(i, s.endResult, 0, true, 0.0f, 0.0f,
+                                isEndResultComingFromStrictTrackingMod);
                 this->holding_slider = false;
             }
         }
@@ -813,6 +844,7 @@ void GameplayJudge::missSlider(u32 i, i32 curPosMS) {
     SliderState &s = objs.sliderAt(i);
     if(objs.finished[i]) return;
 
+    const bool lazerMode = this->score.getUsedLazerMode();
     const i32 deltaMS = curPosMS - objs.clickTimes[i];
 
     // startcircle
@@ -843,7 +875,8 @@ void GameplayJudge::missSlider(u32 i, i32 curPosMS) {
         {
             s.heldTillEnd = s.heldTillEndForLenienceHack;
 
-            if(!s.heldTillEnd && cv::slider_end_miss_breaks_combo.getBool()) this->addSliderBreak();
+            if(!s.heldTillEnd && cv::slider_end_miss_breaks_combo.getBool())
+                this->addSliderBreak(!lazerMode);
 
             // (a missed endcircle drains like in update(), unless it was already judged there)
             if(!s.heldTillEndForLenienceHackCheck) {
@@ -853,6 +886,14 @@ void GameplayJudge::missSlider(u32 i, i32 curPosMS) {
             }
 
             s.endResult = LiveHitResult::HIT_MISS;
+            if(lazerMode) {
+                if(s.startResult == LiveHitResult::HIT_NULL) {
+                    s.startResult = LiveHitResult::HIT_MISS;
+                    this->score.addLazerAccuracyResult(s.startResult);
+                }
+                this->judgeLazerSliderTail(i, false);
+                s.endResult = s.startResult;
+            }
             this->hitSlider(i, s.endResult, 0, true);
             this->holding_slider = false;
         }
@@ -906,6 +947,7 @@ void GameplayJudge::hitSlider(u32 i, LiveHitResult result, i32 delta, bool isEnd
     HitObjects &objs = this->hitobjects;
     SliderState &s = objs.sliderAt(i);
     if(s.numCtrlPoints == 0) return;
+    const bool lazerMode = this->score.getUsedLazerMode();
 
     // start + end of a slider add +30 points, if successful
 
@@ -914,7 +956,8 @@ void GameplayJudge::hitSlider(u32 i, LiveHitResult result, i32 delta, bool isEnd
     // sound and hit animation and also sliderbreak combo drop
     {
         if(result == LiveHitResult::HIT_MISS) {
-            if(!isEndResultFromStrictTrackingMod) this->addSliderBreak();
+            if(!isEndResultFromStrictTrackingMod && (!lazerMode || !isEndCircle))
+                this->addSliderBreak(!lazerMode);
         } else {
             if(s.edgeSamples.size() > 0) {
                 if(isEndCircle) {
@@ -959,6 +1002,8 @@ void GameplayJudge::hitSlider(u32 i, LiveHitResult result, i32 delta, bool isEnd
 
         s.startResult = result;
         s.startFinished = true;
+        if(lazerMode && !flags::has<ModFlags::Target>(this->getMods().flags))
+            this->score.addLazerAccuracyResult(result);
 
         // ignore all keys that were held prior to entering the slider
         // except the one used to tap the slider head (or, "hold into" the slider)
@@ -974,10 +1019,14 @@ void GameplayJudge::hitSlider(u32 i, LiveHitResult result, i32 delta, bool isEnd
         } else {
             // not end of combo, show in hiterrorbar, ignore for accuracy, increase combo,
             // don't count towards score, depending on scorev2 ignore for health or not
-            this->addHitResult((i32)i, result, delta, false, false, true, false, true, true);
+            this->addHitResult((i32)i, result, delta, false, false, true, false, true, true, lazerMode);
 
             // scorev2 judges the whole slider by its head, so its result is shown as soon as the head is hit
             if(this->getMods().has(ModFlags::ScoreV2)) this->showHitResult(i, result, delta, s.pointAt(0.0f), false);
+            if(lazerMode && !this->getMods().has(ModFlags::ScoreV2) &&
+               (result == LiveHitResult::HIT_MISS || result == LiveHitResult::HIT_50 ||
+                result == LiveHitResult::HIT_100))
+                this->showHitResult(i, result, delta, s.pointAt(0.0f), false);
         }
 
         // add bonus score + health manually
@@ -1014,13 +1063,17 @@ void GameplayJudge::hitSlider(u32 i, LiveHitResult result, i32 delta, bool isEnd
             // (the endcircle's bonus score, combo and health were already added at its check time, see update())
             // end of combo, ignore in hiterrorbar, ignore combo, increase score, increase health depending on drain type
             const LiveHitResult returnedHit = this->addHitResult((i32)i, result, delta, (bool)objs.endsCombo[i], true,
-                                                                 false, true, false, isLazer2020Drain);
+                                                                 false, true, false, isLazer2020Drain, lazerMode);
 
             const bool scoreV2 = this->getMods().has(ModFlags::ScoreV2);
             if(scoreV2 && !startShown) this->showHitResult(i, s.startResult, delta, s.pointAt(0.0f), true);
 
             // scorev2 shows the head result, so the tail only shows a slider result that the rest of it changed
-            if(!scoreV2 || result != s.startResult) {
+            const bool showLazerHeadResult = lazerMode && !scoreV2 && !s.lazerTailMissed &&
+                                             s.startResult != LiveHitResult::HIT_MISS &&
+                                             s.startResult != LiveHitResult::HIT_50 &&
+                                             s.startResult != LiveHitResult::HIT_100;
+            if((lazerMode && showLazerHeadResult) || (!lazerMode && (!scoreV2 || result != s.startResult))) {
                 this->showHitResult(i, returnedHit != LiveHitResult::HIT_MISS ? returnedHit : result, delta,
                                     objs.rawPosAt(i, objs.endTimes[i]), true);
             }
@@ -1034,13 +1087,20 @@ void GameplayJudge::hitSliderRepeat(u32 i, const SliderClick &click) {
     HitObjects &objs = this->hitobjects;
     SliderState &s = objs.sliderAt(i);
     if(s.numCtrlPoints == 0) return;
+    const bool lazerMode = this->score.getUsedLazerMode();
+    if(lazerMode) this->score.addLazerSliderTickResult(click.successful);
 
     // repeat hit of a slider adds +30 points, if successful
 
     // sound and hit animation
     if(!click.successful) {
-        this->addSliderBreak();
+        if(!lazerMode || !s.comboBreakHappened) {
+            this->addSliderBreak(!lazerMode ||
+                                 (s.startResult != LiveHitResult::HIT_NULL && s.startResult != LiveHitResult::HIT_MISS));
+            if(lazerMode) s.comboBreakHappened = true;
+        }
     } else {
+        if(lazerMode) s.comboBreakHappened = false;
         // NOTE: iCurRepeatCounterForHitSounds starts at 1
         this->playHitSound(s.repeatSamples(s.curRepeatCounterForHitSounds), s.curPointRaw, 0, click.timeMS);
 
@@ -1083,6 +1143,7 @@ void GameplayJudge::hitSliderTick(u32 i, const SliderClick &click) {
     HitObjects &objs = this->hitobjects;
     SliderState &s = objs.sliderAt(i);
     if(s.numCtrlPoints == 0) return;
+    const bool lazerMode = this->score.getUsedLazerMode();
 
     // tick hit of a slider adds +10 points, if successful
 
@@ -1097,10 +1158,17 @@ void GameplayJudge::hitSliderTick(u32 i, const SliderClick &click) {
         s.ticks[click.tickIndex].finished = true;
     }
 
+    if(lazerMode) this->score.addLazerSliderTickResult(click.successful);
+
     // sound and hit animation
     if(!click.successful) {
-        this->addSliderBreak();
+        if(!lazerMode || !s.comboBreakHappened) {
+            this->addSliderBreak(!lazerMode ||
+                                 (s.startResult != LiveHitResult::HIT_NULL && s.startResult != LiveHitResult::HIT_MISS));
+            if(lazerMode) s.comboBreakHappened = true;
+        }
     } else {
+        if(lazerMode) s.comboBreakHappened = false;
         this->playSliderTickSound(objs.samples[i], s.curPointRaw, click.timeMS);
 
         if(this->animatesHits()) {
@@ -1149,6 +1217,9 @@ void GameplayJudge::resetSlider(u32 i, i32 curPosMS) {
     s.heldTillEnd = false;
     s.heldTillEndForLenienceHack = false;
     s.heldTillEndForLenienceHackCheck = false;
+    s.comboBreakHappened = false;
+    s.lazerTailAccuracyJudged = false;
+    s.lazerTailMissed = false;
     s.startResult = LiveHitResult::HIT_NULL;
     s.endResult = LiveHitResult::HIT_NULL;
 
@@ -1182,6 +1253,28 @@ void GameplayJudge::resetSlider(u32 i, i32 curPosMS) {
             click.successful = false;
             if(click.type == 1) s.ticks[click.tickIndex].finished = false;
         }
+    }
+}
+
+bool GameplayJudge::hasPartiallyHitSlider(u32 i) const {
+    const SliderState &s = this->hitobjects.sliderAt(i);
+    if(s.startResult != LiveHitResult::HIT_NULL && s.startResult != LiveHitResult::HIT_MISS) return true;
+    return Mc::ranges::any_of(s.clicks, [](const SliderClick &click) { return click.successful; });
+}
+
+void GameplayJudge::judgeLazerSliderTail(u32 i, bool hit) {
+    SliderState &s = this->hitobjects.sliderAt(i);
+    if(!this->score.getUsedLazerMode() || s.lazerTailAccuracyJudged) return;
+
+    s.lazerTailAccuracyJudged = true;
+    s.lazerTailMissed = !hit;
+    if(!hit && flags::has<ModFlags::StrictTracking>(this->getMods().flags))
+        this->score.addLazerLargeTickMiss();
+    this->score.addLazerSliderTailAccuracy(hit);
+
+    if(!hit && this->hasPartiallyHitSlider(i)) {
+        this->showHitResult(i, LiveHitResult::HIT_SLIDEREND_MISS, 0,
+                            this->hitobjects.rawPosAt(i, this->hitobjects.endTimes[i]), true);
     }
 }
 
@@ -1760,7 +1853,7 @@ vec2 GameplayJudge::osuCoords2Pixels(vec2 coords) const {
 
 LiveHitResult GameplayJudge::addHitResult(i32 object, LiveHitResult hit, i32 delta, bool isEndOfCombo,
                                           bool ignoreOnHitErrorBar, bool hitErrorBarOnly, bool ignoreCombo,
-                                          bool ignoreScore, bool ignoreHealth) {
+                                          bool ignoreScore, bool ignoreHealth, bool ignoreAccuracy) {
     using enum LiveHitResult;
     const auto &mods = this->getMods();
 
@@ -1787,7 +1880,8 @@ LiveHitResult GameplayJudge::addHitResult(i32 object, LiveHitResult hit, i32 del
     }
 
     // score
-    this->score.addHitResult(this, hit, delta, ignoreOnHitErrorBar, hitErrorBarOnly, ignoreCombo, ignoreScore);
+    this->score.addHitResult(this, hit, delta, ignoreOnHitErrorBar, hitErrorBarOnly, ignoreCombo, ignoreScore,
+                             ignoreAccuracy);
 
     // health
     LiveHitResult returnedHit = HIT_MISS;
@@ -1834,7 +1928,7 @@ bool GameplayJudge::isPassing() const {
     return this->bInBreak ? this->bBreakPassed : this->bLastComboPerfect;
 }
 
-void GameplayJudge::addSliderBreak() {
+void GameplayJudge::addSliderBreak(bool countAsSliderBreak) {
     // handle perfect & sudden death
     if(this->getMods().has(ModFlags::Perfect) || this->getMods().has(ModFlags::SuddenDeath)) {
         this->fail(true);
@@ -1842,7 +1936,7 @@ void GameplayJudge::addSliderBreak() {
     }
 
     if(this->listener) this->listener->onComboBreak();
-    this->score.addSliderBreak();
+    this->score.addSliderBreak(countAsSliderBreak);
 }
 
 void GameplayJudge::addScorePoints(int points, bool isSpinner) { this->score.addPoints(points, isSpinner); }
@@ -2233,9 +2327,6 @@ void GameplayJudge::update(f64 frameTimeSecs) {
 
         // all remaining clicks which have not been consumed by any hitobjects can safely be deleted
         if(!this->clicks.empty()) {
-            bool extra_click = !this->bIsInSkippableSection && !this->bInBreak;
-            extra_click &= this->iCurrentHitObjectIndex > 0;
-
             // clicks during a spinner spin it.
             // this uses the click time, since the frame time can be outside the spinner while the click was inside.
             const auto isSpinnerClick = [&](const Click &click) {
@@ -2245,6 +2336,14 @@ void GameplayJudge::update(f64 frameTimeSecs) {
                 }
                 return false;
             };
+
+            if(this->listener) {
+                for(const Click &click : this->clicks) this->listener->onMissedClick(click, isSpinnerClick(click));
+            }
+
+            bool extra_click = !this->bIsInSkippableSection && !this->bInBreak;
+            extra_click &= this->iCurrentHitObjectIndex > 0;
+
             extra_click &= !Mc::ranges::all_of(this->clicks, isSpinnerClick);
             // nightmare mod: extra clicks = sliderbreak
             if(extra_click && mods.has(ModFlags::StrictClicks)) {

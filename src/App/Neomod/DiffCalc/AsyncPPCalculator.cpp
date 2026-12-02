@@ -286,7 +286,11 @@ void drain_work(const std::shared_ptr<calc_session>& s, const Sync::stop_token& 
                                                 .c100 = rqt.num100s,
                                                 .c50 = rqt.num50s,
                                                 .legacyTotalScore = rqt.legacyTotalScore,
-                                                .isMcOsuImported = rqt.scoreFromMcOsu};
+                                                .isMcOsuImported = rqt.scoreFromMcOsu,
+                                                .countSliderEndsDropped = rqt.countSliderEndsDropped,
+                                                .countSliderTickMisses = rqt.countSliderTickMisses,
+                                                .accuracy = rqt.accuracy,
+                                                .usedLazerMode = rqt.usedLazerMode};
 
         computed_info->info.pp = DiffCalc::calculatePPv2(ppv2calcparams);
 

@@ -17,6 +17,8 @@ class CBaseUIButton;
 class CBaseUILabel;
 class CBaseUISlider;
 class CBaseUICheckbox;
+class CBaseUINumberField;
+class DatabaseBeatmap;
 
 class UIModSelectorModButton;
 class UIButton;
@@ -56,6 +58,7 @@ class ModSelector final : public UIScreen {
     void updateButtons(bool initial = false);
     void updateExperimentalButtons();
     void updateOverrideSliderLabels();
+    void updateTargetBPMInput();
     void updateScoreMultiplierLabelText();
     void updateLayout();
     void updateExperimentalLayout();
@@ -92,6 +95,8 @@ class ModSelector final : public UIScreen {
                                             const std::string &tooltipText = {}, ConVar *lockCvar = nullptr);
     void onOverrideSliderChange(CBaseUISlider *slider);
     void onOverrideSliderLockChange(CBaseUICheckbox *checkbox);
+    void onTargetBPMChange(f64 targetBPM);
+    void resetTargetBPMOverride();
     std::string getOverrideSliderLabelText(const OVERRIDE_SLIDER &s, bool active) const;
 
     CBaseUILabel *addExperimentalLabel(const std::string &text);
@@ -144,6 +149,9 @@ class ModSelector final : public UIScreen {
 
     // score multiplier info label
     CBaseUILabel *scoreMultiplierLabel;
+    CBaseUILabel *targetBPMLabel{nullptr};
+    CBaseUINumberField *targetBPMInput{nullptr};
+    const DatabaseBeatmap *targetBPMContext{nullptr};
 
     // action buttons
     std::vector<UIButton *> actionButtons;

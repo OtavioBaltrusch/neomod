@@ -166,6 +166,7 @@ void HUD::updateInput(CBaseUIEventCtx &c) {
 namespace {
 static CONSTINIT VertexArrayObject quadVAO{DrawPrimitive::QUADS};
 static CONSTINIT VertexArrayObject triVAO{DrawPrimitive::TRIANGLES};
+static CONSTINIT VertexArrayObject hudIndicatorVAO{DrawPrimitive::TRIANGLES};
 }  // namespace
 
 HUD::HUD() : UIScreen() {
@@ -288,7 +289,7 @@ void HUD::draw() {
 
         // NOTE: moved to draw behind hitobjects in Beatmap::draw()
         if(cv::mod_fposu.getBool()) {
-            if(cv::draw_hiterrorbar.getBool() &&
+            if((cv::draw_hiterrorbar.getBool() || cv::hud_hiterrorbar_showaccuracyhelper.getBool()) &&
                (pf == nullptr || (!pf->isSpinnerActive() || !cv::hud_hiterrorbar_hide_during_spinner.getBool())) &&
                !pf->isLoading()) {
                 this->drawHitErrorBar(pf->getHitWindow300(), pf->getHitWindow100(), pf->getHitWindow50(),
@@ -318,7 +319,7 @@ void HUD::draw() {
 
         // NOTE: moved to draw behind hitobjects in Beatmap::draw()
         if(cv::mod_fposu.getBool()) {
-            if(cv::draw_hiterrorbar.getBool() &&
+            if((cv::draw_hiterrorbar.getBool() || cv::hud_hiterrorbar_showaccuracyhelper.getBool()) &&
                (pf == nullptr || (!pf->isSpinnerActive() || !cv::hud_hiterrorbar_hide_during_spinner.getBool())) &&
                !pf->isLoading()) {
                 this->drawHitErrorBar(pf->getHitWindow300(), pf->getHitWindow100(), pf->getHitWindow50(),
@@ -1565,7 +1566,7 @@ void HUD::updateScoreboard(bool animate) {
 
 void HUD::drawHitErrorBar(BeatmapInterface *pf) {
     if(cv::draw_hud.getBool() || !cv::hud_shift_tab_toggles_everything.getBool()) {
-        if(cv::draw_hiterrorbar.getBool() &&
+        if((cv::draw_hiterrorbar.getBool() || cv::hud_hiterrorbar_showaccuracyhelper.getBool()) &&
            (!pf->isSpinnerActive() || !cv::hud_hiterrorbar_hide_during_spinner.getBool()) && !pf->isLoading())
             this->drawHitErrorBar(pf->getHitWindow300(), pf->getHitWindow100(), pf->getHitWindow50(),
                                   GameRules::HITWINDOW_MISS, osu->getScore()->getUnstableRate());
@@ -1573,6 +1574,11 @@ void HUD::drawHitErrorBar(BeatmapInterface *pf) {
 }
 
 void HUD::drawHitErrorBar(f32 hitWindow300, f32 hitWindow100, f32 hitWindow50, f32 hitWindowMiss, i32 ur) {
+    if(cv::hud_hiterrorbar_showaccuracyhelper.getBool())
+        this->drawAccuracyAdjustmentIndicator(hitWindow300, hitWindow50);
+
+    if(!cv::draw_hiterrorbar.getBool()) return;
+
     const vec2 center = vec2(osu->getVirtScreenWidth() / 2.0f,
                              osu->getVirtScreenHeight() -
                                  osu->getVirtScreenHeight() * 2.15f * cv::hud_hiterrorbar_height_percent.getFloat() *
@@ -1746,6 +1752,87 @@ void HUD::drawHitErrorBarInt(f32 hitWindow300, f32 hitWindow100, f32 hitWindow50
         g->setColor(RGB_CV_TO_COL(hud_hiterrorbar_centerline).setA(alphaCenterlineInt));
         g->fillRect(center.x - entryWidth / 2.0f / 2.0f, center.y - entryHeight / 2.0f, entryWidth / 2.0f, entryHeight);
     }
+
+    if(cv::hud_hiterrorbar_showmovingaverage.getBool()) {
+        const f32 movingAveragePercent =
+            Mc::clamp<f32>((f32)this->fHitErrorBarMovingAverage / totalHitWindowLength, -1.0f, 1.0f);
+        const f32 arrowX = center.x + movingAveragePercent * (size.x / 2.0f);
+        const f32 tipY = center.y + size.y / 2.0f + 1.0f;
+        const f32 halfWidth = size.y * 1.55f;
+        const f32 arrowHeight = size.y * 2.0f;
+        const Color arrowColor = argb(Mc::clamp(alpha * 0.9f, 0.0f, 1.0f), 1.0f, 1.0f, 1.0f);
+
+        hudIndicatorVAO.clear();
+        hudIndicatorVAO.addVertex(arrowX, tipY);
+        hudIndicatorVAO.addColor(arrowColor);
+        hudIndicatorVAO.addVertex(arrowX - halfWidth, tipY + arrowHeight);
+        hudIndicatorVAO.addColor(arrowColor);
+        hudIndicatorVAO.addVertex(arrowX + halfWidth, tipY + arrowHeight);
+        hudIndicatorVAO.addColor(arrowColor);
+        g->drawVAO(&hudIndicatorVAO);
+    }
+}
+
+void HUD::drawAccuracyAdjustmentIndicator(f32 hitWindow300, f32 hitWindow50) {
+    const f32 helperAverage = (f32)this->fAccuracyHelperMovingAverage;
+    const f32 deadzone = Mc::max(hitWindow300, 1.0f);
+    const f32 absMovingAverage = std::abs(helperAverage);
+    if(absMovingAverage <= deadzone) return;
+
+    const f32 intensity =
+        Mc::clamp((absMovingAverage - deadzone) / Mc::max(hitWindow50 - deadzone, 1.0f), 0.0f, 1.0f);
+    const f32 alpha = std::lerp(0.22f, 0.9f, intensity);
+    const f32 dpiScale = Osu::getUIScale();
+    const f32 screenWidth = osu->getVirtScreenWidth();
+    const f32 screenHeight = osu->getVirtScreenHeight();
+    const f32 diameter = Mc::clamp(screenHeight * 0.06f * cv::hud_scale.getFloat(), 48.0f * dpiScale,
+                                   96.0f * dpiScale);
+    const f32 radius = diameter / 2.0f;
+    const vec2 earlyCenter{radius + 24.0f * dpiScale, screenHeight * 0.42f};
+    const vec2 playfieldSize = GameRules::getPlayfieldSize();
+    const f32 playfieldRightEdge = GameRules::getPlayfieldCenter().x + playfieldSize.x / 2.0f;
+    const f32 rightLaneMinX = playfieldRightEdge + radius + 20.0f * dpiScale;
+
+    f32 rightLaneMaxX = screenWidth - radius - 24.0f * dpiScale;
+    if(cv::draw_inputoverlay.getBool()) {
+        const f32 inputOverlayScale = cv::hud_scale.getFloat() * cv::hud_inputoverlay_scale.getFloat();
+        const f32 inputOverlayOffsetX = cv::hud_inputoverlay_offset_x.getFloat() * dpiScale;
+        const f32 inputOverlayReserve = Mc::max(140.0f * inputOverlayScale, diameter * 1.75f);
+        rightLaneMaxX = screenWidth - inputOverlayOffsetX - inputOverlayReserve - radius;
+    }
+
+    const f32 lateCenterX = rightLaneMaxX > rightLaneMinX
+                                ? Mc::clamp(std::lerp(rightLaneMinX, rightLaneMaxX, 0.65f), rightLaneMinX,
+                                            rightLaneMaxX)
+                                : rightLaneMinX;
+    const bool isEarly = helperAverage < 0.0f;
+    const vec2 center = cv::hud_hiterrorbar_accuracyhelper_single.getBool()
+                            ? earlyCenter
+                            : (isEarly ? earlyCenter : vec2{lateCenterX, earlyCenter.y});
+    const Color earlyBase = rgb(224, 196, 48);
+    const Color earlyMax = rgb(255, 64, 32);
+    const Color lateBase = rgb(48, 200, 96);
+    const Color lateMax = rgb(176, 64, 255);
+    const Color base = isEarly ? earlyBase : lateBase;
+    const Color max = isEarly ? earlyMax : lateMax;
+    const Color color = argb(alpha, std::lerp(base.Rf(), max.Rf(), intensity),
+                             std::lerp(base.Gf(), max.Gf(), intensity),
+                             std::lerp(base.Bf(), max.Bf(), intensity));
+
+    hudIndicatorVAO.clear();
+    constexpr i32 segments = 32;
+    constexpr f32 pi = 3.14159265358979323846f;
+    for(i32 i = 0; i < segments; ++i) {
+        const f32 angle0 = 2.0f * pi * (f32)i / (f32)segments;
+        const f32 angle1 = 2.0f * pi * (f32)(i + 1) / (f32)segments;
+        hudIndicatorVAO.addVertex(center);
+        hudIndicatorVAO.addColor(color);
+        hudIndicatorVAO.addVertex(center.x + radius * std::cos(angle0), center.y + radius * std::sin(angle0));
+        hudIndicatorVAO.addColor(color);
+        hudIndicatorVAO.addVertex(center.x + radius * std::cos(angle1), center.y + radius * std::sin(angle1));
+        hudIndicatorVAO.addColor(color);
+    }
+    g->drawVAO(&hudIndicatorVAO);
 }
 
 void HUD::drawHitErrorBarInt2(vec2 center, i32 ur) {
@@ -2591,6 +2678,14 @@ void HUD::animateCombo() {
 }
 
 void HUD::addHitError(i32 delta, bool miss, bool misaim) {
+    if(!miss && !misaim) {
+        this->fHitErrorBarMovingAverageTarget = this->fHitErrorBarMovingAverageTarget * 0.9f + delta * 0.1f;
+        this->fHitErrorBarMovingAverage.set(this->fHitErrorBarMovingAverageTarget, 0.8f, anim::QuadOut);
+
+        this->fAccuracyHelperMovingAverageTarget = this->fAccuracyHelperMovingAverageTarget * 0.4f + delta * 0.6f;
+        this->fAccuracyHelperMovingAverage.set(this->fAccuracyHelperMovingAverageTarget, 0.12f, anim::QuadOut);
+    }
+
     // add entry
     this->hiterrors.push_back({
         .time = (f32)(engine->getTime() + (miss || misaim ? cv::hud_hiterrorbar_entry_miss_fade_time.getFloat()
@@ -2770,7 +2865,15 @@ void HUD::addCursorTrailPosition(CursorTrail &trail, vec2 pos) const {
     }
 }
 
-void HUD::resetHitErrorBar() { this->hiterrors.clear(); }
+void HUD::resetHitErrorBar() {
+    this->hiterrors.clear();
+    this->fHitErrorBarMovingAverage.stop();
+    this->fHitErrorBarMovingAverage = 0.0f;
+    this->fHitErrorBarMovingAverageTarget = 0.0f;
+    this->fAccuracyHelperMovingAverage.stop();
+    this->fAccuracyHelperMovingAverage = 0.0f;
+    this->fAccuracyHelperMovingAverageTarget = 0.0f;
+}
 
 void HUD::resetInputOverlayTrail() {
     for(auto &blocks : this->inputOverlayTrails) blocks.clear();

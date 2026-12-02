@@ -292,6 +292,8 @@ class Osu final : public App, public MouseListener, public TouchListener {
     static float getUIScale(vec2 resolution);
     float prevUIScale{1.f};  // hack-ish dpi change reload check
 
+    void updateBreakHUDState();
+
     // (see ConVarHandler::Policy)
     static bool globalAllowConVarWrite(const ConVar &cvar, CvarEditor editor);
     static void globalOnConVarChange(const ConVar &cvar);
@@ -365,6 +367,8 @@ class Osu final : public App, public MouseListener, public TouchListener {
     bool bF1{false};
     bool bUIToggleCheck{false};
     bool bScoreboardToggleCheck{false};
+    bool bBreakHUDOverrideActive{false};
+    bool bBreakHUDWasVisibleBeforeOverride{false};
     bool bSeekKey{false};
     bool bSeeking{false};
 

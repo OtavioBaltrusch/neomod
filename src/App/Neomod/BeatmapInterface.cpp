@@ -716,6 +716,7 @@ bool BeatmapInterface::start() {
 
     // live pp/stars
     this->resetLiveStarsTasks();
+    this->ppv2_calc.reset_top_pp();
 
     // load music
     if(cv::restart_sound_engine_before_playing.getBool()) {
@@ -972,6 +973,7 @@ void BeatmapInterface::pause(bool quitIfWaiting) {
 }
 
 void BeatmapInterface::stop(bool quit) {
+    this->missed_clicks.clear();
     osu->bIsPlayingASelectedBeatmap = false;
     this->music.setVirtualTime(false);
 
@@ -1310,6 +1312,17 @@ void BeatmapInterface::onExtraClick() {
         soundEngine->play(this->getSkin()->s_combobreak);
 }
 
+void BeatmapInterface::onMissedClick(const Click &click, bool isSpinner) {
+    if(!cv::show_missed_clicks.getBool() || !this->bIsPlaying || this->hasFailed() || osu->getScore()->simulating ||
+       isSpinner)
+        return;
+
+    this->missed_clicks.push_back(MISSEDCLICK{
+        .position = click.cursorPos,
+        .timestampNS = Timing::getTicksNS(),
+    });
+}
+
 void BeatmapInterface::onHealthGain(f64 healthBefore) {
     ui->getHUD()->animateKiBulge();
     if(healthBefore > 0.9) ui->getHUD()->animateKiExplode();
@@ -1545,6 +1558,7 @@ void BeatmapInterface::resetScore() {
     this->fFailAnim.stop();
     this->fFailAnim = 1.0f;
 
+    this->missed_clicks.clear();
     osu->getScore()->reset();
     ui->getHUD()->resetScoreboard();
     ui->getHUD()->resetInputOverlayTrail();
@@ -1646,6 +1660,44 @@ void BeatmapInterface::draw() {
             g->fillRect(click.cursorPos.x - 2, click.cursorPos.y - 2, 4, 4);
         }
     }
+
+    this->drawMissedClicks();
+}
+
+void BeatmapInterface::drawMissedClicks() {
+    if(!cv::show_missed_clicks.getBool()) {
+        this->missed_clicks.clear();
+        return;
+    }
+
+    constexpr u64 durationNS = 500'000'000;
+    constexpr f32 radius = 7.0f;
+    constexpr int segments = 24;
+    const u64 currentTimeNS = Timing::getTicksNS();
+
+    g->setColor(0xffff0000);
+    for(uSz i = 0; i < this->missed_clicks.size();) {
+        const u64 ageNS = currentTimeNS >= this->missed_clicks[i].timestampNS
+                              ? currentTimeNS - this->missed_clicks[i].timestampNS
+                              : 0;
+        if(ageNS >= durationNS) {
+            this->missed_clicks.erase(this->missed_clicks.begin() + i);
+            continue;
+        }
+
+        g->setAlpha(1.0f - (f32)ageNS / durationNS);
+        const vec2 center = this->osuCoords2Pixels(this->missed_clicks[i].position);
+        for(int segment = 0; segment < segments; segment++) {
+            const f32 angle1 = 6.28318530718f * segment / segments;
+            const f32 angle2 = 6.28318530718f * (segment + 1) / segments;
+            g->drawLine(center + vec2{std::cos(angle1), std::sin(angle1)} * radius,
+                        center + vec2{std::cos(angle2), std::sin(angle2)} * radius);
+        }
+        i++;
+    }
+
+    g->setAlpha(1.0f);
+    g->setColor(0xffffffff);
 }
 
 void BeatmapInterface::drawFlashlight() {
@@ -2061,11 +2113,8 @@ void BeatmapInterface::update() {
         return;
     }
 
-    // @PPV3: also calculate live ppv3
-    if(ui->getHUD()->getScoringMetric() == WinCondition::PP || cv::draw_statistics_pp.getBool() ||
-       cv::draw_statistics_livestars.getBool()) {
-        this->ppv2_calc.update(*osu->getScore());
-    }
+    // Track the highest live PP even when the live counter is hidden.
+    this->ppv2_calc.update(*osu->getScore());
 
     // scene buffering logic
     if(cv::mod_mafham.getBool()) {
@@ -2758,7 +2807,9 @@ const AsyncPPC::pp_res &BeatmapInterface::getWholeMapPPInfo() const {
     auto map = this->beatmap;
     if(!map) return this->full_ppinfo;
 
-    const bool new_request = this->full_calc_req_params.numMisses == -1;
+    const bool useLazerScoring = cv::slider_lazer_scoring.getBool();
+    const bool new_request = this->full_calc_req_params.numMisses == -1 ||
+                             this->full_calc_req_params.usedLazerMode != useLazerScoring;
     if(!new_request && this->full_ppinfo.pp != -1.0) {
         return this->full_ppinfo;  // fast path exit
     } else if(new_request) {
@@ -2779,6 +2830,10 @@ const AsyncPPC::pp_res &BeatmapInterface::getWholeMapPPInfo() const {
                                       .num100s = 0,
                                       .num50s = 0,
                                       .legacyTotalScore = 0,
+                                      .countSliderEndsDropped = 0,
+                                      .countSliderTickMisses = 0,
+                                      .accuracy = 1.f,
+                                      .usedLazerMode = useLazerScoring,
                                       .scoreFromMcOsu = false};
     }
 
@@ -3026,7 +3081,14 @@ FinishedScore BeatmapInterface::saveAndSubmitScore(bool quit) {
                                             .c100 = num100s,
                                             .c50 = num50s,
                                             .legacyTotalScore = legacyTotalScore,
-                                            .isMcOsuImported = false};
+                                            .isMcOsuImported = false,
+                                            .countSliderEndsDropped =
+                                                liveScore->getUsedLazerMode()
+                                                    ? Mc::max(0, numSliders - liveScore->getNumSliderEndsHit())
+                                                    : liveScore->getCountSliderEndsDropped(),
+                                            .countSliderTickMisses = liveScore->getNumSliderTickMisses(),
+                                            .accuracy = liveScore->getAccuracy(),
+                                            .usedLazerMode = liveScore->getUsedLazerMode()};
 
     const f32 pp = DiffCalc::calculatePPv2(ppv2calcparams);
 
@@ -3074,6 +3136,12 @@ FinishedScore BeatmapInterface::saveAndSubmitScore(bool quit) {
     score.comboMax = liveScore->getComboMax();
     score.perfect = (maxPossibleCombo > 0 && score.comboMax > 0 && score.comboMax >= maxPossibleCombo);
     score.numSliderBreaks = liveScore->getNumSliderBreaks();
+    score.countSliderEndsDropped =
+        liveScore->getUsedLazerMode() ? Mc::max(0, numSliders - liveScore->getNumSliderEndsHit())
+                                      : liveScore->getCountSliderEndsDropped();
+    score.numSliderTickMisses = liveScore->getNumSliderTickMisses();
+    score.usedLazerMode = liveScore->getUsedLazerMode();
+    score.accuracy = liveScore->getAccuracy();
     score.unstableRate = liveScore->getUnstableRate();
     score.hitErrorAvgMin = liveScore->getHitErrorAvgMin();
     score.hitErrorAvgMax = liveScore->getHitErrorAvgMax();
@@ -3089,6 +3157,7 @@ FinishedScore BeatmapInterface::saveAndSubmitScore(bool quit) {
     // @PPV3: store ppv3 data if not already done. also double check replay is marked correctly
     score.ppv2_version = DiffCalc::PP_ALGORITHM_VERSION;
     score.ppv2_score = pp;
+    score.topPP = this->ppv2_calc.get_top_pp() > pp ? this->ppv2_calc.get_top_pp() : pp;
     score.ppv2_total_stars = totalStars;
     score.ppv2_aim_stars = this->fAimStars;
     score.ppv2_speed_stars = this->fSpeedStars;

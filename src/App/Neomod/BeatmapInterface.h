@@ -298,11 +298,13 @@ class BeatmapInterface final : public GameplayJudge::Listener, public PlayfieldV
     void addTargetHit(f32 delta, f32 angle) override;
     void onComboBreak() override;
     void onExtraClick() override;
+    void onMissedClick(const Click &click, bool isSpinner) override;
     void onHealthGain(f64 healthBefore) override;
     bool onFail(bool byMods) override;
 
     void invalidateWholeMapPPInfo();
     [[nodiscard]] inline f32 live_pp() const { return this->ppv2_calc.get_pp(); }
+    [[nodiscard]] inline f32 live_top_pp() const { return this->ppv2_calc.get_top_pp(); }
     [[nodiscard]] inline f32 live_stars() const { return this->ppv2_calc.get_stars(); }
 
     // ILLEGAL:
@@ -390,6 +392,7 @@ class BeatmapInterface final : public GameplayJudge::Listener, public PlayfieldV
     FinishedScore saveAndSubmitScore(bool quit);
 
     void drawHitObjects();
+    void drawMissedClicks();
     void drawSmoke();
 
     void drawFlashlight();
@@ -473,4 +476,10 @@ class BeatmapInterface final : public GameplayJudge::Listener, public PlayfieldV
         u64 time;
     };
     std::vector<SMOKETRAIL> smoke_trail;
+
+    struct MISSEDCLICK {
+        vec2 position;
+        u64 timestampNS;
+    };
+    std::vector<MISSEDCLICK> missed_clicks;
 };

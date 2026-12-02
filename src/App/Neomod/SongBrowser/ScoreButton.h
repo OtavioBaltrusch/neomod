@@ -4,6 +4,7 @@
 #include "CBaseUIButton.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,7 @@ class ScoreButton final : public CBaseUIButton {
     NOCOPY_NOMOVE(ScoreButton)
    public:
     static std::string getModsStringForDisplay(const Replay::Mods &mods);
+    static std::optional<int> getAdjustedCommonBPM(const DatabaseBeatmap *map, float speed);
     static std::vector<std::string> getExtraModNamesForDisplay(const Replay::Mods &mods);
     static std::string getNotelockNameForDisplay(int notelockType);
     // whether song browser score buttons show pp instead of score (the sort order and the scores_*_pp convars decide)

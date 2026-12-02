@@ -141,6 +141,13 @@ void HitObjectDrawing::drawHitResult(const PlayfieldView &view, vec2 pos, LiveHi
                 hitImageScale = (rawHitcircleDiameter / skin->i_hit0.getSizeBaseRaw().x) * osuCoordScaleMultiplier;
                 break;
 
+            case HIT_SLIDEREND_MISS:
+                doScaleOrRotateAnim = false;
+                hasParticle = false;
+                hitImageScale =
+                    (hitcircleDiameter / (16.0f * skin->i_slider_score_point.scale())) * 0.125f;
+                break;
+
             case HIT_50:
                 doScaleOrRotateAnim = skin->i_hit50.getNumImages() == 1;
                 hasParticle = skin->i_particle50 != MISSING_TEXTURE;
@@ -225,6 +232,17 @@ void HitObjectDrawing::drawHitResult(const PlayfieldView &view, vec2 pos, LiveHi
                 skin->i_hit0.drawRaw(pos + downAnim, (doScaleOrRotateAnim ? missScale : 1.0f) * hitImageScale *
                                                          cv::hitresult_scale.getFloat());
             } break;
+
+            case HIT_SLIDEREND_MISS:
+                g->pushTransform();
+                {
+                    const f32 scale = hitImageScale * cv::hitresult_scale.getFloat();
+                    g->scale(scale, scale);
+                    g->translate(pos.x, pos.y);
+                    g->drawImage(skin->i_slider_score_point);
+                }
+                g->popTransform();
+                break;
 
             case HIT_50:
                 skin->i_hit50.drawRaw(

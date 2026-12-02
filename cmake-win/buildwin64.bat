@@ -44,16 +44,16 @@ echo pkgconf installed successfully
 :continue_build
 
 :: Default build directory
-set BUILD_DIR="%cd%\build-msvc-release"
+set "BUILD_DIR=%cd%\build-msvc-release"
 set BUILD_TYPE=Release
 
-set JOBS="8"
+set JOBS=8
 
 :: Handle command line arguments
 :parse_args
 if "%1"=="--debug" (
     set BUILD_TYPE=Debug
-    set BUILD_DIR="%cd%\build-msvc-debug"
+    set "BUILD_DIR=%cd%\build-msvc-debug"
     shift
     goto parse_args
 )
@@ -70,7 +70,7 @@ if "%1"=="--clean-cache" (
 )
 if "%1"=="--jobs" (
     if not "%2"=="" (
-        set JOBS="%2"
+        set "JOBS=%2"
         echo Using %2 parallel build tasks
     )
     shift
@@ -95,10 +95,10 @@ if not "%1"=="" (
 
 if not "%CLEAN%"=="" (
     echo Cleaning build directory...
-    if exist "%BUILD_DIR%" rmdir /s /q "%cd%\%BUILD_DIR%"
+    if exist "%BUILD_DIR%" rmdir /s /q "%BUILD_DIR%"
 )
 
-set INSTALL_PREFIX="%cd%\dist-%BUILD_TYPE%"
+set "INSTALL_PREFIX=%cd%\dist-%BUILD_TYPE%"
 
 :: Show build configuration
 echo Building neomod (%BUILD_TYPE% configuration) using superbuild
@@ -118,7 +118,7 @@ if not exist "%BUILD_DIR%" mkdir "%BUILD_DIR%"
 if not exist "%INSTALL_PREFIX%" mkdir "%INSTALL_PREFIX%"
 echo Configuring superbuild...
 cmake -S . -B "%BUILD_DIR%" -G "Visual Studio 17 2022" -A x64 ^
-    -DCMAKE_INSTALL_PREFIX="%INSTALL_PREFIX%" ^
+    "-DCMAKE_INSTALL_PREFIX=%INSTALL_PREFIX%" ^
     -DCMAKE_BUILD_TYPE=%BUILD_TYPE% ^
     -DWITH_LIVEPP=%WITH_LIVEPP% ^
     -DCMAKE_CXX_FLAGS="/DWIN32 /D_WINDOWS /EHs-c-"

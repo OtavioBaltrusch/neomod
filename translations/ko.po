@@ -1,12 +1,12 @@
 # Korean translations for neomod package.
 # Copyright (C) 2026 kiwec.
 # This file is distributed under the same license as the neomod package.
-#
+# 
 # WARNING: Machine-translated by LLMs. Not human-reviewed.
 # May contain errors in grammatical gender, politeness register, game-specific
 # terminology, or context-dependent meaning. Please flag mistranslations
 # or volunteer a review to replace these.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: neomod\n"
@@ -68,7 +68,6 @@ msgid "Sending the crash report..."
 msgstr "크래시 보고서를 보내는 중..."
 
 #: src/App/CrashReporter.cpp
-#, c++-format
 msgid "Couldn't send the crash report: {}"
 msgstr "크래시 보고서를 보내지 못했습니다: {}"
 
@@ -118,52 +117,42 @@ msgid "not online on the server"
 msgstr "서버에 접속되어 있지 않음"
 
 #: src/App/Neomod/BanchoSubmitter.cpp
-#, c++-format
 msgid "Score submission failed ({}), retrying..."
 msgstr "점수 제출 실패 ({}), 다시 시도 중..."
 
 #: src/App/Neomod/BanchoSubmitter.cpp src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Score submission rejected: {}"
 msgstr "점수 제출 거부됨: {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} is already installed"
 msgstr "{}은(는) 이미 설치되어 있습니다"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Beatmapset #{:d} is already installed"
 msgstr "비트맵셋 #{:d}은(는) 이미 설치되어 있습니다"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Downloaded beatmapset #{:d}"
 msgstr "비트맵셋 #{:d} 다운로드 완료"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} couldn't be copied into the neomod library"
 msgstr "{}을(를) neomod 라이브러리에 복사할 수 없습니다"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to import {}"
 msgstr "{}을(를) 가져오지 못했습니다"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to download beatmapset #{:d} :("
 msgstr "비트맵셋 #{:d}을(를) 다운로드하지 못했습니다 :("
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Couldn't delete {}"
 msgstr "{}을(를) 삭제할 수 없습니다"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Deleted {}"
 msgstr "{} 삭제됨"
 
@@ -172,7 +161,6 @@ msgid "Buffering ..."
 msgstr "버퍼링 중 ..."
 
 #: src/App/Neomod/BeatmapInterface.cpp
-#, c++-format
 msgid "{} has paused"
 msgstr "{} 님이 일시 정지했습니다"
 
@@ -185,7 +173,6 @@ msgid "Loading ..."
 msgstr "불러오는 중 ..."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are silenced for another {:d}h {:02d}m {:02d}s."
 msgstr "{:d}시간 {:02d}분 {:02d}초 동안 채팅이 금지되었습니다."
 
@@ -194,17 +181,14 @@ msgid "You are not listening to anything."
 msgstr "아무것도 듣고 있지 않습니다."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "User '{:s}' not found. Are they online?"
 msgstr "'{:s}' 사용자를 찾을 수 없습니다. 온라인 상태인가요?"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are already friends with {:s}!"
 msgstr "이미 {:s} 님과 친구입니다!"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are now friends with {:s}."
 msgstr "이제 {:s} 님과 친구입니다."
 
@@ -213,17 +197,14 @@ msgid "Away message removed."
 msgstr "자리 비움 메시지를 삭제했습니다."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "Away message set to '{:s}'."
 msgstr "자리 비움 메시지를 '{:s}'(으)로 설정했습니다."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are no longer friends with {:s}."
 msgstr "더 이상 {:s} 님과 친구가 아닙니다."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You aren't friends with {:s}!"
 msgstr "{:s} 님과 친구가 아닙니다!"
 
@@ -232,7 +213,6 @@ msgid "You are not in a multiplayer room!"
 msgstr "멀티플레이 방에 있지 않습니다!"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{:s} has been invited to the game."
 msgstr "{:s} 님을 게임에 초대했습니다."
 
@@ -241,17 +221,14 @@ msgid "This command is not supported."
 msgstr "지원하지 않는 명령어입니다."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} mentioned you in {}"
 msgstr "{} 님이 {}에서 당신을 언급했습니다"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} sent you a message"
 msgstr "{} 님이 메시지를 보냈습니다"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You were mentioned in {:s}"
 msgstr "{:s}에서 언급되었습니다"
 
@@ -276,7 +253,6 @@ msgid "Couldn't save collections."
 msgstr "컬렉션을 저장할 수 없습니다."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "Added {:d} new beatmapset(s)."
 msgstr "새 비트맵셋 {:d}개를 추가했습니다."
 
@@ -285,7 +261,6 @@ msgid "No new beatmaps detected."
 msgstr "새 비트맵이 없습니다."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "{} was written by a newer version, ignoring it"
 msgstr "{}은(는) 더 새로운 버전에서 작성되어 무시합니다"
 
@@ -351,12 +326,10 @@ msgid "Step Forward"
 msgstr "한 칸 앞으로"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Backward {} Ticks"
 msgstr "{}틱 뒤로"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Forward {} Ticks"
 msgstr "{}틱 앞으로"
 
@@ -369,7 +342,6 @@ msgid "Previous Timing Point"
 msgstr "이전 타이밍 포인트"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Playback Rate {:+}%"
 msgstr "재생 속도 {:+}%"
 
@@ -382,7 +354,6 @@ msgid "Previous Bookmark"
 msgstr "이전 북마크"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Beat Divisor 1/{}"
 msgstr "비트 분할 1/{}"
 
@@ -456,12 +427,10 @@ msgid "Clap"
 msgstr "클랩"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Sample Set: {}"
 msgstr "샘플 세트: {}"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Additions: {}"
 msgstr "추가음: {}"
 
@@ -532,7 +501,6 @@ msgid "Use Current Spacing"
 msgstr "현재 간격 사용"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Grid Size {}"
 msgstr "그리드 크기 {}"
 
@@ -870,7 +838,6 @@ msgid "The editor only opens osu!standard maps."
 msgstr "에디터는 osu!standard 맵만 엽니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map can't be opened: {}"
 msgstr "이 맵을 열 수 없습니다: {}"
 
@@ -887,7 +854,6 @@ msgid "Right-click a difficulty in the song browser and choose Edit to open it h
 msgstr "곡 브라우저에서 난이도를 우클릭하고 편집을 선택하면 여기서 열립니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Edit {}"
 msgstr "{} 편집"
 
@@ -928,12 +894,10 @@ msgid "Open Difficulty"
 msgstr "난이도 열기"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Undo {}"
 msgstr "실행 취소: {}"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Redo {}"
 msgstr "다시 실행: {}"
 
@@ -1058,7 +1022,6 @@ msgid "Saved"
 msgstr "저장했습니다"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map is the same as {} now, so it can't be saved."
 msgstr "이 맵이 이제 {}와(과) 같아서 저장할 수 없습니다."
 
@@ -1067,17 +1030,14 @@ msgid "This map isn't in the song browser anymore, so it can't be saved."
 msgstr "이 맵이 더 이상 곡 브라우저에 없어서 저장할 수 없습니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, another file in its folder is called {}."
 msgstr "파일 이름은 그대로입니다. 같은 폴더에 {}라는 다른 파일이 있습니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, it couldn't be renamed to {}."
 msgstr "파일 이름은 그대로입니다. {}(으)로 이름을 바꿀 수 없었습니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The map couldn't be saved: {}"
 msgstr "맵을 저장할 수 없습니다: {}"
 
@@ -1106,12 +1066,10 @@ msgstr "새 비트맵"
 #: src/App/Neomod/Editor/Editor.cpp
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} can't be used: its name can't be written into a map."
 msgstr "{}은(는) 사용할 수 없습니다: 이름을 맵에 쓸 수 없습니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The beatmap couldn't be made from {}."
 msgstr "{}(으)로 비트맵을 만들 수 없습니다."
 
@@ -1120,7 +1078,6 @@ msgid "The difficulty couldn't be made: the game couldn't read it."
 msgstr "난이도를 만들 수 없습니다: 게임이 읽을 수 없었습니다."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The difficulty couldn't be made: {}"
 msgstr "난이도를 만들 수 없습니다: {}"
 
@@ -1149,17 +1106,14 @@ msgid "The edit wasn't made: the game couldn't read the result."
 msgstr "편집이 적용되지 않았습니다: 게임이 결과를 읽지 못했습니다."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} objects"
 msgstr "오브젝트 {}"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} timing points"
 msgstr "타이밍 포인트 {}"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} other lines"
 msgstr "기타 줄 {}"
 
@@ -1192,19 +1146,16 @@ msgid "This version can't be read anymore."
 msgstr "이 버전은 더 이상 읽을 수 없습니다."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "From this version to the map now: {}"
 msgstr "이 버전에서 현재 맵까지: {}"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "Changed outside the editor: {}"
 msgstr "에디터 밖에서 변경됨: {}"
 
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} couldn't be copied into the map folder."
 msgstr "{}을(를) 맵 폴더에 복사할 수 없습니다."
 
@@ -1221,7 +1172,6 @@ msgid "Use"
 msgstr "사용"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} can't be used: samples are .wav, .ogg or .mp3 files."
 msgstr "{}은(는) 사용할 수 없습니다: 샘플은 .wav, .ogg, .mp3 파일입니다."
 
@@ -1242,17 +1192,14 @@ msgid "This map has no samples of its own."
 msgstr "이 맵에는 자체 샘플이 없습니다."
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "This map has samples for: {}"
 msgstr "이 맵의 샘플: {}"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{}: not overridden"
 msgstr "{}: 재정의되지 않음"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} couldn't be deleted."
 msgstr "{}을(를) 삭제할 수 없습니다."
 
@@ -1456,7 +1403,6 @@ msgid "outro"
 msgstr "아웃트로"
 
 #: src/App/Neomod/Editor/Panels/TimeDisplay.cpp
-#, c++-format
 msgid "{} kiai"
 msgstr "{} 키아이"
 
@@ -1508,7 +1454,6 @@ msgid "Omit First Bar Line"
 msgstr "첫 마디선 생략"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "{} BPM"
 msgstr "{} BPM"
 
@@ -1521,12 +1466,10 @@ msgid "1 ms, with Shift 10 ms"
 msgstr "1 ms, Shift를 누르면 10 ms"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {}"
 msgstr "탭: {}"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {} ({} BPM)"
 msgstr "탭: {} ({} BPM)"
 
@@ -1543,17 +1486,14 @@ msgid "A map keeps at least one timing point."
 msgstr "맵에는 타이밍 포인트가 최소 하나 남습니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object starts {} ms off the nearest tick."
 msgstr "이 오브젝트는 가장 가까운 틱에서 {} ms 벗어나 시작합니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This slider has a repeat {} ms off the nearest tick."
 msgstr "이 슬라이더는 가장 가까운 틱에서 {} ms 벗어나 되돌아갑니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object ends {} ms off the nearest tick."
 msgstr "이 오브젝트는 가장 가까운 틱에서 {} ms 벗어나 끝납니다."
 
@@ -1570,7 +1510,6 @@ msgid "This object leaves the screen at a 4:3 aspect ratio."
 msgstr "이 오브젝트는 4:3 화면비에서 화면 밖으로 나갑니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This spinner lasts only {} ms."
 msgstr "이 스피너는 {} ms밖에 되지 않습니다."
 
@@ -1579,7 +1518,6 @@ msgid "This spinner doesn't start a new combo."
 msgstr "이 스피너는 새 콤보를 시작하지 않습니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object is hit at {}% volume."
 msgstr "이 오브젝트는 {}% 음량으로 쳐집니다."
 
@@ -1604,17 +1542,14 @@ msgid "The audio file is missing."
 msgstr "오디오 파일이 없습니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, with more than one decimal place."
 msgstr "{}이(가) {}(으)로, 소수점 아래 자릿수가 둘 이상입니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, outside of 0 to 10."
 msgstr "{}이(가) {}(으)로, 0에서 10 범위를 벗어납니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "The map has less than 30 seconds of drain time ({} s)."
 msgstr "맵의 플레이 시간이 30초 미만입니다 ({}초)."
 
@@ -1631,7 +1566,6 @@ msgid "No issues found."
 msgstr "문제가 없습니다."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "Problems: {}   Warnings: {}   Minor: {}"
 msgstr "문제: {}   경고: {}   사소: {}"
 
@@ -1648,12 +1582,10 @@ msgid "Minor"
 msgstr "사소"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Prev: {:.2f}x"
 msgstr "이전: {:.2f}x"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Next: {:.2f}x"
 msgstr "다음: {:.2f}x"
 
@@ -1674,34 +1606,28 @@ msgid "Ctrl+Alt+E tries again, Escape goes back."
 msgstr "Ctrl+Alt+E로 다시 시도, Escape로 돌아갑니다."
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Reloaded the editor in {:.2f} ms"
 msgstr "에디터를 {:.2f} ms 만에 다시 불러왔습니다"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "The editor could not be loaded: {}"
 msgstr "에디터를 불러올 수 없습니다: {}"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Restoring the last editor session crashed the game, so the editor started a new one. The old session was kept as {}."
 msgstr "마지막 에디터 세션을 복원하다가 게임이 충돌해서 에디터가 새 세션을 시작했습니다. 이전 세션은 {}(으)로 보관했습니다."
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} spectators"
 msgstr "관전자 {}명"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who left the match
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [quit]"
 msgstr "{} [나감]"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who voted to skip the intro
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [skip]"
 msgstr "{} [건너뜀]"
 
@@ -1710,115 +1636,93 @@ msgid "Local"
 msgstr "로컬"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} UR"
 msgstr "{} UR"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.{}f}pp"
 msgstr "{:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SS: {:.{}f}pp"
 msgstr "SS: {:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Miss: {:d}"
 msgstr "미스: {:d}"
 
 #. TRANSLATORS: "SBrk" stands for "Slider Breaks" (number of slider breaks/missed slider ticks)
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SBrk: {:d}"
 msgstr "SBrk: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Retries: {:d}"
 msgstr "재시도: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "FC: {:d}x"
 msgstr "FC: {:d}x"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}***"
 msgstr "{:.3g}***"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}*"
 msgstr "{:.3g}*"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "BPM: {:d}"
 msgstr "BPM: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "AR: {:g}"
 msgstr "AR: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "CS: {:g}"
 msgstr "CS: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "OD: {:g}"
 msgstr "OD: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "HP: {:g}"
 msgstr "HP: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "300: +-{:d}ms"
 msgstr "300: +-{:d}ms"
 
 #. TRANSLATORS: "NPS" stands for "Notes Per Second"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "NPS: {:d}"
 msgstr "NPS: {:d}"
 
 #. TRANSLATORS: "ND" stands for "Note Density"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "ND: {:d}"
 msgstr "ND: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "UR: {:d}"
 msgstr "UR: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "-{:d}ms +{:d}ms"
 msgstr "-{:d}ms +{:d}ms"
 
 #: src/App/Neomod/LoadingScreen.cpp
-#, c++-format
 msgid "Loading ... ({:d} %)"
 msgstr "불러오는 중 ... ({:d} %)"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}/{:d}"
 msgstr "플레이어: {:d}/{:d}"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}"
 msgstr "플레이어: {:d}"
 
@@ -1896,12 +1800,10 @@ msgid "Online Beatmaps"
 msgstr "온라인 비트맵"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f} ({:s})"
 msgstr "버전 {:.2f} ({:s})"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f}"
 msgstr "버전 {:.2f}"
 
@@ -1910,7 +1812,6 @@ msgid "Downloading ..."
 msgstr "다운로드 중 ..."
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "A new version of {} is ready!"
 msgstr "{}의 새 버전이 준비되었습니다!"
 
@@ -1959,12 +1860,10 @@ msgid "Shift + Click on a skin in the dropdown list to change the source for bas
 msgstr "드롭다운 목록에서 스킨을 Shift + 클릭하면 기본 스킨 요소의 출처를 바꿀 수 있습니다."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} during gameplay to change mods in realtime."
 msgstr "플레이 중에 {:s}을(를) 누르면 실시간으로 모드를 바꿀 수 있습니다."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} or {:s} anywhere to open chat."
 msgstr "어디서나 {:s} 또는 {:s}을(를) 눌러 채팅을 여세요."
 
@@ -1985,27 +1884,22 @@ msgid "Press Ctrl + O to open the options menu from anywhere."
 msgstr "Ctrl + O를 누르면 어디서나 설정 메뉴를 열 수 있습니다."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Tip: {:s}"
 msgstr "팁: {:s}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Failed to export folders to {}"
 msgstr "폴더를 {}(으)로 내보내지 못했습니다"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders into {}"
 msgstr "폴더 {}개를 {}에 묶어 내보냈습니다"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {}"
 msgstr "{}을(를) 내보냈습니다"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders to {}"
 msgstr "폴더 {}개를 {}(으)로 내보냈습니다"
 
@@ -2058,7 +1952,6 @@ msgid "Beatmap settings"
 msgstr "비트맵 설정"
 
 #: src/App/Neomod/MapSettingsOverlay.cpp
-#, c++-format
 msgid "{:d} ms"
 msgstr "{:d} ms"
 
@@ -2113,6 +2006,10 @@ msgstr "체력 (숫자가 클수록 버티기 어려워짐)."
 #: src/App/Neomod/ModSelector.cpp
 msgid "Speed/BPM Multiplier"
 msgstr "속도/BPM 배율"
+
+#: src/App/Neomod/ModSelector.cpp
+msgid "Target BPM:"
+msgstr ""
 
 #: src/App/Neomod/ModSelector.cpp
 msgid " Experimental Mods (!)"
@@ -2472,7 +2369,6 @@ msgstr ""
 "** 랭크 미적용 **"
 
 #: src/App/Neomod/ModSelector.cpp
-#, c++-format
 msgid "Score Multiplier: {:.2f}X"
 msgstr "점수 배율: {:.2f}X"
 
@@ -2493,7 +2389,6 @@ msgid "This link isn't valid."
 msgstr "이 링크는 유효하지 않습니다."
 
 #: src/App/Neomod/NeomodUrl.cpp
-#, c++-format
 msgid "Log in to {} to open this link."
 msgstr "이 링크를 열려면 {}에 로그인하세요."
 
@@ -2518,7 +2413,6 @@ msgid "This setting is forced by the current skin."
 msgstr "이 설정은 현재 스킨에서 강제하고 있습니다."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "(turn off \"{}\" in the skin options to change it)"
 msgstr "(바꾸려면 스킨 설정에서 \"{}\"을(를) 끄세요)"
 
@@ -2551,7 +2445,6 @@ msgid "Online server"
 msgstr "온라인 서버"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "If the server admins don't explicitly allow {},"
 msgstr "서버 관리자가 {}을(를) 명시적으로 허용하지 않으면,"
 
@@ -2947,7 +2840,6 @@ msgid "DPI Scaling"
 msgstr "DPI 크기 조절"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid ""
 "Automatically scale to the DPI of your display: {} DPI.\n"
 "Scale factor = {} / 96 = {:.2g}x"
@@ -3620,8 +3512,16 @@ msgid "Decrease Local Song Offset"
 msgstr "곡 로컬 오프셋 감소"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "Quick Retry (hold briefly)"
-msgstr "빠른 재시작 (잠깐 누르기)"
+msgid "Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Instant Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Restart immediately instead of waiting for the quick retry delay."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Quick Save"
@@ -3704,6 +3604,14 @@ msgid "(F2 can not be unbound. This is just an additional key.)"
 msgstr "(F2는 해제할 수 없습니다. 추가 키일 뿐입니다.)"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Mute"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Ctrl and press the bound key to mute/unmute sound."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Keys - Mod Select"
 msgstr "키 - 모드 선택"
 
@@ -3778,6 +3686,14 @@ msgstr ""
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Show approach circle on first \"Hidden\" object"
 msgstr "첫 번째 \"Hidden\" 오브젝트에 어프로치 서클 표시"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Show missed clicks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draws a small red outline where a mouse or keyboard press misses an object."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SuddenDeath restart on miss"
@@ -3876,6 +3792,14 @@ msgid "Draw Background Thumbnails in SongBrowser"
 msgstr "곡 선택 화면에서 배경 썸네일 표시"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Left Click to Show Background"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Click and hold the uncovered SongBrowser background to fade out the UI and reveal the background image."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Draw Background in Ranking/Results Screen"
 msgstr "결과 화면에서 배경 표시"
 
@@ -3936,8 +3860,16 @@ msgid "Draw HUD"
 msgstr "HUD 표시"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "NOTE: You can also press SHIFT + TAB while playing to toggle this."
-msgstr "참고: 플레이 중 SHIFT + TAB을 눌러도 전환할 수 있습니다."
+msgid "Statistics are also hidden when this is disabled. Press SHIFT + TAB while playing to toggle."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Auto-show HUD during breaks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Temporarily shows the HUD during breaks, then restores its previous visibility when gameplay resumes."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SHIFT + TAB toggles everything"
@@ -3985,6 +3917,22 @@ msgid "Unstable Rate"
 msgstr "Unstable Rate"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw HitErrorBar Avg Arrow"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows a lazer-style moving average arrow beneath the HitErrorBar."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw Accuracy Helper"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows two peripheral early/late timing circles on the left side of the screen based on the same moving average as the HitErrorBar arrow."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Miss Window on HitErrorBar"
 msgstr "HitErrorBar의 미스 범위"
 
@@ -4019,6 +3967,14 @@ msgstr "멀티플레이 스코어보드"
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Scrubbing Timeline"
 msgstr "탐색 타임라인"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Merge Accuracy Helper Circles"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows the accuracy helper as a single circle instead of separate early/late positions. Color still indicates whether you are early or late."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Statistics"
@@ -4242,6 +4198,14 @@ msgid ""
 msgstr ""
 "참고: osu!는 이렇게 하지 않으므로 진지한 연습에는 켜지 마세요.\n"
 "켜면: 슬라이더가 서클과 같은 속도로 사라집니다."
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Use Lazer slider scoring"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Judge slider heads and tails separately, include slider tails in accuracy, and do not count dropped tails as slider breaks. Incompatible with ScoreV2; changes take effect on the next play."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "FPoSu (3D)"
@@ -4505,7 +4469,6 @@ msgid "Off"
 msgstr "끔"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press new key for {}:"
 msgstr "{}에 지정할 새 키를 누르세요:"
 
@@ -4514,12 +4477,10 @@ msgid "All key bindings have been reset."
 msgstr "모든 키 설정을 초기화했습니다."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more times to confirm."
 msgstr "확인하려면 {:d}번 더 누르세요."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more time to confirm!"
 msgstr "확인하려면 {:d}번 더 누르세요!"
 
@@ -4552,9 +4513,16 @@ msgid "The map isn't installed. Log in to download it."
 msgstr "맵이 설치되어 있지 않습니다. 다운로드하려면 로그인하세요."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin reloaded!{:s}"
 msgstr "스킨을 다시 불러왔습니다!{:s}"
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound unmuted."
+msgstr ""
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound muted."
+msgstr ""
 
 #: src/App/Neomod/Osu.cpp
 msgid "Mouse buttons are disabled."
@@ -4585,7 +4553,6 @@ msgid "Scoreboard is shown."
 msgstr "스코어보드를 표시합니다."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Local beatmap offset set to {:d} ms"
 msgstr "로컬 비트맵 오프셋을 {:d} ms로 설정했습니다"
 
@@ -4602,7 +4569,6 @@ msgid "Uploading screenshot"
 msgstr "스크린샷 업로드 중"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot upload failed: {}"
 msgstr "스크린샷 업로드 실패: {}"
 
@@ -4619,17 +4585,14 @@ msgid "Screenshot taken (click to open in a new tab)"
 msgstr "스크린샷을 찍었습니다 (클릭하면 새 탭에서 열기)"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot copied to clipboard and saved to {:s}"
 msgstr "스크린샷을 클립보드에 복사하고 {:s}에 저장했습니다"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot saved to {:s}"
 msgstr "스크린샷을 {:s}에 저장했습니다"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin exported to {:s}"
 msgstr "스킨을 {:s}(으)로 내보냈습니다"
 
@@ -4638,7 +4601,6 @@ msgid "Can't export the default skin."
 msgstr "기본 스킨은 내보낼 수 없습니다."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Couldn't export the skin to {:s}"
 msgstr "스킨을 {:s}(으)로 내보내지 못했습니다"
 
@@ -4647,7 +4609,6 @@ msgid "Opening browser, please wait ..."
 msgstr "브라우저를 여는 중, 잠시 기다려 주세요 ..."
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "+{:d} more"
 msgstr "+{:d}개 더"
 
@@ -4680,7 +4641,6 @@ msgstr ""
 "다시 클릭하면 다운로드합니다."
 
 #: src/App/Neomod/OsuDirectScreen.cpp src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Mapped by {:s}"
 msgstr "매퍼: {:s}"
 
@@ -4701,7 +4661,6 @@ msgid "Loved"
 msgstr "Loved"
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "Updated {:s}"
 msgstr "{:s} 업데이트됨"
 
@@ -4757,38 +4716,60 @@ msgstr "좋아요"
 msgid "Dislike"
 msgstr "싫어요"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "{:.2f}pp"
 msgstr "{:.2f}pp"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Scoring: Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
+msgid "Slider ends dropped: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Slider ticks missed: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Slider tick misses: unknown"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Top PP: {:.2f}pp"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
 msgid "Stars: {:.2f} ({:.2f} aim, {:.2f} speed)"
 msgstr "별점: {:.2f} (에임 {:.2f}, 스피드 {:.2f})"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
-msgid "Speed: {:.3g}x"
-msgstr "속도: {:.3g}x"
+msgid "Speed: {:.5g}x"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "BPM: {}"
+msgstr ""
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 msgstr "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 
 #: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
-#, c++-format
 msgid "Notelock: {}"
 msgstr "노트락: {}"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Error: {:.2f}ms - {:.2f}ms avg"
 msgstr "오차: {:.2f}ms - {:.2f}ms 평균"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Unstable Rate: {:.2f}"
 msgstr "Unstable Rate: {:.2f}"
 
@@ -4841,12 +4822,10 @@ msgid "Sending rating..."
 msgstr "평가 보내는 중..."
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Average rating: {:.1f}/10"
 msgstr "평균 평점: {:.1f}/10"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "You achieved the #{} score on local rankings!"
 msgstr "로컬 순위에서 #{}위를 달성했습니다!"
 
@@ -4855,13 +4834,11 @@ msgid "Couldn't save the replay."
 msgstr "리플레이를 저장할 수 없습니다."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{:.4g}x"
 msgstr "{:.4g}x"
 
 #. TRANSLATORS: an override slider's value that doesn't change with the speed, e.g. "AR 9.5 (locked)"
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{} {:.4g} (locked)"
 msgstr "{} {:.4g} (고정)"
 
@@ -4930,12 +4907,10 @@ msgid "Host is selecting a map..."
 msgstr "방장이 맵을 고르는 중..."
 
 #: src/App/Neomod/RoomScreen.cpp src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Failed to download Beatmap #{:d} :("
 msgstr "비트맵 #{:d}을(를) 다운로드하지 못했습니다 :("
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Downloading... {:.2f}%"
 msgstr "다운로드 중... {:.2f}%"
 
@@ -4944,7 +4919,6 @@ msgid "Hit 'Escape' once more to exit this multiplayer match."
 msgstr "'Escape'를 한 번 더 누르면 이 멀티플레이 매치에서 나갑니다."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Host: {}"
 msgstr "방장: {}"
 
@@ -4969,7 +4943,6 @@ msgid "Win condition: ???"
 msgstr "승리 조건: ???"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Force start ({:d}/{:d})"
 msgstr "강제 시작 ({:d}/{:d})"
 
@@ -4982,17 +4955,14 @@ msgid "Ready!"
 msgstr "준비 완료!"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[playing] {}"
 msgstr "[플레이 중] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[no map] {}"
 msgstr "[맵 없음] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "and {:d} more"
 msgstr "외 {:d}명"
 
@@ -5017,13 +4987,11 @@ msgid "Score V1"
 msgstr "Score V1"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Calculating stars ({}/{}) ..."
 msgstr "별점 계산 중 ({}/{}) ..."
 
 #. TRANSLATORS: {} is the name of the exported collection, or "mapset"
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Exporting {} {:.2f}%"
 msgstr "{} 내보내는 중 {:.2f}%"
 
@@ -5033,22 +5001,18 @@ msgid "mapset"
 msgstr "맵셋"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid " {:s}"
 msgstr " {:s}"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Computing loudness ({}/{}) ..."
 msgstr "음량 계산 중 ({}/{}) ..."
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Converting scores ({}/{}) ..."
 msgstr "점수 변환 중 ({}/{}) ..."
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "Downloading missing maps... ({} remaining)"
 msgstr "누락된 맵 다운로드 중... ({}개 남음)"
 
@@ -5061,7 +5025,6 @@ msgid "1 missing map"
 msgstr "누락된 맵 1개"
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "{} missing maps"
 msgstr "누락된 맵 {}개"
 
@@ -5070,27 +5033,22 @@ msgid "Click to download"
 msgstr "클릭하여 다운로드"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {} Objects: {}"
 msgstr "길이: {:02d}:{:02d} BPM: {} 오브젝트: {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {}-{} ({}) Objects: {}"
 msgstr "길이: {:02d}:{:02d} BPM: {}-{} ({}) 오브젝트: {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} 별점:{:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} -> {:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} 별점:{:.3g} -> {:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} * (??? pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} 별점:{:.3g} * (??? pp)"
 
@@ -5238,17 +5196,14 @@ msgid "Beatmapset has no difficulties"
 msgstr "비트맵셋에 난이도가 없습니다"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Failed to find Beatmap #{:d} :("
 msgstr "비트맵 #{:d}을(를) 찾을 수 없습니다 :("
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Scanning beatmap folders ({:d}/{:d})"
 msgstr "비트맵 폴더 검색 중 ({:d}/{:d})"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Importing beatmaps ({:d}/{:d})"
 msgstr "비트맵 가져오는 중 ({:d}/{:d})"
 
@@ -5274,7 +5229,6 @@ msgstr "1성"
 
 #. TRANSLATORS: song browser group of beatmaps by star rating, {:d} is between 2 and 10
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "{:d} stars"
 msgstr "{:d}성"
 
@@ -5347,12 +5301,10 @@ msgid "Really delete missing maps?"
 msgstr "누락된 맵을 정말 삭제할까요?"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Started spectating {:s}"
 msgstr "{:s} 님 관전을 시작했습니다"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Stopped spectating {:s}"
 msgstr "{:s} 님 관전을 중단했습니다"
 
@@ -5369,33 +5321,27 @@ msgid "Stop spectating"
 msgstr "관전 중단"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Spectating {:s}"
 msgstr "{:s} 님 관전 중"
 
 #. TRANSLATORS: {:s} is the name of the spectated player
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is AFK"
 msgstr "{:s} 님은 자리 비움 상태입니다"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is picking a map..."
 msgstr "{:s} 님이 맵을 고르는 중..."
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is spectating someone else"
 msgstr "{:s} 님이 다른 사람을 관전 중입니다"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is playing minigames"
 msgstr "{:s} 님이 미니게임을 하는 중입니다"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Database not loaded, cannot install map"
 msgstr "데이터베이스가 로드되지 않아 맵을 설치할 수 없습니다"
 
@@ -5404,7 +5350,6 @@ msgid "Downloading map..."
 msgstr "맵 다운로드 중..."
 
 #: src/App/Neomod/TransferOverlay.cpp
-#, c++-format
 msgid "Beatmap #{:d}"
 msgstr "비트맵 #{:d}"
 
@@ -5423,6 +5368,10 @@ msgstr "압축 해제 중..."
 #: src/App/Neomod/TransferOverlay.cpp
 msgid "Queued"
 msgstr "대기 중"
+
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "Beatmap by {}"
+msgstr ""
 
 #: src/App/Neomod/UISearchOverlay.cpp
 msgid "Search: "
@@ -5513,7 +5462,6 @@ msgid "The game stopped while loading last time."
 msgstr "지난번에 게임이 불러오는 중에 멈췄습니다."
 
 #: src/Platform/Startup.cpp
-#, c++-format
 msgid "The game stopped while starting {} last time."
 msgstr "지난번에 게임이 {}을(를) 시작하는 중에 멈췄습니다."
 
@@ -5522,7 +5470,6 @@ msgid "Automatic"
 msgstr "자동"
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "No renderer could be started (tried {}), the log has the details."
 msgstr "렌더러를 시작할 수 없습니다 (시도: {}). 자세한 내용은 로그에 있습니다."
 
@@ -5531,6 +5478,5 @@ msgid "A launch option asked for it, so no other one was tried."
 msgstr "실행 옵션으로 지정되어 있어 다른 렌더러는 시도하지 않았습니다."
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "{} couldn't start, using {} instead."
 msgstr "{}을(를) 시작할 수 없어 대신 {}을(를) 사용합니다."

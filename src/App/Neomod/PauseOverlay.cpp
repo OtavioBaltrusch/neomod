@@ -13,6 +13,7 @@
 #include "OsuConVars.h"
 #include "MakeDelegateWrapper.h"
 #include "Engine.h"
+#include "Font.h"
 #include "BanchoNetworking.h"
 #include "HUD.h"
 #include "i18n.h"
@@ -86,6 +87,27 @@ void PauseOverlay::draw() {
                 g->scale(scale, scale);
                 g->translate((int)centerTrans.x, (int)centerTrans.y);
                 g->drawImage(image);
+            }
+            g->popTransform();
+        }
+    }
+
+    // draw top pp on the fail screen (shown when the map is failed, not just paused)
+    if(osu->getMapInterface()->hasFailed()) {
+        const f32 topPP = osu->getMapInterface()->live_top_pp();
+        if(topPP > 0.f) {
+            const std::string topPPString = fmt::format("Top: {:d}pp", (int)std::round(topPP));
+            auto *font = osu->getTitleFont();
+            const f32 x = (osu->getVirtScreenWidth() - font->getStringWidth(topPPString)) / 2.f;
+            const f32 y = Osu::getUIScale(140.f);
+            g->pushTransform();
+            {
+                g->translate((int)x + 2, (int)y + 2);
+                g->setColor(0xff000000);
+                g->drawString(font, topPPString);
+                g->translate(-2, -2);
+                g->setColor(0xffffffff);
+                g->drawString(font, topPPString);
             }
             g->popTransform();
         }

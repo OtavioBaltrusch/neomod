@@ -533,6 +533,55 @@ DatabaseBeatmap::LOAD_GAMEPLAY_RESULT DatabaseBeatmap::loadGameplay(PlayedMap &p
         judge->iScoreV2ComboPortionMaximum = scoreV2ComboPortionMaximum;
     }
 
+    // precalculate Lazer combo portion maximum and accuracy judgement count
+    if(judge != nullptr) {
+        double lazerMaxComboPortion = 0.0;
+        int lazerMaxAccuracyJudgements = 0;
+
+        uSz combo = 0;
+        for(uSz i = 0; i < objects.size(); i++) {
+            if(objects.types[i] == HitObjectType::CIRCLE || objects.types[i] == HitObjectType::SPINNER) {
+                combo++;
+                lazerMaxComboPortion += 300.0 * std::sqrt((double)combo);
+                lazerMaxAccuracyJudgements++;
+            } else if(objects.types[i] == HitObjectType::SLIDER) {
+                // slider head
+                combo++;
+                lazerMaxComboPortion += 300.0 * std::sqrt((double)combo);
+                lazerMaxAccuracyJudgements++;
+
+                // slider repeats
+                const auto &slider = objects.sliderAt(i);
+                for(uSz r = 0; r < slider.clicks.size(); r++) {
+                    combo++;
+                    lazerMaxComboPortion += 30.0 * std::sqrt((double)combo);
+                    lazerMaxAccuracyJudgements++;
+                }
+
+                // slider ticks (approximate: slider length / tick distance)
+                // ticks add accuracy judgements but no combo portion in lazer's current implementation
+                // (ticks are treated as separate judgement events with their own combo)
+                // for simplicity, count ticks as accuracy judgements
+                const f32 tickDistance = 100.f; // osu! standard tick distance
+                const f32 sliderLength = slider.curve.getPixelLength();
+                const i32 numTicks = (i32)(sliderLength / tickDistance);
+                for(i32 t = 0; t < numTicks; t++) {
+                    combo++;
+                    lazerMaxComboPortion += 30.0 * std::sqrt((double)combo);
+                    lazerMaxAccuracyJudgements++;
+                }
+
+                // slider tail
+                combo++;
+                lazerMaxComboPortion += 150.0 * std::sqrt((double)combo);
+                lazerMaxAccuracyJudgements++;
+            }
+        }
+
+        judge->dLazerMaxComboPortion = lazerMaxComboPortion;
+        judge->iLazerMaxAccuracyJudgements = lazerMaxAccuracyJudgements;
+    }
+
     // special rule for first hitobject (for 1 approach circle with HD)
     if(cv::show_approach_circle_on_first_hidden_object.getBool()) {
         if(objects.size() > 0) objects.looks[0].overrideHDApproachCircle = true;

@@ -54,6 +54,7 @@ extern Bind LEFT_CLICK;
 extern Bind LEFT_CLICK_2;
 extern Bind MOD_AUTO;
 extern Bind MOD_AUTOPILOT;
+extern Bind MUTE;
 extern Bind MOD_DOUBLETIME;
 extern Bind MOD_EASY;
 extern Bind MOD_FLASHLIGHT;

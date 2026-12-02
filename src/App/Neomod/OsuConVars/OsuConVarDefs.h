@@ -163,6 +163,10 @@ CONVAR(songbrowser_button_inactive_color_g, 73, CLIENT | SKINS);
 CONVAR(songbrowser_button_inactive_color_r, 235, CLIENT | SKINS);
 CONVAR(songbrowser_thumbnail_delay, 0.1f, CLIENT | SKINS);
 CONVAR(songbrowser_thumbnail_fade_in_duration, 0.15f, CLIENT | SKINS);
+CONVAR(songbrowser_background_hold_preview, false, CLIENT,
+       "while holding left click over uncovered songbrowser background, fade out songpicker UI");
+CONVAR(songbrowser_background_hold_preview_fade_duration, 0.3f, CLIENT,
+       "songpicker UI fade duration for hold background preview");
 
 // Song browser (client only)
 CONVAR(prefer_cjk, false, CLIENT, "prefer metadata in original language");
@@ -186,6 +190,7 @@ CONVAR(direct_ranking_status_filter, 0, CLIENT | SKINS | SERVER);
 CONVAR(direct_autoselect, true, CLIENT, "auto-select and play downloaded beatmaps");
 // NOTE: this is because the preview music volume isn't normalized
 CONVAR(direct_preview_volume_multiplier, 0.55f, CLIENT, "volume_music multiplier");
+CONVAR(volume_mute_pre_mute_volume, -1.0f, CLIENT, "volume restored when unmuting after a game restart");
 // TODO: make visible as an option somewhere
 CONVAR(direct_autoplay_preview, true, CLIENT, "preview beatmap music when selected");
 
@@ -219,6 +224,8 @@ CONVAR(draw_cursor_ripples, false, CLIENT | SKINS | SERVER);
 CONVAR(draw_cursor_trail, true, CLIENT | SKINS | SERVER);
 CONVAR(draw_followpoints, true, CLIENT | SKINS | SERVER);
 CONVAR(draw_fps, true, CLIENT | SKINS | SERVER);
+CONVAR(show_missed_clicks, false, CLIENT);
+CONVAR(hud_show_during_breaks, false, CLIENT);
 CONVAR(draw_hiterrorbar, true, CLIENT | SKINS | SERVER);
 CONVAR(draw_hiterrorbar_bottom, true, CLIENT | SKINS | SERVER);
 CONVAR(draw_hiterrorbar_left, false, CLIENT | SKINS | SERVER);
@@ -306,6 +313,12 @@ CONVAR(hud_hiterrorbar_offset_right_percent, 0.0f, CLIENT | SKINS | SERVER);
 CONVAR(hud_hiterrorbar_offset_top_percent, 0.0f, CLIENT | SKINS | SERVER);
 CONVAR(hud_hiterrorbar_scale, 1.0f, CLIENT | SKINS | SERVER);
 CONVAR(hud_hiterrorbar_showmisswindow, false, CLIENT | SKINS | SERVER);
+CONVAR(hud_hiterrorbar_showmovingaverage, true, CLIENT | SKINS | SERVER,
+       "whether to draw a moving average arrow like osu!lazer on the hiterrorbar");
+CONVAR(hud_hiterrorbar_showaccuracyhelper, false, CLIENT | SKINS | SERVER,
+       "whether to draw an early/late peripheral helper based on the hiterrorbar moving average");
+CONVAR(hud_hiterrorbar_accuracyhelper_single, false, CLIENT | SKINS | SERVER,
+       "whether to merge the early/late peripheral helper circles into a single circle");
 CONVAR(hud_hiterrorbar_ur_alpha, 0.5f, CLIENT | SKINS | SERVER,
        "opacity multiplier for unstable rate text above hiterrorbar");
 CONVAR(hud_hiterrorbar_ur_offset_x_percent, 0.0f, CLIENT | SKINS | SERVER);
@@ -869,6 +882,7 @@ CONVAR(unpause_continue_delay, 0.15f, CLIENT,
 CONVAR(pvs, true, CLIENT | SKINS | SERVER,
        "optimizes all loops over all hitobjects by clamping the range to the Potentially Visible Set");
 CONVAR(quick_retry_delay, 0.27f, CLIENT | SKINS | SERVER);
+CONVAR(quick_retry_instant, false, CLIENT | SKINS | SERVER);
 CONVAR(quick_retry_time, 2000.0f, CLIENT | SKINS | SERVER,
        "Timeframe in ms subtracted from the first hitobject when quick retrying (not regular retry)");
 CONVAR(rankingscreen_pp, true, CLIENT | SKINS | SERVER);
@@ -937,6 +951,8 @@ CONVAR(slider_border_size_multiplier, 1.0f, CLIENT | SKINS | SERVER, CFUNC(Slide
 CONVAR(slider_border_tint_combo_color, false, CLIENT | SKINS | SERVER);
 CONVAR(slider_draw_body, true, CLIENT | SKINS | SERVER);
 CONVAR(slider_draw_endcircle, true, CLIENT | SKINS | SERVER);
+CONVAR(slider_lazer_scoring, false, CLIENT,
+       "judge slider heads and tails separately with Lazer-style accuracy and grade rules");
 CONVAR(slider_end_miss_breaks_combo, false, CLIENT | SKINS | SERVER,
        "should a missed sliderend break combo (aka cause a regular sliderbreak)");
 CONVAR(slider_followcircle_fadein_fade_time, 0.06f, CLIENT | SKINS | SERVER);

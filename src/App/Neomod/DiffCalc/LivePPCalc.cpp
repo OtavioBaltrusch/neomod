@@ -25,38 +25,74 @@ struct LivePPCalc::LivePPCalcImpl {
     NOCOPY_NOMOVE(LivePPCalcImpl);
 
    public:
+    struct PPUpdateState {
+        u64 legacy_total_score{0};
+        MD5Hash md5{};
+        ModFlags mod_flags{};
+        f32 CS{0.f}, AR{0.f}, HP{0.f}, OD{0.f}, speed_multiplier{0.f};
+        f32 mod_speed{0.f};
+        i32 current_hitobject{-1};
+        i32 nb_circles{0};
+        i32 nb_sliders{0};
+        i32 nb_spinners{0};
+        i32 highest_combo{0};
+        i32 nb_misses{0};
+        i32 nb_300s{0};
+        i32 nb_100s{0};
+        i32 nb_50s{0};
+        i32 countSliderEndsDropped{-1};
+        i32 countSliderTickMisses{-1};
+        f32 accuracy{-1.f};
+        bool usedLazerMode{false};
+
+        [[nodiscard]] bool operator==(const PPUpdateState &other) const {
+            return legacy_total_score == other.legacy_total_score && md5 == other.md5 &&
+                   mod_flags == other.mod_flags && CS == other.CS && AR == other.AR && HP == other.HP &&
+                   OD == other.OD && speed_multiplier == other.speed_multiplier && mod_speed == other.mod_speed &&
+                   current_hitobject == other.current_hitobject && nb_circles == other.nb_circles &&
+                   nb_sliders == other.nb_sliders && nb_spinners == other.nb_spinners &&
+                   highest_combo == other.highest_combo && nb_misses == other.nb_misses &&
+                   nb_300s == other.nb_300s && nb_100s == other.nb_100s && nb_50s == other.nb_50s &&
+                   countSliderEndsDropped == other.countSliderEndsDropped &&
+                   countSliderTickMisses == other.countSliderTickMisses && accuracy == other.accuracy &&
+                   usedLazerMode == other.usedLazerMode;
+        }
+    };
+
     struct LazyPPRes {  // to know what we are actually up-to-date with
         AsyncPPC::pp_res res{};
-        i32 calc_index{-1};
+        PPUpdateState state{};
     };
     BeatmapInterface *m_bmi;  // parent instance
 
     f32 m_live_stars{0.f};
     f32 m_live_pp{0.f};
+    f32 m_top_pp{0.f};
 
-    i32 m_last_calculated{-1};
-    i32 m_last_queued{-1};
+    PPUpdateState m_last_calculated_state{};
+    PPUpdateState m_last_queued_state{};
 
     bool m_calculated_valid{false};
     bool m_queued_valid{false};
 
-    inline void update_calc_res(i32 curIdx, const LazyPPRes &resPair) {
-        m_calculated_valid = (resPair.calc_index == curIdx);
-        m_last_calculated = resPair.calc_index;
+    inline void update_calc_res(const PPUpdateState &state, const LazyPPRes &resPair) {
+        m_calculated_valid = (resPair.state == state);
+        m_last_calculated_state = resPair.state;
 
         m_live_pp = resPair.res.pp;
+        m_top_pp = Mc::max(m_top_pp, m_live_pp);
         m_live_stars = resPair.res.total_stars;
     }
-    inline void update_queued_idx(i32 queuedIdx) { m_last_queued = queuedIdx; }
+    inline void update_queued_state(const PPUpdateState &state) { m_last_queued_state = state; }
 
-    [[nodiscard]] inline bool needs_update(i32 curIdx) const {
-        return !m_calculated_valid || (curIdx != m_last_calculated && curIdx >= 0);
+    [[nodiscard]] inline bool needs_update(const PPUpdateState &state) const {
+        return !m_calculated_valid || !(state == m_last_calculated_state);
     }
 
-    inline bool needs_queue(i32 curIdx) {
+    inline bool needs_queue(const PPUpdateState &state) {
         const bool was_invalid = !m_queued_valid;
         if(was_invalid) m_queued_valid = true;  // only force queue once
-        return was_invalid || (curIdx != m_last_queued && curIdx >= 0);
+        return was_invalid || !(state == m_last_queued_state);
     }
 
     // only accessed async
@@ -79,6 +115,9 @@ struct LivePPCalc::LivePPCalcImpl {
         int nb_circles, nb_sliders, nb_spinners;
         int highest_combo, nb_misses;
         int nb_300s, nb_100s, nb_50s;
+        int countSliderEndsDropped, countSliderTickMisses;
+        f32 accuracy;
+        bool usedLazerMode;
         Replay::Mods mods;
 
         // to avoid rebuilding diffres unless something changes
@@ -113,23 +152,49 @@ struct LivePPCalc::LivePPCalcImpl {
         const GameplayJudge *judge = m_bmi->getJudge();
         if(!judge) return;
         const i32 cur_hobj = judge->getCurrentHitObjectIndex();
+        const PlayedMap *played = judge->getMapData();
+        const i32 countSliderEndsDropped =
+            score.getUsedLazerMode()
+                ? Mc::max(0, judge->getNumSlidersFinished() - score.getNumSliderEndsHit())
+                : score.getCountSliderEndsDropped();
+        const PPUpdateState state{.legacy_total_score = score.getScore(),
+                                  .md5 = played ? played->md5 : MD5Hash{},
+                                  .mod_flags = score.mods.flags,
+                                  .CS = m_bmi->getCS(),
+                                  .AR = m_bmi->getAR(),
+                                  .HP = m_bmi->getHP(),
+                                  .OD = m_bmi->getOD(),
+                                  .speed_multiplier = m_bmi->getSpeedMultiplier(),
+                                  .mod_speed = score.mods.speed,
+                                  .current_hitobject = cur_hobj,
+                                  .nb_circles = judge->getNumCirclesFinished(),
+                                  .nb_sliders = judge->getNumSlidersFinished(),
+                                  .nb_spinners = judge->getNumSpinnersFinished(),
+                                  .highest_combo = score.getComboMax(),
+                                  .nb_misses = score.getNumMisses(),
+                                  .nb_300s = score.getNum300s(),
+                                  .nb_100s = score.getNum100s(),
+                                  .nb_50s = score.getNum50s(),
+                                  .countSliderEndsDropped = countSliderEndsDropped,
+                                  .countSliderTickMisses = score.getNumSliderTickMisses(),
+                                  .accuracy = score.getAccuracy(),
+                                  .usedLazerMode = score.getUsedLazerMode()};
 
-        if(!needs_update(cur_hobj)) {
+        if(!needs_update(state)) {
             return;
         }
 
         // get most recent results and update hud
         if(auto maybe_res = m_calc_inst.try_get(); maybe_res != std::nullopt) {
-            update_calc_res(cur_hobj, *maybe_res);
+            update_calc_res(state, *maybe_res);
         }
 
-        if(!needs_queue(cur_hobj)) {
+        if(!needs_queue(state)) {
             return;
         }
 
-        update_queued_idx(cur_hobj);
+        update_queued_state(state);
 
-        const PlayedMap *played = judge->getMapData();
         m_calc_inst.enqueue([p =
                                  LazyCalcParams{
                                      .data = played ? played->data : nullptr,          //
@@ -149,10 +214,16 @@ struct LivePPCalc::LivePPCalcImpl {
                                      .nb_300s = score.getNum300s(),                    //
                                      .nb_100s = score.getNum100s(),                    //
                                      .nb_50s = score.getNum50s(),                      //
+                                     .countSliderEndsDropped = countSliderEndsDropped,
+                                     .countSliderTickMisses = score.getNumSliderTickMisses(),
+                                     .accuracy = score.getAccuracy(),
+                                     .usedLazerMode = score.getUsedLazerMode(),
                                      .mods = score.mods,                               //
                                  },
+                             state,
                              &old_cache = m_param_cache](void) -> LazyPPRes {
             LazyPPRes result;
+            result.state = state;
 
             if(!p.data) return result;
 
@@ -225,7 +296,11 @@ struct LivePPCalc::LivePPCalcImpl {
                 .c100 = p.nb_100s,
                 .c50 = p.nb_50s,
                 .legacyTotalScore = (u32)p.legacy_total_score,
-                .isMcOsuImported = false};
+                .isMcOsuImported = false,
+                .countSliderEndsDropped = p.countSliderEndsDropped,
+                .countSliderTickMisses = p.countSliderTickMisses,
+                .accuracy = p.accuracy,
+                .usedLazerMode = p.usedLazerMode};
 
             // HACKHACK: for auto, just ignore reality and calculate maximum pp of a perfect play up until this point
             // this allows calculation after seeking and dropping combo
@@ -244,14 +319,13 @@ struct LivePPCalc::LivePPCalcImpl {
                        DiffCalc::PPv2CalcParamsToString(ppv2pars));
             }
 
-            result.calc_index = p.current_hitobject;
             return result;
         });
     }
 
     void invalidate() {
-        m_last_calculated = -1;
-        m_last_queued = -1;
+        m_last_calculated_state = {};
+        m_last_queued_state = {};
         m_calculated_valid = false;
         m_queued_valid = false;
 
@@ -265,6 +339,8 @@ LivePPCalc::~LivePPCalc() = default;
 
 void LivePPCalc::update(const LiveScore &score) { return pImpl->update(score); }
 void LivePPCalc::invalidate() { return pImpl->invalidate(); }
+void LivePPCalc::reset_top_pp() { pImpl->m_top_pp = 0.f; }
 
 float LivePPCalc::get_stars() const { return pImpl->m_live_stars; }
 float LivePPCalc::get_pp() const { return pImpl->m_live_pp; }
+float LivePPCalc::get_top_pp() const { return pImpl->m_top_pp; }

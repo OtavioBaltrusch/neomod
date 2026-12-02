@@ -1,12 +1,12 @@
 # Indonesian translations for neomod package.
 # Copyright (C) 2026 kiwec.
 # This file is distributed under the same license as the neomod package.
-#
+# 
 # WARNING: Machine-translated by LLMs. Not human-reviewed.
 # May contain errors in grammatical gender, politeness register, game-specific
 # terminology, or context-dependent meaning. Please flag mistranslations
 # or volunteer a review to replace these.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: neomod\n"
@@ -68,7 +68,6 @@ msgid "Sending the crash report..."
 msgstr "Mengirim laporan crash..."
 
 #: src/App/CrashReporter.cpp
-#, c++-format
 msgid "Couldn't send the crash report: {}"
 msgstr "Gagal mengirim laporan crash: {}"
 
@@ -118,52 +117,42 @@ msgid "not online on the server"
 msgstr "tidak terhubung ke server"
 
 #: src/App/Neomod/BanchoSubmitter.cpp
-#, c++-format
 msgid "Score submission failed ({}), retrying..."
 msgstr "Pengiriman skor gagal ({}), mencoba lagi..."
 
 #: src/App/Neomod/BanchoSubmitter.cpp src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Score submission rejected: {}"
 msgstr "Skor ditolak: {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} is already installed"
 msgstr "{} sudah terpasang"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Beatmapset #{:d} is already installed"
 msgstr "Beatmapset #{:d} sudah terpasang"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Downloaded beatmapset #{:d}"
 msgstr "Beatmapset #{:d} telah diunduh"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} couldn't be copied into the neomod library"
 msgstr "{} tidak dapat disalin ke pustaka neomod"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to import {}"
 msgstr "Gagal mengimpor {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to download beatmapset #{:d} :("
 msgstr "Gagal mengunduh beatmapset #{:d} :("
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Couldn't delete {}"
 msgstr "Tidak dapat menghapus {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Deleted {}"
 msgstr "{} dihapus"
 
@@ -172,7 +161,6 @@ msgid "Buffering ..."
 msgstr "Buffering ..."
 
 #: src/App/Neomod/BeatmapInterface.cpp
-#, c++-format
 msgid "{} has paused"
 msgstr "{} menjeda permainan"
 
@@ -185,7 +173,6 @@ msgid "Loading ..."
 msgstr "Memuat ..."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are silenced for another {:d}h {:02d}m {:02d}s."
 msgstr "Kamu dibisukan selama {:d}j {:02d}m {:02d}d lagi."
 
@@ -194,17 +181,14 @@ msgid "You are not listening to anything."
 msgstr "Kamu tidak sedang mendengarkan apa pun."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "User '{:s}' not found. Are they online?"
 msgstr "Pengguna '{:s}' tidak ditemukan. Apakah dia sedang online?"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are already friends with {:s}!"
 msgstr "Kamu sudah berteman dengan {:s}!"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are now friends with {:s}."
 msgstr "Kamu sekarang berteman dengan {:s}."
 
@@ -213,17 +197,14 @@ msgid "Away message removed."
 msgstr "Pesan away dihapus."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "Away message set to '{:s}'."
 msgstr "Pesan away diatur ke '{:s}'."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are no longer friends with {:s}."
 msgstr "Kamu tidak lagi berteman dengan {:s}."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You aren't friends with {:s}!"
 msgstr "Kamu tidak berteman dengan {:s}!"
 
@@ -232,7 +213,6 @@ msgid "You are not in a multiplayer room!"
 msgstr "Kamu tidak berada di ruang multiplayer!"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{:s} has been invited to the game."
 msgstr "{:s} telah diundang ke permainan."
 
@@ -241,17 +221,14 @@ msgid "This command is not supported."
 msgstr "Perintah ini tidak didukung."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} mentioned you in {}"
 msgstr "{} menyebutmu di {}"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} sent you a message"
 msgstr "{} mengirimimu pesan"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You were mentioned in {:s}"
 msgstr "Kamu disebut di {:s}"
 
@@ -276,7 +253,6 @@ msgid "Couldn't save collections."
 msgstr "Tidak dapat menyimpan koleksi."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "Added {:d} new beatmapset(s)."
 msgstr "Menambahkan {:d} beatmapset baru."
 
@@ -285,7 +261,6 @@ msgid "No new beatmaps detected."
 msgstr "Tidak ada beatmap baru yang terdeteksi."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "{} was written by a newer version, ignoring it"
 msgstr "{} ditulis oleh versi yang lebih baru, diabaikan"
 
@@ -351,12 +326,10 @@ msgid "Step Forward"
 msgstr "Maju Satu Langkah"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Backward {} Ticks"
 msgstr "Mundur {} Tick"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Forward {} Ticks"
 msgstr "Maju {} Tick"
 
@@ -369,7 +342,6 @@ msgid "Previous Timing Point"
 msgstr "Titik Timing Sebelumnya"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Playback Rate {:+}%"
 msgstr "Kecepatan Putar {:+}%"
 
@@ -382,7 +354,6 @@ msgid "Previous Bookmark"
 msgstr "Penanda Sebelumnya"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Beat Divisor 1/{}"
 msgstr "Pembagi Beat 1/{}"
 
@@ -456,12 +427,10 @@ msgid "Clap"
 msgstr "Clap"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Sample Set: {}"
 msgstr "Sample Set: {}"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Additions: {}"
 msgstr "Tambahan: {}"
 
@@ -532,7 +501,6 @@ msgid "Use Current Spacing"
 msgstr "Gunakan Jarak Saat Ini"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Grid Size {}"
 msgstr "Ukuran Grid {}"
 
@@ -870,7 +838,6 @@ msgid "The editor only opens osu!standard maps."
 msgstr "Editor hanya membuka map osu!standard."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map can't be opened: {}"
 msgstr "Map ini tidak dapat dibuka: {}"
 
@@ -887,7 +854,6 @@ msgid "Right-click a difficulty in the song browser and choose Edit to open it h
 msgstr "Klik kanan sebuah tingkat kesulitan di peramban lagu dan pilih Edit untuk membukanya di sini."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Edit {}"
 msgstr "Edit {}"
 
@@ -928,12 +894,10 @@ msgid "Open Difficulty"
 msgstr "Buka Tingkat Kesulitan"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Undo {}"
 msgstr "Urungkan {}"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Redo {}"
 msgstr "Ulangi {}"
 
@@ -1058,7 +1022,6 @@ msgid "Saved"
 msgstr "Tersimpan"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map is the same as {} now, so it can't be saved."
 msgstr "Map ini sekarang sama dengan {}, jadi tidak dapat disimpan."
 
@@ -1067,17 +1030,14 @@ msgid "This map isn't in the song browser anymore, so it can't be saved."
 msgstr "Map ini sudah tidak ada di peramban lagu, jadi tidak dapat disimpan."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, another file in its folder is called {}."
 msgstr "Berkas tetap memakai namanya, berkas lain di foldernya bernama {}."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, it couldn't be renamed to {}."
 msgstr "Berkas tetap memakai namanya, namanya tidak dapat diubah menjadi {}."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The map couldn't be saved: {}"
 msgstr "Map tidak dapat disimpan: {}"
 
@@ -1106,12 +1066,10 @@ msgstr "Beatmap Baru"
 #: src/App/Neomod/Editor/Editor.cpp
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} can't be used: its name can't be written into a map."
 msgstr "{} tidak dapat digunakan: namanya tidak dapat ditulis ke dalam map."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The beatmap couldn't be made from {}."
 msgstr "Beatmap tidak dapat dibuat dari {}."
 
@@ -1120,7 +1078,6 @@ msgid "The difficulty couldn't be made: the game couldn't read it."
 msgstr "Tingkat kesulitan tidak dapat dibuat: game tidak dapat membacanya."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The difficulty couldn't be made: {}"
 msgstr "Tingkat kesulitan tidak dapat dibuat: {}"
 
@@ -1149,17 +1106,14 @@ msgid "The edit wasn't made: the game couldn't read the result."
 msgstr "Pengeditan tidak dilakukan: game tidak dapat membaca hasilnya."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} objects"
 msgstr "{} objek"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} timing points"
 msgstr "{} titik timing"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} other lines"
 msgstr "{} baris lain"
 
@@ -1192,19 +1146,16 @@ msgid "This version can't be read anymore."
 msgstr "Versi ini sudah tidak dapat dibaca."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "From this version to the map now: {}"
 msgstr "Dari versi ini ke map saat ini: {}"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "Changed outside the editor: {}"
 msgstr "Diubah di luar editor: {}"
 
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} couldn't be copied into the map folder."
 msgstr "{} tidak dapat disalin ke folder map."
 
@@ -1221,7 +1172,6 @@ msgid "Use"
 msgstr "Gunakan"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} can't be used: samples are .wav, .ogg or .mp3 files."
 msgstr "{} tidak dapat digunakan: sample berupa berkas .wav, .ogg, atau .mp3."
 
@@ -1242,17 +1192,14 @@ msgid "This map has no samples of its own."
 msgstr "Map ini tidak memiliki sample sendiri."
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "This map has samples for: {}"
 msgstr "Map ini memiliki sample untuk: {}"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{}: not overridden"
 msgstr "{}: tidak ditimpa"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} couldn't be deleted."
 msgstr "{} tidak dapat dihapus."
 
@@ -1456,7 +1403,6 @@ msgid "outro"
 msgstr "outro"
 
 #: src/App/Neomod/Editor/Panels/TimeDisplay.cpp
-#, c++-format
 msgid "{} kiai"
 msgstr "{} kiai"
 
@@ -1508,7 +1454,6 @@ msgid "Omit First Bar Line"
 msgstr "Lewati Garis Birama Pertama"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "{} BPM"
 msgstr "{} BPM"
 
@@ -1521,12 +1466,10 @@ msgid "1 ms, with Shift 10 ms"
 msgstr "1 ms, dengan Shift 10 ms"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {}"
 msgstr "Ketukan: {}"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {} ({} BPM)"
 msgstr "Ketukan: {} ({} BPM)"
 
@@ -1543,17 +1486,14 @@ msgid "A map keeps at least one timing point."
 msgstr "Map menyimpan setidaknya satu titik timing."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object starts {} ms off the nearest tick."
 msgstr "Objek ini dimulai {} ms dari tick terdekat."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This slider has a repeat {} ms off the nearest tick."
 msgstr "Slider ini berbalik {} ms dari tick terdekat."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object ends {} ms off the nearest tick."
 msgstr "Objek ini berakhir {} ms dari tick terdekat."
 
@@ -1570,7 +1510,6 @@ msgid "This object leaves the screen at a 4:3 aspect ratio."
 msgstr "Objek ini keluar dari layar pada rasio aspek 4:3."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This spinner lasts only {} ms."
 msgstr "Spinner ini hanya berlangsung {} ms."
 
@@ -1579,7 +1518,6 @@ msgid "This spinner doesn't start a new combo."
 msgstr "Spinner ini tidak memulai kombo baru."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object is hit at {}% volume."
 msgstr "Objek ini dipukul dengan volume {}%."
 
@@ -1604,17 +1542,14 @@ msgid "The audio file is missing."
 msgstr "Berkas audio tidak ada."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, with more than one decimal place."
 msgstr "{} bernilai {}, dengan lebih dari satu angka desimal."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, outside of 0 to 10."
 msgstr "{} bernilai {}, di luar rentang 0 hingga 10."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "The map has less than 30 seconds of drain time ({} s)."
 msgstr "Map memiliki kurang dari 30 detik permainan ({} dtk)."
 
@@ -1631,7 +1566,6 @@ msgid "No issues found."
 msgstr "Tidak ada masalah ditemukan."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "Problems: {}   Warnings: {}   Minor: {}"
 msgstr "Masalah: {}   Peringatan: {}   Kecil: {}"
 
@@ -1648,12 +1582,10 @@ msgid "Minor"
 msgstr "Kecil"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Prev: {:.2f}x"
 msgstr "Sebelumnya: {:.2f}x"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Next: {:.2f}x"
 msgstr "Berikutnya: {:.2f}x"
 
@@ -1674,34 +1606,28 @@ msgid "Ctrl+Alt+E tries again, Escape goes back."
 msgstr "Ctrl+Alt+E mencoba lagi, Escape kembali."
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Reloaded the editor in {:.2f} ms"
 msgstr "Editor dimuat ulang dalam {:.2f} ms"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "The editor could not be loaded: {}"
 msgstr "Editor tidak dapat dimuat: {}"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Restoring the last editor session crashed the game, so the editor started a new one. The old session was kept as {}."
 msgstr "Memulihkan sesi editor terakhir membuat game crash, jadi editor memulai sesi baru. Sesi lama disimpan sebagai {}."
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} spectators"
 msgstr "{} penonton"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who left the match
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [quit]"
 msgstr "{} [keluar]"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who voted to skip the intro
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [skip]"
 msgstr "{} [lewati]"
 
@@ -1710,115 +1636,93 @@ msgid "Local"
 msgstr "Lokal"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} UR"
 msgstr "{} UR"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.{}f}pp"
 msgstr "{:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SS: {:.{}f}pp"
 msgstr "SS: {:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Miss: {:d}"
 msgstr "Miss: {:d}"
 
 #. TRANSLATORS: "SBrk" stands for "Slider Breaks" (number of slider breaks/missed slider ticks)
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SBrk: {:d}"
 msgstr "SBrk: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Retries: {:d}"
 msgstr "Ulangan: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "FC: {:d}x"
 msgstr "FC: {:d}x"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}***"
 msgstr "{:.3g}***"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}*"
 msgstr "{:.3g}*"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "BPM: {:d}"
 msgstr "BPM: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "AR: {:g}"
 msgstr "AR: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "CS: {:g}"
 msgstr "CS: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "OD: {:g}"
 msgstr "OD: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "HP: {:g}"
 msgstr "HP: {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "300: +-{:d}ms"
 msgstr "300: +-{:d}ms"
 
 #. TRANSLATORS: "NPS" stands for "Notes Per Second"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "NPS: {:d}"
 msgstr "NPS: {:d}"
 
 #. TRANSLATORS: "ND" stands for "Note Density"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "ND: {:d}"
 msgstr "ND: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "UR: {:d}"
 msgstr "UR: {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "-{:d}ms +{:d}ms"
 msgstr "-{:d}ms +{:d}ms"
 
 #: src/App/Neomod/LoadingScreen.cpp
-#, c++-format
 msgid "Loading ... ({:d} %)"
 msgstr "Memuat ... ({:d} %)"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}/{:d}"
 msgstr "Pemain: {:d}/{:d}"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}"
 msgstr "Pemain: {:d}"
 
@@ -1896,12 +1800,10 @@ msgid "Online Beatmaps"
 msgstr "Beatmap Online"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f} ({:s})"
 msgstr "Versi {:.2f} ({:s})"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f}"
 msgstr "Versi {:.2f}"
 
@@ -1910,7 +1812,6 @@ msgid "Downloading ..."
 msgstr "Mengunduh ..."
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "A new version of {} is ready!"
 msgstr "Versi baru {} sudah siap!"
 
@@ -1959,12 +1860,10 @@ msgid "Shift + Click on a skin in the dropdown list to change the source for bas
 msgstr "Shift + klik skin di daftar dropdown untuk mengganti sumber elemen dasar skin."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} during gameplay to change mods in realtime."
 msgstr "Tekan {:s} saat bermain untuk mengganti mod secara langsung."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} or {:s} anywhere to open chat."
 msgstr "Tekan {:s} atau {:s} di mana saja untuk membuka obrolan."
 
@@ -1985,27 +1884,22 @@ msgid "Press Ctrl + O to open the options menu from anywhere."
 msgstr "Tekan Ctrl + O untuk membuka menu opsi dari mana saja."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Tip: {:s}"
 msgstr "Tips: {:s}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Failed to export folders to {}"
 msgstr "Tidak dapat mengekspor folder ke {}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders into {}"
 msgstr "{} folder diekspor ke dalam {}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {}"
 msgstr "{} diekspor"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders to {}"
 msgstr "{} folder diekspor ke {}"
 
@@ -2058,7 +1952,6 @@ msgid "Beatmap settings"
 msgstr "Pengaturan beatmap"
 
 #: src/App/Neomod/MapSettingsOverlay.cpp
-#, c++-format
 msgid "{:d} ms"
 msgstr "{:d} ms"
 
@@ -2113,6 +2006,10 @@ msgstr "Hit/Health Points (angka lebih tinggi = lebih sulit bertahan)."
 #: src/App/Neomod/ModSelector.cpp
 msgid "Speed/BPM Multiplier"
 msgstr "Pengali Kecepatan/BPM"
+
+#: src/App/Neomod/ModSelector.cpp
+msgid "Target BPM:"
+msgstr ""
 
 #: src/App/Neomod/ModSelector.cpp
 msgid " Experimental Mods (!)"
@@ -2472,7 +2369,6 @@ msgstr ""
 "** TIDAK BERPERINGKAT **"
 
 #: src/App/Neomod/ModSelector.cpp
-#, c++-format
 msgid "Score Multiplier: {:.2f}X"
 msgstr "Pengali Skor: {:.2f}X"
 
@@ -2493,7 +2389,6 @@ msgid "This link isn't valid."
 msgstr "Tautan ini tidak valid."
 
 #: src/App/Neomod/NeomodUrl.cpp
-#, c++-format
 msgid "Log in to {} to open this link."
 msgstr "Masuk ke {} untuk membuka tautan ini."
 
@@ -2518,7 +2413,6 @@ msgid "This setting is forced by the current skin."
 msgstr "Pengaturan ini dipaksa oleh skin saat ini."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "(turn off \"{}\" in the skin options to change it)"
 msgstr "(matikan \"{}\" di opsi skin untuk mengubahnya)"
 
@@ -2551,7 +2445,6 @@ msgid "Online server"
 msgstr "Server online"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "If the server admins don't explicitly allow {},"
 msgstr "Jika admin server tidak secara eksplisit mengizinkan {},"
 
@@ -2947,7 +2840,6 @@ msgid "DPI Scaling"
 msgstr "Skala DPI"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid ""
 "Automatically scale to the DPI of your display: {} DPI.\n"
 "Scale factor = {} / 96 = {:.2g}x"
@@ -3620,8 +3512,16 @@ msgid "Decrease Local Song Offset"
 msgstr "Turunkan Offset Lagu Lokal"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "Quick Retry (hold briefly)"
-msgstr "Ulang Cepat (tahan sebentar)"
+msgid "Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Instant Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Restart immediately instead of waiting for the quick retry delay."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Quick Save"
@@ -3704,6 +3604,14 @@ msgid "(F2 can not be unbound. This is just an additional key.)"
 msgstr "(F2 tidak bisa dilepas. Ini hanya tombol tambahan.)"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Mute"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Ctrl and press the bound key to mute/unmute sound."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Keys - Mod Select"
 msgstr "Tombol - Pemilihan Mod"
 
@@ -3778,6 +3686,14 @@ msgstr ""
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Show approach circle on first \"Hidden\" object"
 msgstr "Tampilkan approach circle pada objek \"Hidden\" pertama"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Show missed clicks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draws a small red outline where a mouse or keyboard press misses an object."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SuddenDeath restart on miss"
@@ -3876,6 +3792,14 @@ msgid "Draw Background Thumbnails in SongBrowser"
 msgstr "Tampilkan Thumbnail Latar di Pemilih Lagu"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Left Click to Show Background"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Click and hold the uncovered SongBrowser background to fade out the UI and reveal the background image."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Draw Background in Ranking/Results Screen"
 msgstr "Tampilkan Latar di Layar Hasil"
 
@@ -3936,8 +3860,16 @@ msgid "Draw HUD"
 msgstr "Tampilkan HUD"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "NOTE: You can also press SHIFT + TAB while playing to toggle this."
-msgstr "CATATAN: Kamu juga bisa menekan SHIFT + TAB saat bermain untuk mengalihkannya."
+msgid "Statistics are also hidden when this is disabled. Press SHIFT + TAB while playing to toggle."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Auto-show HUD during breaks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Temporarily shows the HUD during breaks, then restores its previous visibility when gameplay resumes."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SHIFT + TAB toggles everything"
@@ -3985,6 +3917,22 @@ msgid "Unstable Rate"
 msgstr "Unstable Rate"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw HitErrorBar Avg Arrow"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows a lazer-style moving average arrow beneath the HitErrorBar."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw Accuracy Helper"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows two peripheral early/late timing circles on the left side of the screen based on the same moving average as the HitErrorBar arrow."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Miss Window on HitErrorBar"
 msgstr "Jendela Miss di HitErrorBar"
 
@@ -4019,6 +3967,14 @@ msgstr "ScoreBoard di multiplayer"
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Scrubbing Timeline"
 msgstr "Timeline Scrubbing"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Merge Accuracy Helper Circles"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows the accuracy helper as a single circle instead of separate early/late positions. Color still indicates whether you are early or late."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Statistics"
@@ -4242,6 +4198,14 @@ msgid ""
 msgstr ""
 "CATATAN: osu! tidak melakukan ini, jadi jangan aktifkan untuk latihan serius.\n"
 "Jika aktif: Slider memudar dengan kecepatan yang sama seperti lingkaran."
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Use Lazer slider scoring"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Judge slider heads and tails separately, include slider tails in accuracy, and do not count dropped tails as slider breaks. Incompatible with ScoreV2; changes take effect on the next play."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "FPoSu (3D)"
@@ -4505,7 +4469,6 @@ msgid "Off"
 msgstr "Mati"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press new key for {}:"
 msgstr "Tekan tombol baru untuk {}:"
 
@@ -4514,12 +4477,10 @@ msgid "All key bindings have been reset."
 msgstr "Semua tombol telah diatur ulang."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more times to confirm."
 msgstr "Tekan {:d} kali lagi untuk mengonfirmasi."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more time to confirm!"
 msgstr "Tekan {:d} kali lagi untuk mengonfirmasi!"
 
@@ -4552,9 +4513,16 @@ msgid "The map isn't installed. Log in to download it."
 msgstr "Map belum terpasang. Masuk untuk mengunduhnya."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin reloaded!{:s}"
 msgstr "Skin dimuat ulang!{:s}"
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound unmuted."
+msgstr ""
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound muted."
+msgstr ""
 
 #: src/App/Neomod/Osu.cpp
 msgid "Mouse buttons are disabled."
@@ -4585,7 +4553,6 @@ msgid "Scoreboard is shown."
 msgstr "Papan skor ditampilkan."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Local beatmap offset set to {:d} ms"
 msgstr "Offset beatmap lokal diatur ke {:d} ms"
 
@@ -4602,7 +4569,6 @@ msgid "Uploading screenshot"
 msgstr "Mengunggah tangkapan layar"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot upload failed: {}"
 msgstr "Gagal mengunggah tangkapan layar: {}"
 
@@ -4619,17 +4585,14 @@ msgid "Screenshot taken (click to open in a new tab)"
 msgstr "Tangkapan layar diambil (klik untuk membuka di tab baru)"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot copied to clipboard and saved to {:s}"
 msgstr "Tangkapan layar disalin ke clipboard dan disimpan ke {:s}"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot saved to {:s}"
 msgstr "Tangkapan layar disimpan ke {:s}"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin exported to {:s}"
 msgstr "Skin diekspor ke {:s}"
 
@@ -4638,7 +4601,6 @@ msgid "Can't export the default skin."
 msgstr "Tidak bisa mengekspor skin bawaan."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Couldn't export the skin to {:s}"
 msgstr "Tidak dapat mengekspor skin ke {:s}"
 
@@ -4647,7 +4609,6 @@ msgid "Opening browser, please wait ..."
 msgstr "Membuka browser, harap tunggu ..."
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "+{:d} more"
 msgstr "+{:d} lagi"
 
@@ -4680,7 +4641,6 @@ msgstr ""
 "Klik lagi untuk mengunduhnya."
 
 #: src/App/Neomod/OsuDirectScreen.cpp src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Mapped by {:s}"
 msgstr "Dibuat oleh {:s}"
 
@@ -4701,7 +4661,6 @@ msgid "Loved"
 msgstr "Loved"
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "Updated {:s}"
 msgstr "Diperbarui {:s}"
 
@@ -4757,38 +4716,60 @@ msgstr "Suka"
 msgid "Dislike"
 msgstr "Tidak suka"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "{:.2f}pp"
 msgstr "{:.2f}pp"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Scoring: Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
+msgid "Slider ends dropped: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Slider ticks missed: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Slider tick misses: unknown"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Top PP: {:.2f}pp"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
 msgid "Stars: {:.2f} ({:.2f} aim, {:.2f} speed)"
 msgstr "Bintang: {:.2f} ({:.2f} aim, {:.2f} speed)"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
-msgid "Speed: {:.3g}x"
-msgstr "Kecepatan: {:.3g}x"
+msgid "Speed: {:.5g}x"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "BPM: {}"
+msgstr ""
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 msgstr "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 
 #: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
-#, c++-format
 msgid "Notelock: {}"
 msgstr "Notelock: {}"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Error: {:.2f}ms - {:.2f}ms avg"
 msgstr "Error: {:.2f}ms - {:.2f}ms rata-rata"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Unstable Rate: {:.2f}"
 msgstr "Unstable Rate: {:.2f}"
 
@@ -4841,12 +4822,10 @@ msgid "Sending rating..."
 msgstr "Mengirim penilaian..."
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Average rating: {:.1f}/10"
 msgstr "Rata-rata penilaian: {:.1f}/10"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "You achieved the #{} score on local rankings!"
 msgstr "Kamu meraih skor #{} di peringkat lokal!"
 
@@ -4855,13 +4834,11 @@ msgid "Couldn't save the replay."
 msgstr "Tidak dapat menyimpan replay."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{:.4g}x"
 msgstr "{:.4g}x"
 
 #. TRANSLATORS: an override slider's value that doesn't change with the speed, e.g. "AR 9.5 (locked)"
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{} {:.4g} (locked)"
 msgstr "{} {:.4g} (terkunci)"
 
@@ -4930,12 +4907,10 @@ msgid "Host is selecting a map..."
 msgstr "Host sedang memilih map..."
 
 #: src/App/Neomod/RoomScreen.cpp src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Failed to download Beatmap #{:d} :("
 msgstr "Gagal mengunduh Beatmap #{:d} :("
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Downloading... {:.2f}%"
 msgstr "Mengunduh... {:.2f}%"
 
@@ -4944,7 +4919,6 @@ msgid "Hit 'Escape' once more to exit this multiplayer match."
 msgstr "Tekan 'Escape' sekali lagi untuk keluar dari pertandingan multiplayer ini."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Host: {}"
 msgstr "Host: {}"
 
@@ -4969,7 +4943,6 @@ msgid "Win condition: ???"
 msgstr "Syarat menang: ???"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Force start ({:d}/{:d})"
 msgstr "Paksa mulai ({:d}/{:d})"
 
@@ -4982,17 +4955,14 @@ msgid "Ready!"
 msgstr "Siap!"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[playing] {}"
 msgstr "[bermain] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[no map] {}"
 msgstr "[tanpa map] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "and {:d} more"
 msgstr "dan {:d} lainnya"
 
@@ -5017,13 +4987,11 @@ msgid "Score V1"
 msgstr "Score V1"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Calculating stars ({}/{}) ..."
 msgstr "Menghitung bintang ({}/{}) ..."
 
 #. TRANSLATORS: {} is the name of the exported collection, or "mapset"
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Exporting {} {:.2f}%"
 msgstr "Mengekspor {} {:.2f}%"
 
@@ -5033,22 +5001,18 @@ msgid "mapset"
 msgstr "mapset"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid " {:s}"
 msgstr " {:s}"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Computing loudness ({}/{}) ..."
 msgstr "Menghitung kenyaringan ({}/{}) ..."
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Converting scores ({}/{}) ..."
 msgstr "Mengonversi skor ({}/{}) ..."
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "Downloading missing maps... ({} remaining)"
 msgstr "Mengunduh map yang hilang... ({} tersisa)"
 
@@ -5061,7 +5025,6 @@ msgid "1 missing map"
 msgstr "1 map hilang"
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "{} missing maps"
 msgstr "{} map hilang"
 
@@ -5070,27 +5033,22 @@ msgid "Click to download"
 msgstr "Klik untuk mengunduh"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {} Objects: {}"
 msgstr "Durasi: {:02d}:{:02d} BPM: {} Objek: {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {}-{} ({}) Objects: {}"
 msgstr "Durasi: {:02d}:{:02d} BPM: {}-{} ({}) Objek: {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Bintang:{:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} -> {:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Bintang:{:.3g} -> {:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} * (??? pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Bintang:{:.3g} * (??? pp)"
 
@@ -5238,17 +5196,14 @@ msgid "Beatmapset has no difficulties"
 msgstr "Beatmapset tidak memiliki tingkat kesulitan"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Failed to find Beatmap #{:d} :("
 msgstr "Tidak dapat menemukan Beatmap #{:d} :("
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Scanning beatmap folders ({:d}/{:d})"
 msgstr "Memindai folder beatmap ({:d}/{:d})"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Importing beatmaps ({:d}/{:d})"
 msgstr "Mengimpor beatmap ({:d}/{:d})"
 
@@ -5274,7 +5229,6 @@ msgstr "1 bintang"
 
 #. TRANSLATORS: song browser group of beatmaps by star rating, {:d} is between 2 and 10
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "{:d} stars"
 msgstr "{:d} bintang"
 
@@ -5347,12 +5301,10 @@ msgid "Really delete missing maps?"
 msgstr "Yakin ingin menghapus map yang hilang?"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Started spectating {:s}"
 msgstr "Mulai menonton {:s}"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Stopped spectating {:s}"
 msgstr "Berhenti menonton {:s}"
 
@@ -5369,33 +5321,27 @@ msgid "Stop spectating"
 msgstr "Berhenti menonton"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Spectating {:s}"
 msgstr "Menonton {:s}"
 
 #. TRANSLATORS: {:s} is the name of the spectated player
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is AFK"
 msgstr "{:s} sedang AFK"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is picking a map..."
 msgstr "{:s} sedang memilih map..."
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is spectating someone else"
 msgstr "{:s} sedang menonton orang lain"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is playing minigames"
 msgstr "{:s} sedang bermain minigame"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Database not loaded, cannot install map"
 msgstr "Database belum dimuat, tidak bisa memasang map"
 
@@ -5404,7 +5350,6 @@ msgid "Downloading map..."
 msgstr "Mengunduh map..."
 
 #: src/App/Neomod/TransferOverlay.cpp
-#, c++-format
 msgid "Beatmap #{:d}"
 msgstr "Beatmap #{:d}"
 
@@ -5423,6 +5368,10 @@ msgstr "Mengekstrak..."
 #: src/App/Neomod/TransferOverlay.cpp
 msgid "Queued"
 msgstr "Dalam antrean"
+
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "Beatmap by {}"
+msgstr ""
 
 #: src/App/Neomod/UISearchOverlay.cpp
 msgid "Search: "
@@ -5513,7 +5462,6 @@ msgid "The game stopped while loading last time."
 msgstr "Terakhir kali game berhenti saat memuat."
 
 #: src/Platform/Startup.cpp
-#, c++-format
 msgid "The game stopped while starting {} last time."
 msgstr "Terakhir kali game berhenti saat menjalankan {}."
 
@@ -5522,7 +5470,6 @@ msgid "Automatic"
 msgstr "Otomatis"
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "No renderer could be started (tried {}), the log has the details."
 msgstr "Tidak ada renderer yang dapat dijalankan (dicoba: {}), log berisi detailnya."
 
@@ -5531,6 +5478,5 @@ msgid "A launch option asked for it, so no other one was tried."
 msgstr "Opsi peluncuran memintanya, jadi tidak ada yang lain yang dicoba."
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "{} couldn't start, using {} instead."
 msgstr "{} tidak dapat dijalankan, menggunakan {} sebagai gantinya."

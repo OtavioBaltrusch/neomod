@@ -40,6 +40,9 @@ struct FinishedScore final {
                num50s == c.num50s &&                    //
                numMisses == c.numMisses &&              //
                comboMax == c.comboMax &&                //
+               countSliderEndsDropped == c.countSliderEndsDropped && //
+               numSliderTickMisses == c.numSliderTickMisses && //
+               usedLazerMode == c.usedLazerMode &&      //
                playerName == c.playerName;              //
     }
 
@@ -94,6 +97,11 @@ struct FinishedScore final {
     float ppv2_speed_stars = 0.f;
 
     int numSliderBreaks = 0;
+    int countSliderEndsDropped = 0;  // SliderCount minus SliderTailHit
+    int numSliderTickMisses = -1;  // LargeTickMisses; -1 if unavailable, separate from dropped ends
+    float topPP = 0.f;
+    bool usedLazerMode = false;
+    float accuracy = -1.f;
     float unstableRate = 0.f;
     float hitErrorAvgMin = 0.f;
     float hitErrorAvgMax = 0.f;
@@ -131,6 +139,7 @@ struct FinishedScore final {
     // map)
     f64 get_or_calc_pp(const DatabaseBeatmap *map);
     [[nodiscard]] f64 get_pp() const;
+    [[nodiscard]] f32 get_accuracy() const;
     [[nodiscard]] ScoreGrade calculate_grade() const;
 
     [[nodiscard]] bool has_possible_replay() const {
@@ -156,6 +165,9 @@ struct hash<FinishedScore> {
         combine(static_cast<u64>(s.mods.flags));
         combine(s.score);
         combine(static_cast<u64>(s.bancho_score_id));
+        combine(static_cast<u64>(s.countSliderEndsDropped));
+        combine(static_cast<u64>(s.numSliderTickMisses));
+        combine(static_cast<u64>(s.usedLazerMode));
         combine(hash<string_view>{}(s.playerName));
 
         return h;
@@ -173,6 +185,7 @@ enum class LiveHitResult : uint8_t {
 
     // only used for health + SS/PF mods
     HIT_MISS_SLIDERBREAK,
+    HIT_SLIDEREND_MISS,  // visual-only dropped slider tail indicator
     HIT_MU,
     HIT_100K,
     HIT_300K,
@@ -186,6 +199,8 @@ enum class LiveHitResult : uint8_t {
 class LiveScore final {
    public:
     static float calculateAccuracy(int num300s, int num100s, int num50s, int numMisses);
+    static ScoreGrade calculateLazerGrade(float accuracy, int num100s, int num50s, int numMisses, bool modHidden,
+                                          bool modFlashlight);
 
    public:
     LiveScore(bool simulating = true);
@@ -194,10 +209,13 @@ class LiveScore final {
 
     // only GameplayJudge may call this function!
     void addHitResult(GameplayJudge *judge, LiveHitResult hit, i32 delta, bool ignoreOnHitErrorBar,
-                      bool hitErrorBarOnly, bool ignoreCombo, bool ignoreScore);
-
+                      bool hitErrorBarOnly, bool ignoreCombo, bool ignoreScore, bool ignoreAccuracy = false);
     void addHitResultComboEnd(LiveHitResult hit);
-    void addSliderBreak();  // only Beatmap may call this function!
+    void addSliderBreak(bool countAsSliderBreak = true);  // only Beatmap may call this function!
+    void addLazerLargeTickMiss();
+    void addLazerSliderTickResult(bool hit);
+    void addLazerAccuracyResult(LiveHitResult hit);
+    void addLazerSliderTailAccuracy(bool hit);
     void addPoints(int points, bool isSpinner);
     void setComboFull(int comboFull) { this->iComboFull = comboFull; }
     void setComboEndBitmask(int comboEndBitmask) { this->iComboEndBitmask = comboEndBitmask; }
@@ -220,6 +238,7 @@ class LiveScore final {
     [[nodiscard]] inline int getIndex() const { return this->iIndex; }
 
     [[nodiscard]] inline u64 getScore() const {
+        if(this->bUsedLazerMode) return this->iLazerScore;
         return this->mods.has(ModFlags::ScoreV2) ? this->iScoreV2 : this->iScoreV1;
     }
     [[nodiscard]] inline ScoreGrade getGrade() const { return this->grade; }
@@ -228,6 +247,9 @@ class LiveScore final {
     [[nodiscard]] inline int getComboFull() const { return this->iComboFull; }
     [[nodiscard]] inline int getComboEndBitmask() const { return this->iComboEndBitmask; }
     [[nodiscard]] inline float getAccuracy() const { return this->fAccuracy; }
+    [[nodiscard]] inline bool getUsedLazerMode() const { return this->bUsedLazerMode; }
+    [[nodiscard]] inline int getCountSliderEndsDropped() const { return this->iCountSliderEndsDropped; }
+    [[nodiscard]] inline int getNumSliderEndsHit() const { return this->iNumSliderEndsHit; }
     [[nodiscard]] float getUnstableRate() const;
     [[nodiscard]] float getHitErrorAvgMin() const;
     [[nodiscard]] float getHitErrorAvgMax() const;
@@ -235,6 +257,7 @@ class LiveScore final {
     [[nodiscard]] float getHitErrorAvgCustomMax() const;
     [[nodiscard]] inline int getNumMisses() const { return this->iNumMisses; }
     [[nodiscard]] inline int getNumSliderBreaks() const { return this->iNumSliderBreaks; }
+    [[nodiscard]] inline int getNumSliderTickMisses() const { return this->iNumSliderTickMisses; }
     [[nodiscard]] inline int getNum50s() const { return this->iNum50s; }
     [[nodiscard]] inline int getNum100s() const { return this->iNum100s; }
     [[nodiscard]] inline int getNum100ks() const { return this->iNum100ks; }
@@ -282,11 +305,21 @@ class LiveScore final {
     u64 iScoreV2;
     u64 iScoreV2ComboPortion;
     u64 iBonusPoints;
+    u64 iLazerScore{0};
     int iCombo;
     int iComboMax;
     int iComboFull;
     int iComboEndBitmask;
     float fAccuracy;
+    f64 fLazerAccuracyNumerator{0.0};
+    f64 fLazerAccuracyDenominator{0.0};
+
+    // lazer scoring tracking (used when bUsedLazerMode is true)
+    double dLazerComboPortion{0.0};
+    double dLazerBonusPortion{0.0};
+    double dLazerCurrentBaseScore{0.0};
+    double dLazerMaxBaseScore{0.0};
+    int iLazerCurrentAccuracyJudgements{0};
     // the unstable rate and hit error averages over hitdeltas, recalculated when read after a hit result
     void updateHitErrorStats() const;
     mutable float fHitErrorAvgMin;
@@ -299,11 +332,15 @@ class LiveScore final {
 
     int iNumMisses;
     int iNumSliderBreaks;
+    int iNumSliderTickMisses{0};
     int iNum50s;
     int iNum100s;
     int iNum100ks;
     int iNum300s;
     int iNum300gs;
+    int iCountSliderEndsDropped{0};
+    int iNumSliderEndsHit{0};
+    bool bUsedLazerMode{false};
 
     bool bDead;
     bool bDied;

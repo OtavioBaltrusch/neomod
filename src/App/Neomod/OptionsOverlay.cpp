@@ -1641,7 +1641,10 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
     this->addKeyBindButton(_("Quick Seek +5sec >>>"), &binds::SEEK_TIME_FORWARD);
     this->addKeyBindButton(_("Increase Local Song Offset"), &binds::INCREASE_LOCAL_OFFSET);
     this->addKeyBindButton(_("Decrease Local Song Offset"), &binds::DECREASE_LOCAL_OFFSET);
-    this->addKeyBindButton(_("Quick Retry (hold briefly)"), &binds::QUICK_RETRY);
+    this->addKeyBindButton(_("Quick Retry"), &binds::QUICK_RETRY);
+    this->addCheckbox(_("Instant Quick Retry"),
+                      _("Restart immediately instead of waiting for the quick retry delay."),
+                      &cv::quick_retry_instant);
     this->addKeyBindButton(_("Quick Save"), &binds::QUICK_SAVE);
     this->addKeyBindButton(_("Quick Load"), &binds::QUICK_LOAD);
     this->addKeyBindButton(_("Instant Replay"), &binds::INSTANT_REPLAY);
@@ -1662,6 +1665,8 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
         ->setTooltipText(_("(F1 can not be unbound. This is just an additional key.)"));
     this->addKeyBindButton(_("Random Beatmap"), &binds::RANDOM_BEATMAP)
         ->setTooltipText(_("(F2 can not be unbound. This is just an additional key.)"));
+    this->addKeyBindButton(_("Mute"), &binds::MUTE)
+        ->setTooltipText(_("Hold Ctrl and press the bound key to mute/unmute sound."));
     this->addSubSection(_("Keys - Mod Select"), keyboardSectionTags);
     this->addKeyBindButton(_("Easy"), &binds::MOD_EASY);
     this->addKeyBindButton(_("No Fail"), &binds::MOD_NOFAIL);
@@ -1694,6 +1699,9 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
                       &cv::background_dont_fade_during_breaks);
     this->addCheckbox(_("Show approach circle on first \"Hidden\" object"),
                       &cv::show_approach_circle_on_first_hidden_object);
+    this->addCheckbox(_("Show missed clicks"),
+                      _("Draws a small red outline where a mouse or keyboard press misses an object."),
+                      &cv::show_missed_clicks);
     this->addCheckbox(_("SuddenDeath restart on miss"),
                       _("Skips the failing animation, and instantly restarts like SS/PF."),
                       &cv::mod_suddendeath_restart);
@@ -1751,6 +1759,10 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
         this->elemContainers.back()->render_condition = backgroundsCondition;
         this->addCheckbox(_("Draw Background Thumbnails in SongBrowser"), &cv::draw_songbrowser_thumbnails);
         this->elemContainers.back()->render_condition = backgroundsCondition;
+        this->addCheckbox(_("Hold Left Click to Show Background"),
+                          _("Click and hold the uncovered SongBrowser background to fade out the UI and reveal the background image."),
+                          &cv::songbrowser_background_hold_preview);
+        this->elemContainers.back()->render_condition = backgroundsCondition;
         this->addCheckbox(_("Draw Background in Ranking/Results Screen"), &cv::draw_rankingscreen_background_image);
         this->elemContainers.back()->render_condition = backgroundsCondition;
         this->addCheckbox(_("Prefer beatmap background in Menu"),
@@ -1802,8 +1814,13 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
     this->addSpacer();
 
     this->addSubSection(_("HUD"));
-    this->addCheckbox(_("Draw HUD"), _("NOTE: You can also press SHIFT + TAB while playing to toggle this."),
+    this->addCheckbox(_("Draw HUD"),
+                      _("Statistics are also hidden when this is disabled. Press SHIFT + TAB while playing to toggle."),
                       &cv::draw_hud);
+    this->addCheckbox(_("Auto-show HUD during breaks"),
+                      _("Temporarily shows the HUD during breaks, then restores its previous visibility when gameplay "
+                        "resumes."),
+                      &cv::hud_show_during_breaks);
     this->addCheckbox(
         _("SHIFT + TAB toggles everything"),
         _("Enabled: " PACKAGE_NAME
@@ -1818,6 +1835,13 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
          {.label = _("Clock"), .tooltip = {}, .cvar = &cv::draw_progressbar},
          {.label = _("HitErrorBar"), .tooltip = {}, .cvar = &cv::draw_hiterrorbar},
          {.label = _("HitErrorBar UR"), .tooltip = _("Unstable Rate"), .cvar = &cv::draw_hiterrorbar_ur},
+         {.label = _("Draw HitErrorBar Avg Arrow"),
+          .tooltip = _("Shows a lazer-style moving average arrow beneath the HitErrorBar."),
+          .cvar = &cv::hud_hiterrorbar_showmovingaverage},
+         {.label = _("Draw Accuracy Helper"),
+          .tooltip = _("Shows two peripheral early/late timing circles on the left side of the screen based on the "
+                       "same moving average as the HitErrorBar arrow."),
+          .cvar = &cv::hud_hiterrorbar_showaccuracyhelper},
          {.label = _("Miss Window on HitErrorBar"), .tooltip = {}, .cvar = &cv::hud_hiterrorbar_showmisswindow},
          {.label = _("ScoreBar"), .tooltip = _("Health/HP Bar."), .cvar = &cv::draw_scorebar},
          {.label = _("ScoreBar-bg"),
@@ -1827,6 +1851,11 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
          {.label = _("ScoreBoard in singleplayer"), .tooltip = {}, .cvar = &cv::draw_scoreboard},
          {.label = _("ScoreBoard in multiplayer"), .tooltip = {}, .cvar = &cv::draw_scoreboard_mp},
          {.label = _("Scrubbing Timeline"), .tooltip = {}, .cvar = &cv::draw_scrubbing_timeline}});
+    this->addCheckbox(_("Merge Accuracy Helper Circles"),
+                      _("Shows the accuracy helper as a single circle instead of separate early/late positions. "
+                        "Color still indicates whether you are early or late."),
+                      &cv::hud_hiterrorbar_accuracyhelper_single);
+    this->elemContainers.back()->render_condition = {[]() { return cv::hud_hiterrorbar_showaccuracyhelper.getBool(); }};
     this->statisticsGroup = this->addCheckboxGroup(
         _("Statistics"), _("Which statistics are drawn during gameplay."),
         {{.label = _("pp"),
@@ -1960,6 +1989,12 @@ OptionsOverlayImpl::OptionsOverlayImpl(OptionsOverlay *parent) : parent(parent) 
         _("NOTE: osu! doesn't do this, so don't enable it for serious practicing.\nIf enabled: Fade out sliders "
           "with the same speed as circles."),
         &cv::mod_hd_slider_fast_fade);
+    this->addCheckbox(
+        _("Use Lazer slider scoring"),
+        _("Judge slider heads and tails separately, include slider tails in accuracy, and do not count dropped tails "
+          "as slider breaks. Incompatible with ScoreV2; changes take effect on the next play."),
+        &cv::slider_lazer_scoring)
+        ->setChangeCallback(SA::MakeDelegate<&OptionsOverlayImpl::onModChangingToggle>(this));
 
     //**************************************************************************************************************************//
 

@@ -21,6 +21,7 @@ ConVar INCREASE_VOLUME("key_increase_volume", (SCANCODE)KEY_UP, CLIENT);
 ConVar INSTANT_REPLAY("key_instant_replay", (SCANCODE)KEY_F2, CLIENT);
 ConVar LEFT_CLICK("key_left_click", (SCANCODE)KEY_Z, CLIENT);
 ConVar LEFT_CLICK_2("key_left_click_2", 0, CLIENT);
+ConVar MUTE("key_mute", (SCANCODE)KEY_M, CLIENT);
 ConVar MOD_AUTO("key_mod_auto", (SCANCODE)KEY_V, CLIENT);
 ConVar MOD_AUTOPILOT("key_mod_autopilot", (SCANCODE)KEY_X, CLIENT);
 ConVar MOD_DOUBLETIME("key_mod_doubletime", (SCANCODE)KEY_D, CLIENT);
@@ -68,6 +69,7 @@ Bind INCREASE_VOLUME{&cv::INCREASE_VOLUME};
 Bind INSTANT_REPLAY{&cv::INSTANT_REPLAY};
 Bind LEFT_CLICK{&cv::LEFT_CLICK};
 Bind LEFT_CLICK_2{&cv::LEFT_CLICK_2};
+Bind MUTE{&cv::MUTE};
 Bind MOD_AUTO{&cv::MOD_AUTO};
 Bind MOD_AUTOPILOT{&cv::MOD_AUTOPILOT};
 Bind MOD_DOUBLETIME{&cv::MOD_DOUBLETIME};
@@ -123,6 +125,7 @@ bool Bind::operator!=(const KeyboardEvent &e) const { return get() != e.getScanC
 std::span<Bind *> getAll() {
     static std::array allBindsList{&binds::LEFT_CLICK,
                                    &binds::LEFT_CLICK_2,
+                                   &binds::MUTE,
                                    &binds::RIGHT_CLICK,
                                    &binds::RIGHT_CLICK_2,
                                    &binds::SMOKE,

@@ -49,6 +49,7 @@
 
 #include "HUD.h"
 #include "OptionsOverlay.h"
+#include "VolumeOverlay.h"
 #include "NotificationOverlay.h"
 #include "BeatmapInterface.h"
 #include "ModSelector.h"
@@ -413,6 +414,14 @@ struct SongBrowserImpl final {
     AnimFloat fPulseAnimation;
     float fBackgroundFadeInTime;
     std::vector<const DatabaseBeatmap *> previousRandomBeatmaps;
+
+    // hold-left-click background preview (port from customMcOsuPort)
+    float fBackgroundPreviewHoldTime{0.0f};
+    bool bBackgroundPreviewHoldCanceled{false};
+    bool bBackgroundPreviewLeftDown{false};
+    vec2 vBackgroundPreviewHoldMousePos{0.f, 0.f};
+    float fBackgroundPreviewMoveDistance{0.0f};
+    float fBackgroundPreviewUiFade{0.0f};
 
     // map auto-download, set by SongBrowser::selectOrDownload()
     i32 map_autodl = 0;
@@ -1200,6 +1209,54 @@ void SongBrowserImpl::draw() {
         g->fillGradient(0, 0, osu->getVirtScreenWidth(), osu->getVirtScreenHeight(), topColor, topColor, bottomColor,
                         bottomColor);
     }
+
+    // hold-to-preview overlay: dim UI and re-draw background over everything else
+    if(this->fBackgroundPreviewUiFade > 0.0f) {
+        const float overlayAlpha = Mc::clamp<float>(this->fBackgroundPreviewUiFade, 0.0f, 1.0f);
+
+        g->setColor(0xff000000);
+        g->setAlpha(overlayAlpha);
+        g->fillRect(0, 0, osu->getVirtScreenWidth(), osu->getVirtScreenHeight());
+
+        if(cv::draw_songbrowser_background_image.getBool()) {
+            const DatabaseBeatmap *beatmap = osu->getMapInterface()->getBeatmap();
+            auto *bgHandler = osu->getBackgroundImageHandler();
+            const Image *loadedImage = bgHandler->getLoadBackgroundImage(beatmap);
+
+            float alpha = 1.0f;
+            if(cv::songbrowser_background_fade_in_duration.getFloat() > 0.0f) {
+                const bool ready = loadedImage && loadedImage->isReady();
+
+                if(!ready)
+                    this->fBackgroundFadeInTime = (f32)engine->getTime();
+                else if(this->fBackgroundFadeInTime > 0.0f && engine->getTime() > this->fBackgroundFadeInTime) {
+                    alpha = Mc::clamp<float>((f32)((engine->getTime() - this->fBackgroundFadeInTime) /
+                                                   cv::songbrowser_background_fade_in_duration.getFloat()),
+                                             0.0f, 1.0f);
+                    alpha = 1.0f - (1.0f - alpha) * (1.0f - alpha);
+                }
+            }
+
+            bgHandler->draw(loadedImage, alpha * overlayAlpha);
+        } else if(cv::draw_songbrowser_menu_background_image.getBool()) {
+            Image *backgroundImage = osu->getSkin()->i_menu_bg;
+            if(backgroundImage != nullptr && backgroundImage != MISSING_TEXTURE && backgroundImage->isReady()) {
+                const float scale = Osu::getImageScaleToFillResolution(backgroundImage, osu->getVirtScreenSize());
+
+                g->setColor(0xffffffff);
+                g->setAlpha(overlayAlpha);
+                g->pushTransform();
+                {
+                    g->scale(scale, scale);
+                    g->translate(osu->getVirtScreenSize() / 2.f);
+                    g->drawImage(backgroundImage);
+                }
+                g->popTransform();
+            }
+        }
+
+        g->setAlpha(1.0f);
+    }
 }
 
 void SongBrowserImpl::drawStrainGraphOverlay() {
@@ -1527,6 +1584,92 @@ void SongBrowserImpl::tick() {
     this->topbarLeft->tick();
     this->carousel->tick();
 
+    // hold-left-click background preview (port from customMcOsuPort)
+    {
+        const bool isLeftDown = mouse->isLeftDown();
+        const vec2 mousePos = mouse->getPos();
+        const vec2 mouseDelta = mouse->getRawDelta();
+        const float holdDelay = 0.5f;
+        const float moveCancelDistance = 6.0f;
+
+        bool isMouseInsideAnySongButton = false;
+        {
+            const auto &elements = this->carousel->getAllChildren();
+            for(CBaseUIElement *songButton : elements) {
+                if(songButton->isVisible() && songButton->isMouseInside()) {
+                    isMouseInsideAnySongButton = true;
+                    break;
+                }
+            }
+        }
+
+        bool isMouseInsideAnyScoreButton = false;
+        {
+            const auto &elements = this->scoreBrowser->getAllChildren();
+            for(CBaseUIElement *scoreButton : elements) {
+                if(scoreButton->isVisible() && scoreButton->isMouseInside()) {
+                    isMouseInsideAnyScoreButton = true;
+                    break;
+                }
+            }
+        }
+
+        const vec2 screenSize = osu->getVirtScreenSize();
+        const bool isMouseInsideBottomBar = mousePos.y >= screenSize.y - BottomBar::get_height();
+
+        const bool isMouseInsideUi =
+                this->topbarLeft->isMouseInside() ||
+                this->topbarRight->isMouseInside() ||
+                isMouseInsideBottomBar ||
+                this->search->isMouseInside() ||
+                this->contextMenu->isVisible() ||
+                ui->getOptionsOverlay()->isMouseInside() ||
+                ui->getVolumeOverlay()->isBusy() ||
+                (this->carousel->isMouseInside() && isMouseInsideAnySongButton) ||
+                (this->scoreBrowser->isMouseInside() && isMouseInsideAnyScoreButton);
+
+        const bool isBackgroundPreviewCandidate = cv::songbrowser_background_hold_preview.getBool() && !isMouseInsideUi;
+        const float fadeDuration = std::max(0.01f, cv::songbrowser_background_hold_preview_fade_duration.getFloat());
+        const float fadeDelta = engine->getFrameTime() / fadeDuration;
+
+        if(!isLeftDown) {
+            this->fBackgroundPreviewHoldTime = 0.0f;
+            this->bBackgroundPreviewHoldCanceled = false;
+            this->bBackgroundPreviewLeftDown = false;
+            this->fBackgroundPreviewMoveDistance = 0.0f;
+            this->fBackgroundPreviewUiFade = Mc::clamp<float>(this->fBackgroundPreviewUiFade - fadeDelta, 0.0f, 1.0f);
+        } else {
+            if(!this->bBackgroundPreviewLeftDown) {
+                this->bBackgroundPreviewLeftDown = true;
+                this->vBackgroundPreviewHoldMousePos = mousePos;
+                this->fBackgroundPreviewHoldTime = 0.0f;
+                this->fBackgroundPreviewMoveDistance = 0.0f;
+                this->bBackgroundPreviewHoldCanceled = !isBackgroundPreviewCandidate;
+            }
+
+            if(!isBackgroundPreviewCandidate)
+                this->bBackgroundPreviewHoldCanceled = true;
+
+            this->fBackgroundPreviewMoveDistance += mouseDelta.length();
+
+            if(!this->bBackgroundPreviewHoldCanceled && this->fBackgroundPreviewHoldTime < holdDelay &&
+               this->fBackgroundPreviewMoveDistance > moveCancelDistance) {
+                this->bBackgroundPreviewHoldCanceled = true;
+                this->fBackgroundPreviewHoldTime = 0.0f;
+            }
+
+            if(!this->bBackgroundPreviewHoldCanceled) {
+                this->fBackgroundPreviewHoldTime += engine->getFrameTime();
+
+                if(this->fBackgroundPreviewHoldTime >= holdDelay)
+                    this->fBackgroundPreviewUiFade = Mc::clamp<float>(this->fBackgroundPreviewUiFade + fadeDelta, 0.0f, 1.0f);
+                else
+                    this->fBackgroundPreviewUiFade = Mc::clamp<float>(this->fBackgroundPreviewUiFade - fadeDelta, 0.0f, 1.0f);
+            } else
+                this->fBackgroundPreviewUiFade = Mc::clamp<float>(this->fBackgroundPreviewUiFade - fadeDelta, 0.0f, 1.0f);
+        }
+    }
+
     // handle changed mods resort
     if(this->lastDiffSortModIndex != StarPrecalc::active_idx) {
         this->onSortChange("", cv::songbrowser_sortingtype.getInt());
@@ -1698,7 +1841,9 @@ void SongBrowserImpl::onKeyDown(KeyboardEvent &key) {
     // toggle auto
     if(key == KEY_A && keyboard->isControlDown()) ui->getModSelector()->toggleAuto();
 
-    key.consume();
+    // don't consume global mute shortcut so Osu::onKeyDown can handle it outside the main menu
+    if(!(key == binds::MUTE && keyboard->isControlDown() && !keyboard->isAltDown()))
+        key.consume();
 }
 
 void SongBrowserImpl::onKeyUp(KeyboardEvent &key) {

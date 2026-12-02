@@ -5,6 +5,8 @@
 #include "SongBrowser.h"
 // ---
 
+#include <cmath>
+#include <limits>
 #include <utility>
 
 #include "SString.h"
@@ -242,6 +244,31 @@ void ScoreButton::draw() {
         g->drawString(modFont, this->sScoreMods);
     }
     g->popTransform();
+
+    if(this->storedScore->usedLazerMode) {
+        const float badgeHeight = rightSideThirdHeight * 0.72f;
+        const float badgeTextScale = (badgeHeight / modFont->getHeight()) * 0.65f;
+        const float badgePadding = badgeHeight * 0.18f;
+        const float badgeWidth = modFont->getStringWidth(_("Lazer")) * badgeTextScale + badgePadding * 2.0f;
+        const float modsWidth = modFont->getStringWidth(this->sScoreMods) *
+                                ((rightSideThirdHeight / modFont->getHeight()) * modScale);
+        const float badgeRight = this->getPos().x + this->getSize().x - rightSidePaddingRight - modsWidth -
+                                 (this->sScoreMods.empty() ? 0.0f : rightSideThirdHeight * 0.2f);
+        const float badgeX = badgeRight - badgeWidth;
+        const float badgeY = yPos + (rightSideThirdHeight - badgeHeight) * 0.5f;
+
+        g->setColor(0xcc713d5a);
+        g->fillRect(badgeX, badgeY, badgeWidth, badgeHeight);
+        g->pushTransform();
+        {
+            g->scale(badgeTextScale, badgeTextScale);
+            g->translate(badgeX + badgePadding,
+                         badgeY + badgeHeight * 0.5f + modFont->getHeight() * badgeTextScale * 0.35f);
+            g->setColor(0xffffffff);
+            g->drawString(modFont, _("Lazer"));
+        }
+        g->popTransform();
+    }
 
     // accuracy
     const float accScale = 0.65f;
@@ -677,7 +704,7 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
     f32 HP = sc.mods.hp_override;
     f32 CS = sc.mods.cs_override;
 
-    const float accuracy = LiveScore::calculateAccuracy(sc.num300s, sc.num100s, sc.num50s, sc.numMisses) * 100.0f;
+    const float accuracy = sc.get_accuracy() * 100.0f;
 
     // NOTE: Allows dropped sliderends. Should fix with @PPV3
     const bool fullCombo = (sc.maxPossibleCombo > 0 && sc.numMisses == 0 && sc.numSliderBreaks == 0);
@@ -714,7 +741,7 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
     this->sScoreAccuracyFC = fmt::format("{}{:.2f}%", sc.perfect ? "PFC " : (fullCombo ? "FC " : ""), accuracy);
 
     this->sScoreMods = getModsStringForDisplay(sc.mods);
-    this->sCustom = (sc.mods.speed != 1.0f ? fmt::format("Speed: {:g}x", sc.mods.speed) : "");
+    this->sCustom = (sc.mods.speed != 1.0f ? fmt::format("Speed: {:.5g}x", sc.mods.speed) : "");
     if(map != nullptr) {
         const Replay::BEATMAP_VALUES beatmapValuesForModsLegacy = Replay::getBeatmapValuesForModsLegacy(
             sc.mods.to_legacy(), map->getAR(), map->getCS(), map->getOD(), map->getHP());
@@ -750,6 +777,13 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
             this->sCustom.append(fmt::format("HP:{:.4g}", HP));
         }
     }
+    if(sc.mods.speed != 1.0f && !sc.has_legacy_score_id() && !sc.is_mcosu_imported()) {
+        const auto bpm = getAdjustedCommonBPM(map, sc.mods.speed);
+        if(bpm) {
+            if(this->sCustom.length() > 0) this->sCustom.append(", ");
+            this->sCustom.append(tformat("BPM: {}", fmt::format("{}", *bpm)));
+        }
+    }
 
     struct tm tm;
     std::time_t timestamp = sc.unix_timestamp;
@@ -772,6 +806,16 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
                                                 sc.num50s, sc.numMisses, sc.numSliderBreaks));
 
     this->tooltipLines.emplace_back(fmt::format("Accuracy: {:.2f}%", accuracy));
+    if(sc.usedLazerMode) {
+        this->tooltipLines.emplace_back(_("Scoring: Lazer"));
+        this->tooltipLines.emplace_back(
+            fmt::format("Slider ends dropped: {}", sc.countSliderEndsDropped));
+        if(sc.numSliderTickMisses >= 0)
+            this->tooltipLines.emplace_back(fmt::format("Slider ticks missed: {}", sc.numSliderTickMisses));
+        else
+            this->tooltipLines.emplace_back(_("Slider tick misses: unknown"));
+    }
+    if(sc.topPP > 0.f) this->tooltipLines.emplace_back(fmt::format("Top PP: {:.2f}pp", sc.topPP));
 
     std::string tooltipMods = "Mods: ";
     if(this->sScoreMods.length() > 0)
@@ -784,6 +828,10 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
         this->tooltipLines.emplace_back(fmt::format("+ {}", name));
     }
     this->tooltipLines.emplace_back(tformat("Notelock: {}", getNotelockNameForDisplay(sc.mods.notelock_type)));
+    if(sc.mods.speed != 1.0f && !sc.has_legacy_score_id() && !sc.is_mcosu_imported()) {
+        if(const auto bpm = getAdjustedCommonBPM(map, sc.mods.speed))
+            this->tooltipLines.emplace_back(tformat("BPM: {}", fmt::format("{}", *bpm)));
+    }
 
     if(this->style == STYLE::TOP_RANKS) {
         const int weightRounded = std::round(weight * 100.0f);
@@ -796,7 +844,7 @@ void ScoreButton::setScore(const FinishedScore &newscore, const DatabaseBeatmap 
 
         this->tooltipLines.emplace_back(fmt::format("Stars: {:.2f} ({:.2f} aim, {:.2f} speed)", sc.ppv2_total_stars,
                                                     sc.ppv2_aim_stars, sc.ppv2_speed_stars));
-        this->tooltipLines.emplace_back(fmt::format("Speed: {:.3g}x", sc.mods.speed));
+        this->tooltipLines.emplace_back(fmt::format("Speed: {:.5g}x", sc.mods.speed));
         this->tooltipLines.emplace_back(fmt::format("CS:{:.4g} AR:{:.4g} OD:{:.4g} HP:{:.4g}", CS, AR, OD, HP));
         this->tooltipLines.emplace_back(
             fmt::format("Error: {:.2f}ms - {:.2f}ms avg", sc.hitErrorAvgMin, sc.hitErrorAvgMax));
@@ -850,6 +898,14 @@ std::string ScoreButton::getModsStringForDisplay(const Replay::Mods &mods) {
     if(modsString.length() > 0) modsString.pop_back();  // remove trailing comma
 
     return modsString;
+}
+
+std::optional<int> ScoreButton::getAdjustedCommonBPM(const DatabaseBeatmap *map, float speed) {
+    if(map == nullptr || map->getMostCommonBPM() <= 0 || !std::isfinite(speed) || speed <= 0.f) return std::nullopt;
+
+    const float bpm = map->getMostCommonBPM() * speed;
+    if(!std::isfinite(bpm) || static_cast<double>(bpm) > std::numeric_limits<int>::max()) return std::nullopt;
+    return static_cast<int>(bpm);
 }
 
 std::vector<std::string> ScoreButton::getExtraModNamesForDisplay(const Replay::Mods &mods) {

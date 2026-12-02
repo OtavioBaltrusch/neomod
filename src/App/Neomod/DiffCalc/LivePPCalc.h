@@ -13,7 +13,7 @@ struct LivePPCalc {
 
    private:
     struct LivePPCalcImpl;
-    StaticPImpl<LivePPCalcImpl, 976> pImpl;
+    StaticPImpl<LivePPCalcImpl, 1408> pImpl;
 
    public:
     LivePPCalc() = delete;
@@ -25,8 +25,10 @@ struct LivePPCalc {
 
     // force refresh
     void invalidate();
+    void reset_top_pp();
 
     // current live values
     [[nodiscard]] float get_stars() const;
     [[nodiscard]] float get_pp() const;
+    [[nodiscard]] float get_top_pp() const;
 };

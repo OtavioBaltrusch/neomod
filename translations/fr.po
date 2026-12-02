@@ -1,7 +1,7 @@
 # French translations for neomod package.
 # Copyright (C) 2026 kiwec.
 # This file is distributed under the same license as the neomod package.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: neomod\n"
@@ -66,7 +66,6 @@ msgid "Sending the crash report..."
 msgstr "Envoi du rapport de plantage..."
 
 #: src/App/CrashReporter.cpp
-#, c++-format
 msgid "Couldn't send the crash report: {}"
 msgstr "Impossible d'envoyer le rapport de plantage : {}"
 
@@ -116,52 +115,42 @@ msgid "not online on the server"
 msgstr "non connecté au serveur"
 
 #: src/App/Neomod/BanchoSubmitter.cpp
-#, c++-format
 msgid "Score submission failed ({}), retrying..."
 msgstr "Échec de l'envoi du score ({}), nouvelle tentative..."
 
 #: src/App/Neomod/BanchoSubmitter.cpp src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Score submission rejected: {}"
 msgstr "Score refusé par le serveur : {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} is already installed"
 msgstr "{} est déjà installé"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Beatmapset #{:d} is already installed"
 msgstr "Le beatmapset #{:d} est déjà installé"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Downloaded beatmapset #{:d}"
 msgstr "Beatmapset #{:d} téléchargé"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "{} couldn't be copied into the neomod library"
 msgstr "{} n'a pas pu être copié dans la bibliothèque neomod"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to import {}"
 msgstr "Échec de l'importation de {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Failed to download beatmapset #{:d} :("
 msgstr "Échec du téléchargement du beatmapset #{:d} :("
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Couldn't delete {}"
 msgstr "Impossible de supprimer {}"
 
 #: src/App/Neomod/BeatmapInstaller.cpp
-#, c++-format
 msgid "Deleted {}"
 msgstr "{} supprimé"
 
@@ -170,7 +159,6 @@ msgid "Buffering ..."
 msgstr "Mise en mémoire tampon ..."
 
 #: src/App/Neomod/BeatmapInterface.cpp
-#, c++-format
 msgid "{} has paused"
 msgstr "{} a mis le jeu en pause"
 
@@ -183,7 +171,6 @@ msgid "Loading ..."
 msgstr "Chargement ..."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are silenced for another {:d}h {:02d}m {:02d}s."
 msgstr "Vous êtes réduit au silence pour encore {:d}h {:02d}m {:02d}s."
 
@@ -192,17 +179,14 @@ msgid "You are not listening to anything."
 msgstr "Vous n'écoutez rien."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "User '{:s}' not found. Are they online?"
 msgstr "Utilisateur '{:s}' introuvable. Est-il en ligne ?"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are already friends with {:s}!"
 msgstr "{:s} est déjà dans votre liste d'amis !"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are now friends with {:s}."
 msgstr "{:s} a été ajouté à votre liste d'amis."
 
@@ -211,17 +195,14 @@ msgid "Away message removed."
 msgstr "Message d'absence supprimé."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "Away message set to '{:s}'."
 msgstr "Message d'absence défini à '{:s}'."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You are no longer friends with {:s}."
 msgstr "{:s} a été retiré de votre liste d'amis."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You aren't friends with {:s}!"
 msgstr "{:s} n'est pas dans votre liste d'amis !"
 
@@ -230,7 +211,6 @@ msgid "You are not in a multiplayer room!"
 msgstr "Vous n'êtes pas dans une salle multijoueur !"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{:s} has been invited to the game."
 msgstr "Invitation envoyée à {:s}."
 
@@ -239,17 +219,14 @@ msgid "This command is not supported."
 msgstr "Cette commande n'est pas prise en charge."
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} mentioned you in {}"
 msgstr "{} vous a mentionné dans {}"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "{} sent you a message"
 msgstr "{} vous a envoyé un message"
 
 #: src/App/Neomod/Chat.cpp
-#, c++-format
 msgid "You were mentioned in {:s}"
 msgstr "Vous avez été mentionné dans {:s}"
 
@@ -274,7 +251,6 @@ msgid "Couldn't save collections."
 msgstr "Impossible d'enregistrer les collections."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "Added {:d} new beatmapset(s)."
 msgstr "{:d} nouveau(x) beatmapset(s) ajouté(s)."
 
@@ -283,7 +259,6 @@ msgid "No new beatmaps detected."
 msgstr "Aucune nouvelle beatmap détectée."
 
 #: src/App/Neomod/Database.cpp
-#, c++-format
 msgid "{} was written by a newer version, ignoring it"
 msgstr "{} a été écrit par une version plus récente, ignoré"
 
@@ -349,12 +324,10 @@ msgid "Step Forward"
 msgstr "Avancer d'un pas"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Backward {} Ticks"
 msgstr "Reculer de {} ticks"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Step Forward {} Ticks"
 msgstr "Avancer de {} ticks"
 
@@ -367,7 +340,6 @@ msgid "Previous Timing Point"
 msgstr "Point de timing précédent"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Playback Rate {:+}%"
 msgstr "Vitesse de lecture {:+} %"
 
@@ -380,7 +352,6 @@ msgid "Previous Bookmark"
 msgstr "Signet précédent"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Beat Divisor 1/{}"
 msgstr "Diviseur de beat 1/{}"
 
@@ -454,12 +425,10 @@ msgid "Clap"
 msgstr "Clap"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Sample Set: {}"
 msgstr "Sample set : {}"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Additions: {}"
 msgstr "Additions : {}"
 
@@ -530,7 +499,6 @@ msgid "Use Current Spacing"
 msgstr "Utiliser l'espacement actuel"
 
 #: src/App/Neomod/Editor/Commands.cpp
-#, c++-format
 msgid "Grid Size {}"
 msgstr "Taille de la grille {}"
 
@@ -868,7 +836,6 @@ msgid "The editor only opens osu!standard maps."
 msgstr "L'éditeur n'ouvre que les maps osu!standard."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map can't be opened: {}"
 msgstr "Cette map ne peut pas être ouverte : {}"
 
@@ -885,7 +852,6 @@ msgid "Right-click a difficulty in the song browser and choose Edit to open it h
 msgstr "Faites un clic droit sur une difficulté dans le navigateur de musiques et choisissez Modifier pour l'ouvrir ici."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Edit {}"
 msgstr "Modifier {}"
 
@@ -926,12 +892,10 @@ msgid "Open Difficulty"
 msgstr "Ouvrir une difficulté"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Undo {}"
 msgstr "Annuler {}"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "Redo {}"
 msgstr "Rétablir {}"
 
@@ -1056,7 +1020,6 @@ msgid "Saved"
 msgstr "Enregistré"
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "This map is the same as {} now, so it can't be saved."
 msgstr "Cette map est maintenant identique à {}, elle ne peut donc pas être enregistrée."
 
@@ -1065,17 +1028,14 @@ msgid "This map isn't in the song browser anymore, so it can't be saved."
 msgstr "Cette map n'est plus dans le navigateur de musiques, elle ne peut donc pas être enregistrée."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, another file in its folder is called {}."
 msgstr "Le fichier garde son nom, un autre fichier de son dossier s'appelle {}."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The file keeps its name, it couldn't be renamed to {}."
 msgstr "Le fichier garde son nom, il n'a pas pu être renommé en {}."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The map couldn't be saved: {}"
 msgstr "La map n'a pas pu être enregistrée : {}"
 
@@ -1104,12 +1064,10 @@ msgstr "Nouvelle beatmap"
 #: src/App/Neomod/Editor/Editor.cpp
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} can't be used: its name can't be written into a map."
 msgstr "{} ne peut pas être utilisé : son nom ne peut pas être écrit dans une map."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The beatmap couldn't be made from {}."
 msgstr "La beatmap n'a pas pu être créée à partir de {}."
 
@@ -1118,7 +1076,6 @@ msgid "The difficulty couldn't be made: the game couldn't read it."
 msgstr "La difficulté n'a pas pu être créée : le jeu n'a pas pu la lire."
 
 #: src/App/Neomod/Editor/Editor.cpp
-#, c++-format
 msgid "The difficulty couldn't be made: {}"
 msgstr "La difficulté n'a pas pu être créée : {}"
 
@@ -1147,17 +1104,14 @@ msgid "The edit wasn't made: the game couldn't read the result."
 msgstr "La modification n'a pas été faite : le jeu n'a pas pu lire le résultat."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} objects"
 msgstr "{} objets"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} timing points"
 msgstr "{} points de timing"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "{} other lines"
 msgstr "{} autres lignes"
 
@@ -1190,19 +1144,16 @@ msgid "This version can't be read anymore."
 msgstr "Cette version ne peut plus être lue."
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "From this version to the map now: {}"
 msgstr "De cette version à la map actuelle : {}"
 
 #: src/App/Neomod/Editor/Panels/HistoryPanel.cpp
-#, c++-format
 msgid "Changed outside the editor: {}"
 msgstr "Modifié hors de l'éditeur : {}"
 
 #: src/App/Neomod/Editor/Panels/SampleChooser.cpp
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
 #: src/App/Neomod/Editor/Panels/SetupPanel.cpp
-#, c++-format
 msgid "{} couldn't be copied into the map folder."
 msgstr "{} n'a pas pu être copié dans le dossier de la map."
 
@@ -1219,7 +1170,6 @@ msgid "Use"
 msgstr "Utiliser"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} can't be used: samples are .wav, .ogg or .mp3 files."
 msgstr "{} ne peut pas être utilisé : les samples sont des fichiers .wav, .ogg ou .mp3."
 
@@ -1240,17 +1190,14 @@ msgid "This map has no samples of its own."
 msgstr "Cette map n'a pas de samples propres."
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "This map has samples for: {}"
 msgstr "Cette map a des samples pour : {}"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{}: not overridden"
 msgstr "{} : non remplacé"
 
 #: src/App/Neomod/Editor/Panels/SampleSets.cpp
-#, c++-format
 msgid "{} couldn't be deleted."
 msgstr "{} n'a pas pu être supprimé."
 
@@ -1454,7 +1401,6 @@ msgid "outro"
 msgstr "outro"
 
 #: src/App/Neomod/Editor/Panels/TimeDisplay.cpp
-#, c++-format
 msgid "{} kiai"
 msgstr "{} kiai"
 
@@ -1506,7 +1452,6 @@ msgid "Omit First Bar Line"
 msgstr "Omettre la première barre de mesure"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "{} BPM"
 msgstr "{} BPM"
 
@@ -1519,12 +1464,10 @@ msgid "1 ms, with Shift 10 ms"
 msgstr "1 ms, avec Shift 10 ms"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {}"
 msgstr "Tapes : {}"
 
 #: src/App/Neomod/Editor/Panels/TimingPanel.cpp
-#, c++-format
 msgid "Taps: {} ({} BPM)"
 msgstr "Tapes : {} ({} BPM)"
 
@@ -1541,17 +1484,14 @@ msgid "A map keeps at least one timing point."
 msgstr "Une map garde au moins un point de timing."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object starts {} ms off the nearest tick."
 msgstr "Cet objet commence à {} ms du tick le plus proche."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This slider has a repeat {} ms off the nearest tick."
 msgstr "Ce slider fait demi-tour à {} ms du tick le plus proche."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object ends {} ms off the nearest tick."
 msgstr "Cet objet se termine à {} ms du tick le plus proche."
 
@@ -1568,7 +1508,6 @@ msgid "This object leaves the screen at a 4:3 aspect ratio."
 msgstr "Cet objet sort de l'écran en format 4:3."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This spinner lasts only {} ms."
 msgstr "Ce spinner ne dure que {} ms."
 
@@ -1577,7 +1516,6 @@ msgid "This spinner doesn't start a new combo."
 msgstr "Ce spinner ne commence pas un nouveau combo."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "This object is hit at {}% volume."
 msgstr "Cet objet est frappé à {}% de volume."
 
@@ -1602,17 +1540,14 @@ msgid "The audio file is missing."
 msgstr "Le fichier audio est manquant."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, with more than one decimal place."
 msgstr "{} vaut {}, avec plus d'une décimale."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "{} is {}, outside of 0 to 10."
 msgstr "{} vaut {}, hors de l'intervalle 0 à 10."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "The map has less than 30 seconds of drain time ({} s)."
 msgstr "La map a moins de 30 secondes de jeu ({} s)."
 
@@ -1629,7 +1564,6 @@ msgid "No issues found."
 msgstr "Aucun problème trouvé."
 
 #: src/App/Neomod/Editor/Panels/VerifyPanel.cpp
-#, c++-format
 msgid "Problems: {}   Warnings: {}   Minor: {}"
 msgstr "Problèmes : {}   Avertissements : {}   Mineurs : {}"
 
@@ -1646,12 +1580,10 @@ msgid "Minor"
 msgstr "Mineur"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Prev: {:.2f}x"
 msgstr "Préc. : {:.2f}x"
 
 #: src/App/Neomod/Editor/Playfield/PlayfieldPanel.cpp
-#, c++-format
 msgid "Next: {:.2f}x"
 msgstr "Suiv. : {:.2f}x"
 
@@ -1672,34 +1604,28 @@ msgid "Ctrl+Alt+E tries again, Escape goes back."
 msgstr "Ctrl+Alt+E réessaie, Échap revient en arrière."
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Reloaded the editor in {:.2f} ms"
 msgstr "Éditeur rechargé en {:.2f} ms"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "The editor could not be loaded: {}"
 msgstr "L'éditeur n'a pas pu être chargé : {}"
 
 #: src/App/Neomod/EditorScreen.cpp
-#, c++-format
 msgid "Restoring the last editor session crashed the game, so the editor started a new one. The old session was kept as {}."
 msgstr "La restauration de la dernière session de l'éditeur a fait planter le jeu, l'éditeur en a donc démarré une nouvelle. L'ancienne session a été conservée sous {}."
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} spectators"
 msgstr "{} spectateurs"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who left the match
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [quit]"
 msgstr "{} [parti]"
 
 #. TRANSLATORS: multiplayer scoreboard tag for a player who voted to skip the intro
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} [skip]"
 msgstr "{} [passé]"
 
@@ -1708,115 +1634,93 @@ msgid "Local"
 msgstr "Local"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{} UR"
 msgstr "{} UR"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.{}f}pp"
 msgstr "{:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SS: {:.{}f}pp"
 msgstr "SS: {:.{}f}pp"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Miss: {:d}"
 msgstr "Miss : {:d}"
 
 #. TRANSLATORS: "SBrk" stands for "Slider Breaks" (number of slider breaks/missed slider ticks)
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "SBrk: {:d}"
 msgstr "SBrk : {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "Retries: {:d}"
 msgstr "Essais : {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "FC: {:d}x"
 msgstr "FC : {:d}x"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}***"
 msgstr "{:.3g}***"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "{:.3g}*"
 msgstr "{:.3g}*"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "BPM: {:d}"
 msgstr "BPM : {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "AR: {:g}"
 msgstr "AR : {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "CS: {:g}"
 msgstr "CS : {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "OD: {:g}"
 msgstr "OD : {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "HP: {:g}"
 msgstr "HP : {:g}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "300: +-{:d}ms"
 msgstr "300: +-{:d}ms"
 
 #. TRANSLATORS: "NPS" stands for "Notes Per Second"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "NPS: {:d}"
 msgstr "NPS : {:d}"
 
 #. TRANSLATORS: "ND" stands for "Note Density"
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "ND: {:d}"
 msgstr "ND : {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "UR: {:d}"
 msgstr "UR : {:d}"
 
 #: src/App/Neomod/HUD.cpp
-#, c++-format
 msgid "-{:d}ms +{:d}ms"
 msgstr "-{:d}ms +{:d}ms"
 
 #: src/App/Neomod/LoadingScreen.cpp
-#, c++-format
 msgid "Loading ... ({:d} %)"
 msgstr "Chargement... ({:d} %)"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}/{:d}"
 msgstr "Joueurs : {:d}/{:d}"
 
 #: src/App/Neomod/Lobby.cpp
-#, c++-format
 msgid "Players: {:d}"
 msgstr "Joueurs : {:d}"
 
@@ -1894,12 +1798,10 @@ msgid "Online Beatmaps"
 msgstr "Beatmaps en ligne"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f} ({:s})"
 msgstr "Version {:.2f} ({:s})"
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "Version {:.2f}"
 msgstr "Version {:.2f}"
 
@@ -1908,7 +1810,6 @@ msgid "Downloading ..."
 msgstr "Téléchargement en cours..."
 
 #: src/App/Neomod/MainMenu.cpp
-#, c++-format
 msgid "A new version of {} is ready!"
 msgstr "Une nouvelle version de {} est prête !"
 
@@ -1957,12 +1858,10 @@ msgid "Shift + Click on a skin in the dropdown list to change the source for bas
 msgstr "Shift + clic sur un skin dans la liste déroulante pour changer la source des éléments de base du skin."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} during gameplay to change mods in realtime."
 msgstr "Appuyez sur {:s} en jeu pour changer les mods en direct."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Press {:s} or {:s} anywhere to open chat."
 msgstr "Appuyez sur {:s} ou {:s} n'importe où pour ouvrir le chat."
 
@@ -1983,27 +1882,22 @@ msgid "Press Ctrl + O to open the options menu from anywhere."
 msgstr "Appuyez sur Ctrl + O pour ouvrir le menu des options n'importe où."
 
 #: src/App/Neomod/MainMenuTips.cpp
-#, c++-format
 msgid "Tip: {:s}"
 msgstr "Astuce : {:s}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Failed to export folders to {}"
 msgstr "Impossible d'exporter les dossiers vers {}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders into {}"
 msgstr "{} dossiers exportés dans {}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {}"
 msgstr "Exporté : {}"
 
 #: src/App/Neomod/MapExporter.cpp
-#, c++-format
 msgid "Exported {} folders to {}"
 msgstr "{} dossiers exportés vers {}"
 
@@ -2056,7 +1950,6 @@ msgid "Beatmap settings"
 msgstr "Paramètres de la beatmap"
 
 #: src/App/Neomod/MapSettingsOverlay.cpp
-#, c++-format
 msgid "{:d} ms"
 msgstr "{:d} ms"
 
@@ -2111,6 +2004,10 @@ msgstr "Points de vie (nombre plus élevé = survie plus difficile)."
 #: src/App/Neomod/ModSelector.cpp
 msgid "Speed/BPM Multiplier"
 msgstr "Multiplicateur de vitesse/BPM"
+
+#: src/App/Neomod/ModSelector.cpp
+msgid "Target BPM:"
+msgstr ""
 
 #: src/App/Neomod/ModSelector.cpp
 msgid " Experimental Mods (!)"
@@ -2470,7 +2367,6 @@ msgstr ""
 "** NON CLASSÉ **"
 
 #: src/App/Neomod/ModSelector.cpp
-#, c++-format
 msgid "Score Multiplier: {:.2f}X"
 msgstr "Multiplicateur de score : {:.2f}X"
 
@@ -2491,7 +2387,6 @@ msgid "This link isn't valid."
 msgstr "Ce lien n'est pas valide."
 
 #: src/App/Neomod/NeomodUrl.cpp
-#, c++-format
 msgid "Log in to {} to open this link."
 msgstr "Connectez-vous à {} pour ouvrir ce lien."
 
@@ -2516,7 +2411,6 @@ msgid "This setting is forced by the current skin."
 msgstr "Ce paramètre est imposé par le skin actuel."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "(turn off \"{}\" in the skin options to change it)"
 msgstr "(désactivez \"{}\" dans les options du skin pour le modifier)"
 
@@ -2549,7 +2443,6 @@ msgid "Online server"
 msgstr "Serveur en ligne"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "If the server admins don't explicitly allow {},"
 msgstr "Si les admins du serveur n'autorisent pas explicitement {},"
 
@@ -2945,7 +2838,6 @@ msgid "DPI Scaling"
 msgstr "Mise à l'échelle DPI"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid ""
 "Automatically scale to the DPI of your display: {} DPI.\n"
 "Scale factor = {} / 96 = {:.2g}x"
@@ -3618,8 +3510,16 @@ msgid "Decrease Local Song Offset"
 msgstr "Diminuer le décalage local"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "Quick Retry (hold briefly)"
-msgstr "Réessai rapide (maintenir)"
+msgid "Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Instant Quick Retry"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Restart immediately instead of waiting for the quick retry delay."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Quick Save"
@@ -3702,6 +3602,14 @@ msgid "(F2 can not be unbound. This is just an additional key.)"
 msgstr "(F2 ne peut pas être dissocié. Ce n'est qu'une touche supplémentaire.)"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Mute"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Ctrl and press the bound key to mute/unmute sound."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Keys - Mod Select"
 msgstr "Touches - Sélection de mods"
 
@@ -3776,6 +3684,14 @@ msgstr ""
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Show approach circle on first \"Hidden\" object"
 msgstr "Afficher le cercle d'approche du premier cercle (HD)"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Show missed clicks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draws a small red outline where a mouse or keyboard press misses an object."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SuddenDeath restart on miss"
@@ -3874,6 +3790,14 @@ msgid "Draw Background Thumbnails in SongBrowser"
 msgstr "Afficher les miniatures du fond dans le navigateur de musiques"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Hold Left Click to Show Background"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Click and hold the uncovered SongBrowser background to fade out the UI and reveal the background image."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Draw Background in Ranking/Results Screen"
 msgstr "Afficher le fond dans l'écran de classement/résultats"
 
@@ -3934,8 +3858,16 @@ msgid "Draw HUD"
 msgstr "Afficher le HUD"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-msgid "NOTE: You can also press SHIFT + TAB while playing to toggle this."
-msgstr "NOTE : Vous pouvez aussi appuyer sur SHIFT + TAB en jeu pour basculer ceci."
+msgid "Statistics are also hidden when this is disabled. Press SHIFT + TAB while playing to toggle."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Auto-show HUD during breaks"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Temporarily shows the HUD during breaks, then restores its previous visibility when gameplay resumes."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "SHIFT + TAB toggles everything"
@@ -3983,6 +3915,22 @@ msgid "Unstable Rate"
 msgstr "Taux d'instabilité"
 
 #: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw HitErrorBar Avg Arrow"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows a lazer-style moving average arrow beneath the HitErrorBar."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Draw Accuracy Helper"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows two peripheral early/late timing circles on the left side of the screen based on the same moving average as the HitErrorBar arrow."
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
 msgid "Miss Window on HitErrorBar"
 msgstr "Fenêtre de miss sur la barre d'erreur"
 
@@ -4017,6 +3965,14 @@ msgstr "Tableau des scores en multijoueur"
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Scrubbing Timeline"
 msgstr "Timeline de scrubbing"
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Merge Accuracy Helper Circles"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Shows the accuracy helper as a single circle instead of separate early/late positions. Color still indicates whether you are early or late."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "Statistics"
@@ -4240,6 +4196,14 @@ msgid ""
 msgstr ""
 "NOTE : osu! ne fait pas ceci, donc ne l'activez pas pour un entraînement sérieux.\n"
 "Si activé : Fondu des sliders à la même vitesse que les cercles."
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Use Lazer slider scoring"
+msgstr ""
+
+#: src/App/Neomod/OptionsOverlay.cpp
+msgid "Judge slider heads and tails separately, include slider tails in accuracy, and do not count dropped tails as slider breaks. Incompatible with ScoreV2; changes take effect on the next play."
+msgstr ""
 
 #: src/App/Neomod/OptionsOverlay.cpp
 msgid "FPoSu (3D)"
@@ -4503,7 +4467,6 @@ msgid "Off"
 msgstr "Désactivé"
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press new key for {}:"
 msgstr "Appuyez sur la nouvelle touche pour {} :"
 
@@ -4512,12 +4475,10 @@ msgid "All key bindings have been reset."
 msgstr "Tous les raccourcis clavier ont été réinitialisés."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more times to confirm."
 msgstr "Appuyez {:d} fois de plus pour confirmer."
 
 #: src/App/Neomod/OptionsOverlay.cpp
-#, c++-format
 msgid "Press {:d} more time to confirm!"
 msgstr "Appuyez encore {:d} fois pour confirmer !"
 
@@ -4550,9 +4511,16 @@ msgid "The map isn't installed. Log in to download it."
 msgstr "La map n'est pas installée. Connectez-vous pour la télécharger."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin reloaded!{:s}"
 msgstr "Skin rechargé !{:s}"
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound unmuted."
+msgstr ""
+
+#: src/App/Neomod/Osu.cpp
+msgid "Sound muted."
+msgstr ""
 
 #: src/App/Neomod/Osu.cpp
 msgid "Mouse buttons are disabled."
@@ -4583,7 +4551,6 @@ msgid "Scoreboard is shown."
 msgstr "Le tableau des scores est affiché."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Local beatmap offset set to {:d} ms"
 msgstr "Décalage local de la beatmap réglé à {:d} ms"
 
@@ -4600,7 +4567,6 @@ msgid "Uploading screenshot"
 msgstr "Envoi de la capture d'écran"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot upload failed: {}"
 msgstr "Échec de l'envoi de la capture d'écran : {}"
 
@@ -4617,17 +4583,14 @@ msgid "Screenshot taken (click to open in a new tab)"
 msgstr "Capture d'écran prise (cliquez pour l'ouvrir dans un nouvel onglet)"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot copied to clipboard and saved to {:s}"
 msgstr "Capture d'écran copiée dans le presse-papiers et enregistrée dans {:s}"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Screenshot saved to {:s}"
 msgstr "Capture d'écran enregistrée dans {:s}"
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Skin exported to {:s}"
 msgstr "Skin exporté vers {:s}"
 
@@ -4636,7 +4599,6 @@ msgid "Can't export the default skin."
 msgstr "Impossible d'exporter le skin par défaut."
 
 #: src/App/Neomod/Osu.cpp
-#, c++-format
 msgid "Couldn't export the skin to {:s}"
 msgstr "Impossible d'exporter le skin vers {:s}"
 
@@ -4645,7 +4607,6 @@ msgid "Opening browser, please wait ..."
 msgstr "Ouverture du navigateur, veuillez patienter..."
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "+{:d} more"
 msgstr "+{:d} autres"
 
@@ -4678,7 +4639,6 @@ msgstr ""
 "Cliquez à nouveau pour la télécharger."
 
 #: src/App/Neomod/OsuDirectScreen.cpp src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Mapped by {:s}"
 msgstr "Mappée par {:s}"
 
@@ -4699,7 +4659,6 @@ msgid "Loved"
 msgstr "Loved"
 
 #: src/App/Neomod/OsuDirectScreen.cpp
-#, c++-format
 msgid "Updated {:s}"
 msgstr "Mise à jour {:s}"
 
@@ -4755,38 +4714,60 @@ msgstr "J'aime"
 msgid "Dislike"
 msgstr "Je n'aime pas"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "{:.2f}pp"
 msgstr "{:.2f}pp"
 
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Scoring: Lazer"
+msgstr ""
+
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
+msgid "Slider ends dropped: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Slider ticks missed: {}"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+msgid "Slider tick misses: unknown"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
+msgid "Top PP: {:.2f}pp"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp
 msgid "Stars: {:.2f} ({:.2f} aim, {:.2f} speed)"
 msgstr "Étoiles : {:.2f} ({:.2f} visée, {:.2f} vitesse)"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
-msgid "Speed: {:.3g}x"
-msgstr "Vitesse : {:.3g}x"
+msgid "Speed: {:.5g}x"
+msgstr ""
+
+#: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "BPM: {}"
+msgstr ""
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 msgstr "CS:{:.2f} AR:{:.2f} OD:{:.2f} HP:{:.2f}"
 
 #: src/App/Neomod/RankingScreen.cpp src/App/Neomod/SongBrowser/ScoreButton.cpp
-#, c++-format
 msgid "Notelock: {}"
 msgstr "Notelock : {}"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Error: {:.2f}ms - {:.2f}ms avg"
 msgstr "Erreur : {:.2f}ms - {:.2f}ms en moyenne"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Unstable Rate: {:.2f}"
 msgstr "Taux d'instabilité : {:.2f}"
 
@@ -4839,12 +4820,10 @@ msgid "Sending rating..."
 msgstr "Envoi de l'évaluation..."
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "Average rating: {:.1f}/10"
 msgstr "Note moyenne : {:.1f}/10"
 
 #: src/App/Neomod/RankingScreen.cpp
-#, c++-format
 msgid "You achieved the #{} score on local rankings!"
 msgstr "Vous avez obtenu le score #{} dans les classements locaux !"
 
@@ -4853,13 +4832,11 @@ msgid "Couldn't save the replay."
 msgstr "Impossible d'enregistrer le replay."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{:.4g}x"
 msgstr "{:.4g}x"
 
 #. TRANSLATORS: an override slider's value that doesn't change with the speed, e.g. "AR 9.5 (locked)"
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "{} {:.4g} (locked)"
 msgstr "{} {:.4g} (fixe)"
 
@@ -4928,12 +4905,10 @@ msgid "Host is selecting a map..."
 msgstr "L'hôte sélectionne une map..."
 
 #: src/App/Neomod/RoomScreen.cpp src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Failed to download Beatmap #{:d} :("
 msgstr "Échec du téléchargement de la beatmap #{:d} :("
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Downloading... {:.2f}%"
 msgstr "Téléchargement... {:.2f}%"
 
@@ -4942,7 +4917,6 @@ msgid "Hit 'Escape' once more to exit this multiplayer match."
 msgstr "Appuyez sur 'Échap' une fois de plus pour quitter ce match multijoueur."
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Host: {}"
 msgstr "Hôte : {}"
 
@@ -4967,7 +4941,6 @@ msgid "Win condition: ???"
 msgstr "Condition de victoire : ???"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "Force start ({:d}/{:d})"
 msgstr "Forcer le démarrage ({:d}/{:d})"
 
@@ -4980,17 +4953,14 @@ msgid "Ready!"
 msgstr "Prêt !"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[playing] {}"
 msgstr "[en jeu] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "[no map] {}"
 msgstr "[pas de map] {}"
 
 #: src/App/Neomod/RoomScreen.cpp
-#, c++-format
 msgid "and {:d} more"
 msgstr "et {:d} de plus"
 
@@ -5015,13 +4985,11 @@ msgid "Score V1"
 msgstr "Score V1"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Calculating stars ({}/{}) ..."
 msgstr "Calcul des étoiles ({}/{})..."
 
 #. TRANSLATORS: {} is the name of the exported collection, or "mapset"
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Exporting {} {:.2f}%"
 msgstr "Export de {} {:.2f}%"
 
@@ -5031,22 +4999,18 @@ msgid "mapset"
 msgstr "mapset"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid " {:s}"
 msgstr " {:s}"
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Computing loudness ({}/{}) ..."
 msgstr "Calcul de l'intensité sonore ({}/{})..."
 
 #: src/App/Neomod/SongBrowser/BottomBar.cpp
-#, c++-format
 msgid "Converting scores ({}/{}) ..."
 msgstr "Conversion des scores ({}/{})..."
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "Downloading missing maps... ({} remaining)"
 msgstr "Téléchargement des maps manquantes... ({} restantes)"
 
@@ -5059,7 +5023,6 @@ msgid "1 missing map"
 msgstr "1 map manquante"
 
 #: src/App/Neomod/SongBrowser/CollectionButton.cpp
-#, c++-format
 msgid "{} missing maps"
 msgstr "{} maps manquantes"
 
@@ -5068,27 +5031,22 @@ msgid "Click to download"
 msgstr "Cliquer pour télécharger"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {} Objects: {}"
 msgstr "Durée : {:02d}:{:02d} BPM : {} Objets : {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "Length: {:02d}:{:02d} BPM: {}-{} ({}) Objects: {}"
 msgstr "Durée : {:02d}:{:02d} BPM : {}-{} ({}) Objets : {}"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Étoiles:{:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} -> {:.3g} ({}pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Étoiles:{:.3g} -> {:.3g} ({}pp)"
 
 #: src/App/Neomod/SongBrowser/InfoLabel.cpp
-#, c++-format
 msgid "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Stars:{:.3g} * (??? pp)"
 msgstr "CS:{:.3g} AR:{:.3g} OD:{:.3g} HP:{:.3g} Étoiles:{:.3g} * (??? pp)"
 
@@ -5236,17 +5194,14 @@ msgid "Beatmapset has no difficulties"
 msgstr "Le beatmapset n'a pas de difficultés"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Failed to find Beatmap #{:d} :("
 msgstr "Impossible de trouver la beatmap #{:d} :("
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Scanning beatmap folders ({:d}/{:d})"
 msgstr "Analyse des dossiers de beatmaps ({:d}/{:d})"
 
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "Importing beatmaps ({:d}/{:d})"
 msgstr "Importation des beatmaps ({:d}/{:d})"
 
@@ -5272,7 +5227,6 @@ msgstr "1 étoile"
 
 #. TRANSLATORS: song browser group of beatmaps by star rating, {:d} is between 2 and 10
 #: src/App/Neomod/SongBrowser/SongBrowser.cpp
-#, c++-format
 msgid "{:d} stars"
 msgstr "{:d} étoiles"
 
@@ -5345,12 +5299,10 @@ msgid "Really delete missing maps?"
 msgstr "Vraiment supprimer les maps manquantes ?"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Started spectating {:s}"
 msgstr "Vous regardez maintenant {:s}"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Stopped spectating {:s}"
 msgstr "Vous ne regardez plus {:s}"
 
@@ -5367,33 +5319,27 @@ msgid "Stop spectating"
 msgstr "Arrêter de regarder"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Spectating {:s}"
 msgstr "Regarde {:s}"
 
 #. TRANSLATORS: {:s} is the name of the spectated player
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is AFK"
 msgstr "{:s} est AFK"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is picking a map..."
 msgstr "{:s} choisit une map..."
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is spectating someone else"
 msgstr "{:s} regarde quelqu'un d'autre"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "{:s} is playing minigames"
 msgstr "{:s} joue à des mini-jeux"
 
 #: src/App/Neomod/SpectatorScreen.cpp
-#, c++-format
 msgid "Database not loaded, cannot install map"
 msgstr "Base de données non chargée, impossible d'installer la map"
 
@@ -5402,7 +5348,6 @@ msgid "Downloading map..."
 msgstr "Téléchargement de la map..."
 
 #: src/App/Neomod/TransferOverlay.cpp
-#, c++-format
 msgid "Beatmap #{:d}"
 msgstr "Beatmap #{:d}"
 
@@ -5421,6 +5366,10 @@ msgstr "Extraction..."
 #: src/App/Neomod/TransferOverlay.cpp
 msgid "Queued"
 msgstr "En attente"
+
+#: src/App/Neomod/UIRankingScreenInfoLabel.cpp
+msgid "Beatmap by {}"
+msgstr ""
 
 #: src/App/Neomod/UISearchOverlay.cpp
 msgid "Search: "
@@ -5511,7 +5460,6 @@ msgid "The game stopped while loading last time."
 msgstr "La dernière fois, le jeu s'est arrêté pendant le chargement."
 
 #: src/Platform/Startup.cpp
-#, c++-format
 msgid "The game stopped while starting {} last time."
 msgstr "La dernière fois, le jeu s'est arrêté au démarrage de {}."
 
@@ -5520,7 +5468,6 @@ msgid "Automatic"
 msgstr "Automatique"
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "No renderer could be started (tried {}), the log has the details."
 msgstr "Aucun moteur de rendu n'a pu démarrer (essayés : {}), le journal contient les détails."
 
@@ -5529,6 +5476,5 @@ msgid "A launch option asked for it, so no other one was tried."
 msgstr "Une option de lancement l'a demandé, donc aucun autre n'a été essayé."
 
 #: src/Platform/main_impl.cpp
-#, c++-format
 msgid "{} couldn't start, using {} instead."
 msgstr "{} n'a pas pu démarrer, {} est utilisé à la place."

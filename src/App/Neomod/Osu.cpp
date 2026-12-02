@@ -729,6 +729,7 @@ void Osu::update() {
             }
         }
     }
+    this->updateBreakHUDState();
 
     // background image cache tick
     // NOTE: must be before the asynchronous ui toggles due to potential 1-frame unloads after invisible songbrowser
@@ -847,8 +848,47 @@ void Osu::updateMods() {
     this->updateWindowsKeyDisable();
 }
 
+void Osu::updateBreakHUDState() {
+    const bool shouldShowHUDDuringBreak =
+        cv::hud_show_during_breaks.getBool() && this->isInPlayMode() && this->map_iface->isInBreak();
+    if(shouldShowHUDDuringBreak) {
+        if(!this->bBreakHUDOverrideActive) {
+            this->bBreakHUDOverrideActive = true;
+            this->bBreakHUDWasVisibleBeforeOverride = cv::draw_hud.getBool();
+            if(!this->bBreakHUDWasVisibleBeforeOverride) cv::draw_hud.setValue(true);
+        }
+    } else if(this->bBreakHUDOverrideActive) {
+        cv::draw_hud.setValue(this->bBreakHUDWasVisibleBeforeOverride);
+        this->bBreakHUDOverrideActive = false;
+    }
+}
+
 void Osu::onKeyDown(KeyboardEvent &key) {
     // global hotkeys
+
+    if(keyboard->isAltDown()) {
+        if(key == binds::INCREASE_VOLUME) {
+            ui->getVolumeOverlay()->volumeUp();
+            key.consume();
+        }
+        if(key == binds::DECREASE_VOLUME) {
+            ui->getVolumeOverlay()->volumeDown();
+            key.consume();
+        }
+    }
+
+    if(!key.isConsumed() && key == binds::MUTE && keyboard->isControlDown() && !keyboard->isAltDown()) {
+        if(cv::volume_mute_pre_mute_volume.getFloat() >= 0.0f) {
+            cv::volume_master.setValue(cv::volume_mute_pre_mute_volume.getFloat());
+            cv::volume_mute_pre_mute_volume.setValue(-1.0f);
+            ui->getNotificationOverlay()->addNotification(_("Sound unmuted."));
+        } else {
+            cv::volume_mute_pre_mute_volume.setValue(cv::volume_master.getFloat());
+            cv::volume_master.setValue(0.0f);
+            ui->getNotificationOverlay()->addNotification(_("Sound muted."));
+        }
+        key.consume();
+    }
 
     // global hotkey
     if(key == KEY_O && keyboard->isControlDown()) {
@@ -1034,6 +1074,8 @@ void Osu::onKeyDown(KeyboardEvent &key) {
                         this->bUIToggleCheck = true;
                         const bool postToggledState = !cv::draw_hud.getBool();
                         cv::draw_hud.setValue(postToggledState);
+                        if(this->bBreakHUDOverrideActive)
+                            this->bBreakHUDWasVisibleBeforeOverride = postToggledState;
                         ui->getNotificationOverlay()->addNotification(postToggledState
                                                                           ? _("In-game interface has been enabled.")
                                                                           : _("In-game interface has been disabled."),
@@ -1098,7 +1140,17 @@ void Osu::onKeyDown(KeyboardEvent &key) {
         if(((key == binds::QUICK_RETRY || (keyboard->isControlDown() && !keyboard->isAltDown() && key == KEY_R)) &&
             !this->bQuickRetryDown)) {
             this->bQuickRetryDown = true;
-            this->fQuickRetryTime = engine->getTime() + cv::quick_retry_delay.getFloat();
+            if(cv::quick_retry_instant.getBool()) {
+                this->fQuickRetryTime = 0.0f;
+                if(!BanchoState::is_playing_a_multi_map()) {
+                    this->map_iface->restart(true);
+                    this->map_iface->update();
+                    ui->getPauseOverlay()->setVisible(false);
+                    ui->getModSelector()->setVisible(false);
+                }
+            } else {
+                this->fQuickRetryTime = engine->getTime() + cv::quick_retry_delay.getFloat();
+            }
         }
 
         // handle seeking

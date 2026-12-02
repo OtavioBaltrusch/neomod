@@ -152,14 +152,16 @@ std::string jstr(std::string_view s) {
 std::string jsonPPv2CalcParams(const DiffCalc::PPv2CalcParams &pars) {
     // exhaustive, same idea as jsonDifficultyAttributes
     const auto &[attributes, modFlags, timescale, ar, od, numHitObjects, numCircles, numSliders, numSpinners,
-                 maxPossibleCombo, combo, misses, c300, c100, c50, legacyTotalScore, isMcOsuImported] = pars;
+                 maxPossibleCombo, combo, misses, c300, c100, c50, legacyTotalScore, isMcOsuImported,
+                 countSliderEndsDropped, countSliderTickMisses, accuracy, usedLazerMode] = pars;
     return std::format(
         R"({{"attrs":{},"modFlags":"{:#x}","timescale":{},"ar":{},"od":{},"numHitObjects":{},)"
         R"("numCircles":{},"numSliders":{},"numSpinners":{},"maxPossibleCombo":{},"combo":{},"misses":{},)"
-        R"("c300":{},"c100":{},"c50":{},"legacyTotalScore":{},"isMcOsuImported":{}}})",
+        R"("c300":{},"c100":{},"c50":{},"legacyTotalScore":{},"isMcOsuImported":{},)"
+        R"("countSliderEndsDropped":{},"countSliderTickMisses":{},"accuracy":{},"usedLazerMode":{}}})",
         jsonDifficultyAttributes(attributes), static_cast<uint64_t>(modFlags), jnum(timescale), jnum(ar), jnum(od),
         numHitObjects, numCircles, numSliders, numSpinners, maxPossibleCombo, combo, misses, c300, c100, c50,
-        legacyTotalScore, isMcOsuImported);
+        legacyTotalScore, isMcOsuImported, countSliderEndsDropped, countSliderTickMisses, jnum(accuracy), usedLazerMode);
 }
 
 // output results (with round-trip float precision, for exact comparisons between builds)

@@ -287,6 +287,10 @@ struct PPv2CalcParams {
 
     u32 legacyTotalScore;
     bool isMcOsuImported;  // mcosu scores use a different scorev1 algorithm
+    i32 countSliderEndsDropped{-1};
+    i32 countSliderTickMisses{-1};
+    f64 accuracy{-1.0};
+    bool usedLazerMode{false};
 };
 
 // pp, standalone

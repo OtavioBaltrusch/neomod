@@ -14,7 +14,7 @@ class UIRankingScreenInfoLabel final : public CBaseUIElement {
 
     void draw() override;
 
-    void setFromBeatmap(const DatabaseBeatmap *map);
+    void setFromBeatmap(const DatabaseBeatmap *map, f32 scoreSpeed = 1.f);
 
     void setArtist(std::string_view artist);
     void setTitle(std::string_view title);
@@ -40,4 +40,5 @@ class UIRankingScreenInfoLabel final : public CBaseUIElement {
     std::string sMapper;
     std::string sPlayer;
     std::string sDate;
+    int iBPM{0};
 };

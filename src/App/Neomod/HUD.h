@@ -229,6 +229,7 @@ class HUD final : public UIScreen {
     void drawHitErrorBar(f32 hitWindow300, f32 hitWindow100, f32 hitWindow50, f32 hitWindowMiss, i32 ur);
     void drawHitErrorBarInt(f32 hitWindow300, f32 hitWindow100, f32 hitWindow50, f32 hitWindowMiss);
     static void drawHitErrorBarInt2(vec2 center, i32 ur);
+    void drawAccuracyAdjustmentIndicator(f32 hitWindow300, f32 hitWindow50);
     void drawClock(f32 percent, bool waiting);
     static void drawStatistics(const HUDStats &stats);
     void drawTargetHeatmap(f32 hitcircleDiameter);
@@ -272,6 +273,10 @@ class HUD final : public UIScreen {
 
     // hit error bar
     std::vector<HITERROR> hiterrors;
+    AnimFloat fHitErrorBarMovingAverage;
+    f32 fHitErrorBarMovingAverageTarget{0.0f};
+    AnimFloat fAccuracyHelperMovingAverage;
+    f32 fAccuracyHelperMovingAverageTarget{0.0f};
 
     // scrubbing timeline
     class SeekArea;

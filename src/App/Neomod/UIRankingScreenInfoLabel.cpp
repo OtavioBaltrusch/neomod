@@ -2,6 +2,7 @@
 #include "UIRankingScreenInfoLabel.h"
 #include "Algorithms.h"
 
+#include <cmath>
 #include <utility>
 
 #include "BeatmapInterface.h"
@@ -11,8 +12,10 @@
 #include "Graphics.h"
 #include "SString.h"
 #include "Font.h"
+#include "SongBrowser/ScoreButton.h"
 #include "Timing.h"
 #include "UI.h"
+#include "i18n.h"
 
 UIRankingScreenInfoLabel::UIRankingScreenInfoLabel(f32 xPos, f32 yPos, f32 xSize, f32 ySize, std::string name)
     : CBaseUIElement(xPos, yPos, xSize, ySize, std::move(name)) {
@@ -34,7 +37,9 @@ UIRankingScreenInfoLabel::UIRankingScreenInfoLabel(f32 xPos, f32 yPos, f32 xSize
 void UIRankingScreenInfoLabel::draw() {
     // build strings
     const std::string titleText{fmt::format("{:s} - {:s} [{:s}]", this->sArtist, this->sTitle, this->sDiff)};
-    const std::string subTitleText{fmt::format("Beatmap by {}", this->sMapper)};
+    std::string subTitleText{tformat("Beatmap by {}", this->sMapper)};
+    if(this->iBPM > 0)
+        subTitleText.append(fmt::format(" | {}", tformat("BPM: {}", fmt::format("{}", this->iBPM))));
     const std::string playerText{this->buildPlayerString()};
 
     const f32 globalScale = Mc::max((this->getSize().y / this->getMinimumHeight()) * 0.741f, 1.0f);
@@ -86,11 +91,14 @@ void UIRankingScreenInfoLabel::draw() {
     g->popTransform();
 }
 
-void UIRankingScreenInfoLabel::setFromBeatmap(const DatabaseBeatmap *map) {
+void UIRankingScreenInfoLabel::setFromBeatmap(const DatabaseBeatmap *map, f32 scoreSpeed) {
     this->setArtist(map ? map->getArtist() : "");
     this->setTitle(map ? map->getTitle() : "");
     this->setDiff(map ? map->getDifficultyName() : "");
     this->setMapper(map ? map->getCreator() : "");
+    this->iBPM = std::abs(scoreSpeed - 1.0f) > 0.0001f
+                     ? ScoreButton::getAdjustedCommonBPM(map, scoreSpeed).value_or(0)
+                     : 0;
 
     std::time_t now_c = Timing::getUnixTime();
 

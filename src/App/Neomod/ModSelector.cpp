@@ -2,7 +2,10 @@
 #include "ModSelector.h"
 #include "Algorithms.h"
 
+#include <cmath>
+#include <functional>
 #include <memory>
+#include <limits>
 #include <utility>
 
 #include "AnimationHandler.h"
@@ -12,6 +15,7 @@
 #include "CBaseUICheckbox.h"
 #include "CBaseUIContainer.h"
 #include "CBaseUILabel.h"
+#include "CBaseUINumberField.h"
 #include "CBaseUIScrollView.h"
 #include "CBaseUISlider.h"
 #include "Chat.h"
@@ -49,6 +53,48 @@
 #include "UniString.h"
 
 namespace {
+
+int getDisplayedBPMForSpeedMultiplier(int baseBPM, float speedMultiplier) {
+    if(baseBPM <= 0 || !std::isfinite(speedMultiplier) || speedMultiplier <= 0.f) return 0;
+
+    const float bpm = baseBPM * speedMultiplier;
+    if(!std::isfinite(bpm) || static_cast<f64>(bpm) >= std::numeric_limits<int>::max())
+        return std::numeric_limits<int>::max();
+    return static_cast<int>(bpm);
+}
+
+float getMinimumDisplayedTargetSpeedMultiplier(int baseBPM, int targetBPM, float minSpeedMultiplier,
+                                               float maxSpeedMultiplier) {
+    if(baseBPM <= 0) return minSpeedMultiplier;
+
+    float candidate = Mc::clamp(static_cast<float>(static_cast<double>(targetBPM) / baseBPM), minSpeedMultiplier,
+                                maxSpeedMultiplier);
+    for(int i = 0; i < 64 && candidate < maxSpeedMultiplier &&
+                    getDisplayedBPMForSpeedMultiplier(baseBPM, candidate) < targetBPM;
+        i++) {
+        const float nextCandidate = std::nextafter(candidate, std::numeric_limits<float>::infinity());
+        if(nextCandidate == candidate) break;
+        candidate = Mc::clamp(nextCandidate, minSpeedMultiplier, maxSpeedMultiplier);
+    }
+
+    return candidate;
+}
+
+class TargetBPMNumberField final : public CBaseUINumberField {
+   public:
+    using CBaseUINumberField::CBaseUINumberField;
+
+    void setResetCallback(std::function<void()> callback) { this->resetCallback = std::move(callback); }
+
+    void commit() override {
+        if(this->isVisible() && this->getText().empty() && std::isfinite(this->getValue()) && this->resetCallback)
+            this->resetCallback();
+        CBaseUINumberField::commit();
+    }
+
+   private:
+    std::function<void()> resetCallback;
+};
 
 // color used for e.g. "HP Override" text (also the draggable slider body) when active/inactive
 constexpr Color INACTIVE_OVERRIDE_DESC_COLOR{rgb(150, 150, 150)};
@@ -260,6 +306,23 @@ ModSelector::ModSelector() : UIScreen() {
 
     this->speedSlider = overrideSpeed.slider;
     this->speedSlider->setName("modsel_speed");
+    this->speedSlider->setKeyDelta(0.01f);
+
+    this->targetBPMLabel = new CBaseUILabel(0.f, 0.f, 100.f, 25.f, "", _("Target BPM:"));
+    this->targetBPMLabel->setDrawFrame(false)->setDrawBackground(false)->setTextColor(INACTIVE_OVERRIDE_DESC_COLOR);
+    this->targetBPMInput = new TargetBPMNumberField("modsel_target_bpm");
+    this->targetBPMInput->setRange(1.0, 2500.0)
+        ->setStep(1.0, 1.0)
+        ->setDecimals(0)
+        ->setSuffix(" BPM")
+        ->setFilter([](char32_t c) { return c >= U'0' && c <= U'9'; });
+    this->targetBPMInput->setChangeCallback([this](f64 targetBPM) { this->onTargetBPMChange(targetBPM); });
+    static_cast<TargetBPMNumberField *>(this->targetBPMInput)->setResetCallback(
+        [this]() { this->resetTargetBPMOverride(); });
+    this->targetBPMLabel->setVisible(false);
+    this->targetBPMInput->setVisible(false);
+    this->overrideSliderContainer->addBaseUIElements(
+        std::array<CBaseUIElement *const, 2>{this->targetBPMLabel, this->targetBPMInput});
 
     // build experimental buttons
     this->addExperimentalLabel(_(" Experimental Mods (!)"));
@@ -449,13 +512,15 @@ void ModSelector::updateButtons(bool initial) {
 
     const bool isMulti = BanchoState::is_in_a_multi_room();
     const bool isHostEquivalent = !isMulti || BanchoState::room.is_host();
+    const bool lazerScoring = cv::slider_lazer_scoring.getBool();
+    if(lazerScoring && cv::mod_scorev2.getBool()) this->modButtonSV2->resetState();
 
     // Only enable these in singleplayer or if we're the host of a multi lobby
     this->modButtonHT->setAvailable(isHostEquivalent);
     this->modButtonDT->setAvailable(isHostEquivalent);
 
     // Only enable these in singleplayer
-    this->modButtonSV2->setAvailable(!isMulti);  // we use win condition instead in multi
+    this->modButtonSV2->setAvailable(!isMulti && !lazerScoring);  // win condition in multi; incompatible with Lazer
     this->modButtonAUTO->setAvailable(!isMulti);
 
     // of the override sliders and experimental mods, only what no server or skin decides. in a room (where they show
@@ -482,8 +547,38 @@ void ModSelector::updateButtons(bool initial) {
                                             (isHostEquivalent || (experimentalMod.cvar != &cv::mod_timewarp &&
                                                                   experimentalMod.cvar != &cv::mod_target)));
     }
+    this->updateTargetBPMInput();
 
 #undef MKIMGGETR
+}
+
+void ModSelector::updateTargetBPMInput() {
+    if(!this->targetBPMLabel || !this->targetBPMInput) return;
+
+    const auto *mapIface = osu->getMapInterface();
+    const auto *beatmap = mapIface ? mapIface->getBeatmap() : nullptr;
+    this->targetBPMContext = beatmap;
+    const int commonBPM = beatmap ? beatmap->getMostCommonBPM() : 0;
+    const bool available = commonBPM > 0 && this->speedSlider != nullptr && !this->showsGridOnly();
+
+    this->targetBPMLabel->setVisible(available);
+    this->targetBPMInput->setVisible(available);
+    if(!available) {
+        this->targetBPMInput->setEnabled(false);
+        this->targetBPMInput->setValue(std::numeric_limits<f64>::quiet_NaN());
+        return;
+    }
+
+    constexpr float minSpeedMultiplier = 0.05f;
+    const float maxSpeedMultiplier = Mc::max(minSpeedMultiplier, this->speedSlider->getMax() - 1.0f);
+    const f64 minBPM = Mc::max(1.0, std::ceil(static_cast<f64>(commonBPM) * minSpeedMultiplier));
+    const f64 maxBPM = Mc::max(minBPM, std::floor(static_cast<f64>(commonBPM) * maxSpeedMultiplier));
+    this->targetBPMInput->setRange(minBPM, maxBPM);
+
+    const f32 speedOverride = cv::speed_override.getFloat();
+    const f32 speed = speedOverride >= 0.05f ? speedOverride : mapIface->getSpeedMultiplier();
+    this->targetBPMInput->setValue(getDisplayedBPMForSpeedMultiplier(commonBPM, speed));
+    this->targetBPMInput->setEnabled(this->speedSlider->isEnabled());
 }
 
 void ModSelector::updateScoreMultiplierLabelText() {
@@ -680,6 +775,9 @@ void ModSelector::tick() {
         }
         return;
     }
+
+    if(this->targetBPMInput != nullptr && !this->targetBPMInput->isFocused() && !this->targetBPMInput->isAdjusting())
+        this->updateTargetBPMInput();
 
     // (the manual containers aren't in vElements, which UIScreen::tick() only ticks while we're visible as well)
     this->experimentalContainer->tick();
@@ -964,6 +1062,12 @@ void ModSelector::updateLayout() {
             ovsl.label->setSizeY(overrideSliderHeight);
         }
 
+        const float targetBPMY = this->speedSlider->getPos().y + overrideSliderHeight + 3 * dpiScale;
+        this->targetBPMLabel->setPos(overrideSliderStart.x, targetBPMY);
+        this->targetBPMLabel->setSize(Osu::getUIScale(115), overrideSliderHeight);
+        this->targetBPMInput->setPos(overrideSliderStart.x + Osu::getUIScale(115), targetBPMY);
+        this->targetBPMInput->setSize(Osu::getUIScale(135), overrideSliderHeight);
+
         // action buttons
         float actionMinY =
             start.y + size.y * GRID_HEIGHT + offset.y * (GRID_HEIGHT - 1);  // exact bottom of the mod buttons
@@ -1048,6 +1152,12 @@ void ModSelector::updateLayout() {
             ovsl.label->setSizeToContent(0, 0);
             ovsl.label->setSizeY(overrideSliderHeight);
         }
+
+        const float targetBPMY = this->speedSlider->getPos().y + overrideSliderHeight + 3 * dpiScale;
+        this->targetBPMLabel->setPos(overrideSliderStart.x, targetBPMY);
+        this->targetBPMLabel->setSize(Osu::getUIScale(115), overrideSliderHeight);
+        this->targetBPMInput->setPos(overrideSliderStart.x + Osu::getUIScale(115), targetBPMY);
+        this->targetBPMInput->setSize(Osu::getUIScale(135), overrideSliderHeight);
 
         // action buttons
         for(auto *actionButton : this->actionButtons) {
@@ -1322,6 +1432,7 @@ void ModSelector::useCurrentMods() {
     this->updateScoreMultiplierLabelText();
     this->updateOverrideSliderLabels();
     this->updateExperimentalButtons();
+    this->updateTargetBPMInput();
 }
 
 void ModSelector::close(bool force) {
@@ -1346,17 +1457,16 @@ void ModSelector::onOverrideSliderChange(CBaseUISlider *slider) {
     float sliderValue = slider->getFloat() - 1.0f;
     const float rawSliderValue = slider->getFloat();
 
-    // alt key allows rounding to only 1 decimal digit
     const bool altDown = keyboard->isAltDown();
-    if(!altDown)
-        sliderValue = std::round(sliderValue * 10.0f) / 10.0f;
-    else
+    if(overrideSlider.type == OvrSliderType::SPEED || altDown)
         sliderValue = std::round(sliderValue * 100.0f) / 100.0f;
+    else
+        sliderValue = std::round(sliderValue * 10.0f) / 10.0f;
 
     if(overrideSlider.type == OvrSliderType::SPEED && sliderValue >= 0.f && sliderValue < .05f) {
         // HACKHACK: force Speed/BPM slider to have a min value of 0.05 instead of 0 (because that's the
         // minimum for BASS)
-        sliderValue = altDown ? .05f : 0.1f;
+        sliderValue = .05f;
     }
 
     if(sliderValue < 0.0f) {
@@ -1377,9 +1487,56 @@ void ModSelector::onOverrideSliderChange(CBaseUISlider *slider) {
     osu->updateMods();
 
     this->updateOverrideSliderLabels();
+    this->updateTargetBPMInput();
 
     // (once the player lets go of it)
     if(!slider->isBusy()) ui->getRoomScreen()->onModsChanged();
+}
+
+void ModSelector::onTargetBPMChange(f64 targetBPM) {
+    const auto *mapIface = osu->getMapInterface();
+    const auto *beatmap = mapIface ? mapIface->getBeatmap() : nullptr;
+    if(!beatmap || this->speedSlider == nullptr || !this->speedSlider->isEnabled() || !std::isfinite(targetBPM)) return;
+    if(beatmap != this->targetBPMContext) {
+        this->updateTargetBPMInput();
+        return;
+    }
+
+    const int commonBPM = beatmap->getMostCommonBPM();
+    if(commonBPM <= 0 || targetBPM <= 0.0 || targetBPM > std::numeric_limits<int>::max()) return;
+
+    const int requestedBPM = static_cast<int>(targetBPM);
+    if(requestedBPM == commonBPM) {
+        this->resetTargetBPMOverride();
+        return;
+    }
+
+    constexpr float minSpeedMultiplier = 0.05f;
+    const float maxSpeedMultiplier = Mc::max(minSpeedMultiplier, this->speedSlider->getMax() - 1.0f);
+    const f32 requestedSpeed = static_cast<f32>(static_cast<double>(requestedBPM) / commonBPM);
+    if(requestedSpeed < minSpeedMultiplier || requestedSpeed > maxSpeedMultiplier) return;
+
+    const f32 speed =
+        getMinimumDisplayedTargetSpeedMultiplier(commonBPM, requestedBPM, minSpeedMultiplier, maxSpeedMultiplier);
+    cv::speed_override.setValue(speed);
+    this->speedSlider->setValue(speed + 1.f, false, false);
+    osu->updateMods();
+    this->updateOverrideSliderLabels();
+    this->updateScoreMultiplierLabelText();
+    this->updateTargetBPMInput();
+    ui->getRoomScreen()->onModsChanged();
+}
+
+void ModSelector::resetTargetBPMOverride() {
+    if(this->speedSlider == nullptr) return;
+
+    cv::speed_override.setValue(-1.0f);
+    this->speedSlider->setValue(this->speedSlider->getMin(), false, false);
+    osu->updateMods();
+    this->updateOverrideSliderLabels();
+    this->updateScoreMultiplierLabelText();
+    this->updateTargetBPMInput();
+    ui->getRoomScreen()->onModsChanged();
 }
 
 void ModSelector::onOverrideSliderLockChange(CBaseUICheckbox *checkbox) {
@@ -1499,15 +1656,17 @@ std::string ModSelector::getOverrideSliderLabelText(const ModSelector::OVERRIDE_
 
         newLabelText.append("  (BPM: ");
 
-        int minBPM = beatmap->getMinBPM();
-        int maxBPM = beatmap->getMaxBPM();
-        int mostCommonBPM = beatmap->getMostCommonBPM();
-        int newMinBPM = minBPM * mapIface->getSpeedMultiplier();
-        int newMaxBPM = maxBPM * mapIface->getSpeedMultiplier();
-        int newMostCommonBPM = mostCommonBPM * mapIface->getSpeedMultiplier();
+        const int minBPM = beatmap->getMinBPM();
+        const int maxBPM = beatmap->getMaxBPM();
+        const int mostCommonBPM = beatmap->getMostCommonBPM();
+        const float speed = mapIface->getSpeedMultiplier();
+        const auto formatBPM = [](float bpm) { return fmt::format("{:.5g}", bpm); };
+        const std::string newMinBPM = formatBPM(minBPM * speed);
+        const std::string newMaxBPM = formatBPM(maxBPM * speed);
+        const std::string newMostCommonBPM = formatBPM(mostCommonBPM * speed);
         if(!active || mapIface->getSpeedMultiplier() == 1.0f) {
             if(minBPM == maxBPM)
-                newLabelText.append(fmt::format("{}", newMaxBPM));
+                newLabelText.append(newMaxBPM);
             else
                 newLabelText.append(fmt::format("{}-{} ({})", newMinBPM, newMaxBPM, newMostCommonBPM));
         } else {
